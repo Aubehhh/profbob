@@ -17,7 +17,6 @@ window.MINIDS_MATIERES=[
      {id:'statique',nom:'DS Statique',detail:'Chapitres 1 à 3 · semaine du 14 au 18 déc.',chapitres:['vecteurs','equilibre','moments'],n:8,min:60}
    ]},
   {id:'maths',nom:'Mathématiques',couleur:'#7c3aed'},
-  {id:'analyse',nom:'Analyse',couleur:'#0e7490'},
   {id:'thermo',module:'thermo',nom:'Thermodynamique',couleur:'#c2410c',nota:'thermo',
    banque:()=>window.BANQUE_THERMO,
    noms:{colonne:'Colonne de liquide (baromètre)',piston:'Pression sous un piston',manometre:'Pression absolue, relative, vide',hydraulique:'Élévateur hydraulique',
@@ -85,6 +84,17 @@ window.MINIDS_MATIERES=[
    ],
    ds:[
      {id:'outils',nom:'DS Outils mathématiques',detail:'Chapitres 1 à 4 · semaine du 14 au 18 déc.',chapitres:['complexes','derivation','integration','trigonometrie'],n:8,min:90}
+   ]},
+  {id:'analyse',module:'analyse',nom:'Analyse',couleur:'#0e7490',nota:'thermo',
+   banque:()=>window.BANQUE_ANALYSE,
+   noms:{parametre:'Continuité et paramètre',rationnelle:'Fraction rationnelle en 0 et en +∞',conjugue:'Limite avec le conjugué',hopital:'Règle de l\'Hôpital',hopital2:'L\'Hôpital deux fois',formes:'Règles de calcul et formes indéterminées',degres:'Limite à l\'infini (degrés)',gendarmes:'Théorème des gendarmes',deuxsuites:'Pas de limite (deux suites)',
+     arith:'Suite arithmétique et somme',geom:'Suite géométrique et somme',geominf:'Somme géométrique infinie',ag:'Suite arithmético-géométrique',aglimite:'Limite et seuil (refroidissement)',seuil:'Seuil d\'une croissance géométrique',conjsuite:'Suite avec le conjugué',limrat:'Limite d\'une fraction en n',variation:'Sens de variation',extraites:'Sous-suites paire et impaire',monotone:'Convergence monotone'},
+   chapitres:[
+     {id:'limites',nom:'Limites et continuité',detail:'Continuité, formes indéterminées, conjugué, l\'Hôpital, gendarmes, deux suites',q:['parametre','rationnelle','conjugue','hopital','hopital2','formes','degres','gendarmes','deuxsuites']},
+     {id:'suites',nom:'Suites numériques',detail:'Arithmétiques, géométriques, arithmético-géométriques, convergence, sous-suites',q:['arith','geom','geominf','ag','aglimite','seuil','conjsuite','limrat','variation','extraites','monotone']}
+   ],
+   ds:[
+     {id:'analyse',nom:'DS Analyse',detail:'Limites et suites · semaine du 14 au 18 déc.',chapitres:['limites','suites'],n:8,min:60}
    ]},
   {id:'web',module:'web',nom:'Création de page Web',couleur:'#be185d',nota:'aucun',
    banque:()=>window.BANQUE_WEB,

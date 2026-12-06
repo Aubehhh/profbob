@@ -12,9 +12,10 @@
 module.exports={
   // liste « Nouveautés » de l'accueil (la plus récente en premier ; les 4 premières sont affichées)
   nouveautes:[
-    {date:'10 nov.',texte:'Chimie : chimie organique (fonctions, estérification) et isomérie (conformations, R/S, Z/E), avec mini-DS et flashcards',url:'/cours/chimie/organique/',nouveau:true},
-    {date:'10 nov.',texte:'DS du 14 au 18 déc. aussi pour Page Web, Info embarquée et Créativité et Innovation : compte à rebours et DS blanc',url:'/mini-ds/',nouveau:true},
-    {date:'10 nov.',texte:'Électricité : début du triphasé (tensions simples et composées), avec mini-DS et flashcards',url:'/cours/elec/triphase/',nouveau:true},
+    {date:'6 déc.',texte:'Analyse : limites et continuité, suites numériques, avec mini-DS, DS blanc, flashcards et fiche formulaire',url:'/matieres/analyse/',nouveau:true},
+    {date:'10 nov.',texte:'Chimie : chimie organique (fonctions, estérification) et isomérie (conformations, R/S, Z/E), avec mini-DS et flashcards',url:'/cours/chimie/organique/'},
+    {date:'10 nov.',texte:'DS du 14 au 18 déc. aussi pour Page Web, Info embarquée et Créativité et Innovation : compte à rebours et DS blanc',url:'/mini-ds/'},
+    {date:'10 nov.',texte:'Électricité : début du triphasé (tensions simples et composées), avec mini-DS et flashcards',url:'/cours/elec/triphase/'},
     {date:'10 nov.',texte:'Créativité et Innovation : innovation et diffusion, créativité en équipe, pitch et publicité, avec mini-DS et flashcards',url:'/matieres/creativite-innovation/'},
     {date:'10 nov.',texte:'Informatique embarquée : binaire, Arduino, boucles, interruptions, PWM et timers, avec mini-DS et flashcards',url:'/matieres/informatique-embarquee/'},
     {date:'10 nov.',texte:'Création de page Web : HTML, structure, CSS et formulaires, avec mini-DS et flashcards',url:'/matieres/pages-web/'},
@@ -41,7 +42,12 @@ module.exports={
          {id:'trigonometrie',titre:'Trigonométrie et fonctions usuelles',url:'/cours/maths/trigonometrie/'}],
        ds:[
          {titre:'Outils mathématiques : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=outils&ds=outils',desc:'Chapitres 1 à 4 : complexes, dérivation, intégration, trigonométrie et fonctions usuelles.',liens:[['Complexes','/cours/maths/complexes/'],['Dérivation','/cours/maths/derivation/'],['Intégration','/cours/maths/integration/'],['Trigonométrie','/cours/maths/trigonometrie/'],['Flashcards','/flashcards/?m=outils']],minids:'/mini-ds/?m=outils&ds=outils'}]},
-      {id:'analyse',slug:'analyse',mono:'An',chapitres:[],ds:[]}]},
+      {id:'analyse',slug:'analyse',mono:'An',
+       chapitres:[
+         {id:'limites',titre:'Limites et continuité',url:'/cours/analyse/limites/'},
+         {id:'suites',titre:'Suites numériques',url:'/cours/analyse/suites/'}],
+       ds:[
+         {titre:'Analyse : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=analyse&ds=analyse',desc:'Limites et continuité, suites numériques : formes indéterminées, l\'Hôpital, gendarmes, suites arithmétiques, géométriques et arithmético-géométriques, convergence.',liens:[['Limites','/cours/analyse/limites/'],['Suites','/cours/analyse/suites/'],['Flashcards','/flashcards/?m=analyse']],minids:'/mini-ds/?m=analyse&ds=analyse'}]}]},
     {id:'chelec',couleur:'#0f766e',modules:[
       {id:'chimie',slug:'chimie',mono:'Ch',
        chapitres:[

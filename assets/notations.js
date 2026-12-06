@@ -126,6 +126,21 @@
       ['sinh ; cosh ; tanh','Fonctions hyperboliques','—',[D,I,T]],
       ['log<sub>b</sub> ; ln','Logarithme de base b ; népérien (base e)','—',[T,I]]
     ]})(),
+    analyse:(()=>{const L='limites',S='suites';return [
+      ['lim<sub>x→c</sub> f(x) = ℓ','Limite de f quand x tend vers c','—',[L]],
+      ['x → c⁻ ; x → c⁺','x tend vers c par la gauche (x &lt; c) ; par la droite (x &gt; c)','—',[L]],
+      ['D<sub>f</sub>','Domaine de définition de f','—',[L]],
+      ['ε ; δ (α)','Petites distances : écart toléré sur f(x) ; écart correspondant sur x','—',[L,S]],
+      ['ℝ̄ = ℝ ∪ {+∞, −∞}','Droite réelle achevée','—',[L]],
+      ['f′ ; g′','Dérivées (règle de l\'Hôpital)','—',[L]],
+      ['(uₙ) ; uₙ','La suite ; son terme de rang n','—',[S]],
+      ['uₙ₊₁ = f(uₙ)','Définition par récurrence','—',[S]],
+      ['r ; q','Raison d\'une suite arithmétique ; d\'une suite géométrique','—',[S]],
+      ['Sₙ','Somme des termes de u₀ à uₙ (n + 1 termes)','—',[S]],
+      ['ω','Point fixe : ω = a ω + b','—',[S]],
+      ['sup ; inf','Plus petit majorant ; plus grand minorant','—',[S]],
+      ['u<sub>φ(n)</sub>','Suite extraite (φ strictement croissante)','—',[S]]
+    ]})(),
     // Électricité (Fiolet) : profil « thermo » (indices seulement) ; complexes soulignés, vecteurs de Fresnel fléchés
     elec:(()=>{const B='bases',C='continu',T='theoremes',S='sinusoidal',P='triphase';return [
       ['u, i ; U, I','Minuscule : valeur instantanée (dépend du temps) ; majuscule : valeur constante ou efficace','V ; A',[B,C,T,S,P]],

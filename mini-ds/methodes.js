@@ -194,6 +194,28 @@ embarque:{
   ports:'analogWrite ne marche que sur les ports PWM (~) : 3, 5, 6, 9, 10, 11 sur l\'Uno.',
   timer:'Durée d\'un pas = N / f_horloge ; le compteur va de 0 à sa valeur haute (OCR en mode CTC, 255 en mode normal), donc période = (valeur haute + 1) pas.'
 },
+analyse:{
+  parametre:'On simplifie chaque morceau, on calcule les limites à gauche et à droite, et la continuité impose k = cette limite commune ; f est dérivable si les pentes à gauche et à droite sont égales.',
+  rationnelle:'En 0, forme 0/0 : on factorise par x et on garde les termes de plus bas degré ; en +∞, forme ∞/∞ : on factorise par le terme de plus haut degré.',
+  conjugue:'Forme 0/0 avec une racine : on multiplie en haut et en bas par l\'expression conjuguée, on simplifie par x, puis on remplace x par 0.',
+  hopital:'Forme 0/0 : on dérive séparément le numérateur et le dénominateur (règle de l\'Hôpital), puis on prend la limite du quotient des dérivées.',
+  hopital2:'On applique la règle de l\'Hôpital tant que la forme reste 0/0, en vérifiant la forme à chaque étape.',
+  formes:'On applique les règles de calcul (somme, produit, quotient, règle des signes) ; si l\'on tombe sur ∞ − ∞, 0 × ∞, 0/0 ou ∞/∞, c\'est une forme indéterminée.',
+  degres:'À l\'infini, on garde les termes de plus haut degré : degré du haut plus petit → 0, degrés égaux → quotient des coefficients dominants, degré du haut plus grand → ±∞ selon le signe.',
+  gendarmes:'On encadre la partie qui oscille (−1 ≤ sin ≤ 1), on obtient deux fonctions qui ont la même limite, et on conclut avec le théorème des gendarmes.',
+  deuxsuites:'On calcule g sur une suite qui tend vers c par la droite et sur une suite qui tend vers c par la gauche ; deux limites différentes prouvent que g n\'a pas de limite en c.',
+  arith:'Terme général uₙ = u₀ + n r ; somme = nombre de termes × (premier + dernier)/2, avec n + 1 termes de u₀ à uₙ.',
+  geom:'Terme général uₙ = u₀ qⁿ ; somme de u₀ à uₙ = u₀ (1 − qⁿ⁺¹)/(1 − q).',
+  geominf:'Pour |q| < 1, la somme infinie vaut premier terme / (1 − q).',
+  aglimite:'On cherche le point fixe ω (la limite), on écrit Tₙ = ω + (T₀ − ω) aⁿ, puis on résout (T₀ − ω) aⁿ < ε avec le logarithme, en changeant le sens car ln a < 0.',
+  ag:'On calcule u₁ avec la récurrence, le point fixe ω = b/(1 − a), puis uₙ = ω + (u₀ − ω) aⁿ car uₙ − ω est géométrique de raison a.',
+  seuil:'On résout qⁿ ≥ k en prenant le logarithme : n ≥ ln k / ln q, puis on prend le premier entier qui convient.',
+  conjsuite:'Forme ∞ − ∞ : on multiplie par l\'expression conjuguée, puis on divise en haut et en bas par n.',
+  limrat:'On factorise par la plus grande puissance de n en haut et en bas : il reste le quotient des coefficients dominants.',
+  variation:'On étudie le signe de uₙ₊₁ − uₙ (ou le quotient uₙ₊₁/uₙ par rapport à 1 si les termes sont positifs) ; une suite qui monte puis descend n\'est pas monotone.',
+  extraites:'On étudie séparément les termes de rang pair et de rang impair : si les deux sous-suites ont des limites différentes, la suite diverge.',
+  monotone:'Théorème de convergence monotone : croissante et majorée, ou décroissante et minorée, converge ; croissante non majorée tend vers +∞, décroissante non minorée vers −∞ ; sinon on ne peut pas conclure.'
+},
 crea:{
   niveau:'Découverte = connaissance nouvelle ; invention = moyen technique nouveau ; innovation = invention mise sur le marché et adoptée.',
   schumpeter:'On classe dans l\'une des 5 formes de Schumpeter : produit, procédé, commerciale, matière première, organisation.',

@@ -254,6 +254,33 @@ window.FLASHCARDS={
     {ch:'trigonometrie',q:'Dérivées hyperboliques',r:'sinh\' = cosh ; cosh\' = sinh\ntanh\' = sech²'}
     ],
   // Création de page Web : cours de R. Gosswiller, pages /cours/web/…
+  analyse:[
+    {ch:'limites',q:'Continuité en a',r:'f(a) existe et lim à gauche = lim à droite = f(a)'},
+    {ch:'limites',q:'Définition ε-δ de la continuité en c',r:'∀ε > 0, ∃δ > 0, |x − c| < δ ⇒ |f(x) − f(c)| < ε'},
+    {ch:'limites',q:'Fonctions continues sur leur domaine',r:'polynômes, rationnelles, sin/cos, racines, puissances, ln, exp\net leurs sommes, produits, quotients'},
+    {ch:'limites',q:'Définition de lim(x→c) f(x) = ℓ',r:'∀ε > 0, ∃α > 0, |x − c| < α ⇒ |f(x) − ℓ| < ε'},
+    {ch:'limites',q:'Limite de 1/x en 0',r:'+∞ à droite, −∞ à gauche : pas de limite en 0'},
+    {ch:'limites',q:'Les 4 formes indéterminées',r:'∞ − ∞ ; 0 × ∞ ; 0/0 ; ∞/∞'},
+    {ch:'limites',q:'Lever une forme indéterminée',r:'factoriser le terme dominant, simplifier un facteur commun\nmultiplier par le conjugué, l\'Hôpital, gendarmes'},
+    {ch:'limites',q:'Fraction rationnelle : en 0 et en ±∞',r:'en 0 : termes de plus bas degré\nen ±∞ : termes de plus haut degré'},
+    {ch:'limites',q:'Règle de l\'Hôpital',r:'si f/g est de la forme 0/0 ou ∞/∞ : lim f/g = lim f′/g′\n(dériver séparément, vérifier la forme à chaque fois)'},
+    {ch:'limites',q:'lim(x→0) (eˣ − 1)/x ; sin x / x ; ln(1 + x)/x',r:'1 ; 1 ; 1'},
+    {ch:'limites',q:'Théorème des gendarmes',r:'f ≤ g ≤ h et lim f = lim h = ℓ ⇒ lim g = ℓ'},
+    {ch:'limites',q:'Limite séquentielle',r:'lim(x→a) f(x) = L ⇔ f(xₙ) → L pour toute suite xₙ → a\ndeux suites, deux limites ⇒ pas de limite'},
+    {ch:'suites',q:'Trois façons de définir une suite',r:'explicite uₙ = f(n) ; par récurrence uₙ₊₁ = f(uₙ) ; implicite (propriété)'},
+    {ch:'suites',q:'Croissante, majorée, bornée',r:'croissante : uₙ₊₁ ≥ uₙ\nmajorée : uₙ ≤ M ; bornée : majorée et minorée'},
+    {ch:'suites',q:'Suite arithmétique : terme et somme',r:'uₙ = u₀ + n r\nu₀ + … + uₙ = (n + 1)(u₀ + uₙ)/2'},
+    {ch:'suites',q:'Suite géométrique : terme et somme',r:'uₙ = u₀ qⁿ\nu₀ + … + uₙ = u₀ (1 − qⁿ⁺¹)/(1 − q)'},
+    {ch:'suites',q:'Somme géométrique infinie',r:'si |q| < 1 : u₀ / (1 − q)'},
+    {ch:'suites',q:'Convergence (définition)',r:'∀ε > 0, ∃N, ∀n ≥ N, |uₙ − L| < ε'},
+    {ch:'suites',q:'Bornée × tend vers 0',r:'tend vers 0 (ex. (−1)ⁿ/n → 0)'},
+    {ch:'suites',q:'Théorème de convergence monotone',r:'croissante majorée ou décroissante minorée ⇒ converge\ncroissante non majorée ⇒ +∞'},
+    {ch:'suites',q:'Suite arithmético-géométrique uₙ₊₁ = a uₙ + b',r:'ω = b/(1 − a) ; vₙ = uₙ − ω géométrique de raison a\nuₙ = ω + (u₀ − ω) aⁿ'},
+    {ch:'suites',q:'Point fixe de Banach',r:'f contractante sur un espace complet : un unique point fixe\net xₙ₊₁ = f(xₙ) converge vers lui'},
+    {ch:'suites',q:'Suites adjacentes',r:'une croissante, une décroissante, différence → 0\n⇒ même limite ℓ, uₙ ≤ ℓ ≤ vₙ'},
+    {ch:'suites',q:'Sous-suites et Bolzano-Weierstrass',r:'deux sous-suites de limites différentes ⇒ divergence\ntoute suite bornée a une sous-suite convergente'},
+    {ch:'suites',q:'Suite de Cauchy, espace complet',r:'termes proches entre eux à partir d\'un rang\nℝ est complet : Cauchy ⇔ convergente'}
+  ],
   web:[
     {ch:'bases',q:'LAMP',r:'Linux, Apache, MySQL, PHP'},
     {ch:'bases',q:'Back-end et front-end',r:'back-end : le serveur envoie les bonnes données\nfront-end : le client affiche correctement'},

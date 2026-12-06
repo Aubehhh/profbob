@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2453b8">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<title>Fiche formulaire · Analyse · profbob.fr</title>
+<meta name="description" content="Analyse : toutes les formules et les points à retenir du cours sur une fiche, à imprimer ou à garder sur ton téléphone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/notation.css">
+<link rel="stylesheet" href="/assets/cours.css">
+<link rel="stylesheet" href="/assets/formulaire.css">
+<script src="/assets/notation.js" defer></script>
+</head>
+<body class="fiche" data-cours="analyse-formulaire" data-matiere="analyse" data-nota-all data-nota-profil="thermo">
+<header class="topbar"><div class="in">
+  <a class="brand" href="/"><i>p</i>profbob</a>
+  <nav aria-label="Navigation du site">
+    <a href="/">Accueil</a>
+    <a href="/matieres/" aria-current="page">Matières</a>
+    <a href="/notes/">Notes</a>
+    <a class="opt" href="/mini-ds/">Mini-DS</a>
+    <a href="/contact/">Contact</a>
+    <a class="srch" href="/recherche/" aria-label="Rechercher" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+<header class="chero">
+  <div class="eyebrow"><a href="/matieres/analyse/">← Analyse</a> · Fiche formulaire</div>
+  <h1>Fiche formulaire · Analyse</h1>
+  <p class="lead">Les 24 formules et points à retenir des 2 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
+  <div class="ctools"><button class="btn" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button><a class="btn ghost" href="/flashcards/?m=analyse">Flashcards</a><a class="btn ghost" href="/mini-ds/?m=analyse">Mini-DS</a></div>
+</header>
+
+<section class="fch">
+  <h2><a href="/cours/analyse/limites/">Chapitre 1 · Limites et continuité</a></h2>
+  <div class="fsec"><h3><a href="/cours/analyse/limites/#s1">Continuité d'une fonction</a></h3>
+    <div class="formula key">f est continue en c si : ∀ε > 0, ∃δ > 0, ∀x ∈ D<sub>f</sub>, |x − c| &lt; δ ⇒ |f(x) − f(c)| &lt; ε
+f est continue à gauche en c si : ∀ε > 0, ∃δ > 0, ∀x ∈ D<sub>f</sub>, c − δ &lt; x &lt; c ⇒ |f(x) − f(c)| &lt; ε
+f est continue à gauche en c  ⇔  lim<sub>x→c⁻</sub> f(x) = f(c)      (de même à droite)</div>
+    <div class="retiens"><b>À retenir.</b> Les polynômes, les fonctions rationnelles, circulaires (sin, cos…), racines, puissances, logarithmes et exponentielles sont continus en tout point de leur domaine de définition. Leurs sommes, produits et quotients aussi, là où ils sont définis.</div>
+    <div class="formula key">f continue en a  ⇔  lim<sub>x→a⁻</sub> f(x) = lim<sub>x→a⁺</sub> f(x) = f(a)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/limites/#s2">Définition d'une limite</a></h3>
+    <div class="formula key">lim<sub>x→c</sub> f(x) = ℓ  si  ∀ε > 0, ∃α > 0, ∀x ∈ D<sub>f</sub>, |x − c| &lt; α ⇒ |f(x) − ℓ| &lt; ε
+limite à gauche : même chose avec c − α &lt; x &lt; c      limite à droite : avec c &lt; x &lt; c + α</div>
+    <div class="formula key">f tend vers +∞ en c  si  ∀A ∈ ℝ, ∃α > 0, ∀x ∈ D<sub>f</sub>, 0 &lt; |x − c| &lt; α ⇒ f(x) > A
+(vers −∞ : f(x) &lt; A)</div>
+    <div class="formula key">lim<sub>x→+∞</sub> f(x) = ℓ  si  ∀ε > 0, ∃B ∈ ℝ, ∀x ∈ D<sub>f</sub>, x > B ⇒ |f(x) − ℓ| &lt; ε
+lim<sub>x→+∞</sub> f(x) = +∞  si  ∀A ∈ ℝ, ∃B ∈ ℝ, ∀x ∈ D<sub>f</sub>, x > B ⇒ f(x) > A
+(en −∞ : remplacer x > B par x &lt; B ; vers −∞ : remplacer f(x) > A par f(x) &lt; A)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/limites/#s3">Règles de calcul et formes indéterminées</a></h3>
+    <div class="formula key">Si les limites existent (et lim g ≠ 0 pour le quotient), quand x → c :
+lim (f + g) = lim f + lim g      lim (f − g) = lim f − lim g      lim (f · g) = lim f · lim g
+lim (f / g) = lim f / lim g      lim k = k  (k constante)</div>
+    <div class="formula key">Les 4 formes indéterminées du cours :  ∞ − ∞      0 × ∞      0/0      ∞/∞
+(avec des puissances, aussi 1^∞, 0⁰, ∞⁰ : on écrit a^b = e^(b ln a))</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/limites/#s4">Règle de l'Hôpital</a></h3>
+    <div class="formula key">Si lim<sub>x→c</sub> f(x)/g(x) est de la forme 0/0 ou ∞/∞, alors
+lim<sub>x→c</sub> f(x)/g(x) = lim<sub>x→c</sub> f′(x)/g′(x)
+à condition que f et g soient dérivables au voisinage de c (sauf peut-être en c), que g′ ne s'annule pas dans ce voisinage, et que la limite de f′/g′ existe (ou soit infinie).</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/limites/#s5">Comparaison, théorème des gendarmes et limite séquentielle</a></h3>
+    <div class="formula key">Si f(x) ≤ g(x) sur I :
+si f et g ont une limite finie en c, alors lim<sub>c</sub> f ≤ lim<sub>c</sub> g
+si lim<sub>c</sub> f = +∞, alors lim<sub>c</sub> g = +∞
+si lim<sub>c</sub> g = −∞, alors lim<sub>c</sub> f = −∞</div>
+    <div class="formula key">Si f(x) ≤ g(x) ≤ h(x) sur I, et si f et h ont la même limite ℓ en c,
+alors g a une limite en c et lim<sub>c</sub> g = ℓ.</div>
+    <div class="formula key">lim<sub>x→a</sub> f(x) = L  ⇔  lim<sub>n→∞</sub> f(xₙ) = L pour toute suite (xₙ) qui tend vers a</div>
+    <div class="retiens"><b>À retenir.</b> Pour montrer qu'une fonction <b>n'a pas</b> de limite en a, il suffit de trouver deux suites qui tendent vers a et pour lesquelles f(xₙ) et f(yₙ) ont des limites différentes.</div>
+  </div>
+</section>
+
+<section class="fch">
+  <h2><a href="/cours/analyse/suites/">Chapitre 2 · Suites numériques</a></h2>
+  <div class="fsec"><h3><a href="/cours/analyse/suites/#s2">Sens de variation et suites bornées</a></h3>
+    <div class="formula key">(uₙ) croissante : uₙ₊₁ ≥ uₙ pour tout n      (strictement : uₙ₊₁ > uₙ)
+(uₙ) décroissante : uₙ₊₁ ≤ uₙ pour tout n      (strictement : uₙ₊₁ &lt; uₙ)
+monotone : croissante ou décroissante</div>
+    <div class="formula key">majorée : il existe M tel que uₙ ≤ M pour tout n
+minorée : il existe m tel que uₙ ≥ m pour tout n
+bornée : majorée et minorée  ⇔  (|uₙ|) est majorée</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/suites/#s3">Suites arithmétiques et géométriques</a></h3>
+    <div class="formula key">Somme arithmétique : u₀ + u₁ + … + uₙ = (n + 1) × (u₀ + uₙ)/2      (nombre de termes × moyenne du premier et du dernier)
+Somme géométrique (q ≠ 1) : u₀ + u₁ + … + uₙ = u₀ × (1 − qⁿ⁺¹)/(1 − q)
+Somme infinie (|q| &lt; 1) : u₀ + u₁ + u₂ + … = u₀ / (1 − q)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/suites/#s4">Convergence et divergence</a></h3>
+    <div class="formula key">(uₙ) converge vers L :  ∀ε > 0, ∃N ∈ ℕ, ∀n ≥ N, |uₙ − L| &lt; ε      on note lim<sub>n→∞</sub> uₙ = L</div>
+    <div class="formula key">(uₙ) croissante et majorée  →  elle converge, vers sup{uₙ}  (plus petit majorant)
+(uₙ) croissante et non majorée  →  elle tend vers +∞
+(uₙ) décroissante et minorée  →  elle converge, vers inf{uₙ}  (plus grand minorant)
+(uₙ) décroissante et non minorée  →  elle tend vers −∞</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/suites/#s5">Point fixe et suites arithmético-géométriques</a></h3>
+    <div class="formula key">Théorème du point fixe de Banach : si (X, d) est complet et si f : X → X vérifie
+d(f(x), f(y)) ≤ c d(x, y) avec c ∈ [0 ; 1[  (f contractante),
+alors f a un unique point fixe x*, et pour tout x₀ la suite xₙ₊₁ = f(xₙ) converge vers x*.</div>
+    <div class="formula key">uₙ₊₁ = a uₙ + b   (a ≠ 0 ; a = 1 : arithmétique, b = 0 : géométrique)</div>
+    <div class="formula key">uₙ = ω + (u₀ − ω) aⁿ  avec  ω = b/(1 − a)      si |a| &lt; 1 : uₙ → ω</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/suites/#s6">Suites adjacentes et suites extraites</a></h3>
+    <div class="formula key">(uₙ) et (vₙ) adjacentes : (uₙ) croissante, (vₙ) décroissante et lim (uₙ − vₙ) = 0
+alors elles convergent vers la même limite ℓ, et uₙ ≤ ℓ ≤ vₙ pour tout n</div>
+    <div class="formula key">Suite extraite (sous-suite) : vₙ = u<sub>φ(n)</sub> avec φ : ℕ → ℕ strictement croissante
+exemples : les termes pairs u₂ₙ, les termes impairs u₂ₙ₊₁
+Bolzano-Weierstrass : toute suite bornée a une sous-suite convergente</div>
+    <div class="retiens"><b>À retenir.</b> Si une suite converge vers ℓ, toutes ses sous-suites convergent vers ℓ. Donc deux sous-suites qui ont des limites différentes prouvent que la suite diverge.</div>
+  </div>
+</section>
+
+<p class="credit">D'après le cours d'Analyse de HEI A1 (JUNIA), diapos « Limites » et « Suites numériques ». Fiche construite automatiquement à partir des pages du site.</p>
+<footer class="site">Une formule manque ou est fausse ? <a href="/contact/?type=erreur&amp;matiere=Analyse%20%C2%B7%20fiche%20formulaire">Signale-la ici</a>.</footer>
+</div>
+<script src="/assets/stats.js" defer></script>
+<script src="/assets/pwa.js" defer></script>
+</body>
+</html>

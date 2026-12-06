@@ -1,0 +1,204 @@
+
+<section class="csec" id="s1" data-toc="Continuité">
+  <div class="shead"><span class="num">1</span><h2>Continuité d'une fonction</h2><span class="meta">diapos 3 à 7 · 40 min</span></div>
+  <div class="idee"><b>L'idée.</b> Une fonction est continue en un point si on peut tracer sa courbe à cet endroit sans lever le crayon : pas de saut, pas de trou. C'est la base des limites, des dérivées et des intégrales.</div>
+  <h3>Définitions</h3>
+  <p>Soit f une fonction, D<sub>f</sub> son domaine de définition et c un réel de D<sub>f</sub>.</p>
+  <div class="formula key cours">f est continue en c si : ∀ε > 0, ∃δ > 0, ∀x ∈ D<sub>f</sub>, |x − c| &lt; δ ⇒ |f(x) − f(c)| &lt; ε
+f est continue à gauche en c si : ∀ε > 0, ∃δ > 0, ∀x ∈ D<sub>f</sub>, c − δ &lt; x &lt; c ⇒ |f(x) − f(c)| &lt; ε
+f est continue à gauche en c  ⇔  lim<sub>x→c⁻</sub> f(x) = f(c)      (de même à droite)</div>
+  <p>En clair : on peut rendre f(x) aussi proche qu'on veut de f(c) (moins de ε) en prenant x assez proche de c (moins de δ).</p>
+  <div class="retiens"><b>À retenir.</b> Les polynômes, les fonctions rationnelles, circulaires (sin, cos…), racines, puissances, logarithmes et exponentielles sont continus en tout point de leur domaine de définition. Leurs sommes, produits et quotients aussi, là où ils sont définis.</div>
+  <h3>Méthode pour montrer la continuité en un point a</h3>
+  <ol class="steps">
+    <li>Vérifier que f est <b>définie</b> en a (f(a) existe).</li>
+    <li>Calculer la <b>limite à gauche</b> et la <b>limite à droite</b> en a.</li>
+    <li>Vérifier que les deux limites sont <b>égales</b> et égales à <b>f(a)</b>.</li>
+  </ol>
+  <div class="formula key">f continue en a  ⇔  lim<sub>x→a⁻</sub> f(x) = lim<sub>x→a⁺</sub> f(x) = f(a)</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · fonction définie par morceaux (diapo 4)</div>
+    <p>f(x) = x² + 1 si x &lt; 2 ; f(2) = 5 ; f(x) = 3x − 1 si x &gt; 2. f est-elle continue en 2 ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">a. f(2) = 5 existe
+b. à gauche : lim (x² + 1) = 2² + 1 = 5      à droite : lim (3x − 1) = 3 × 2 − 1 = 5
+c. 5 = 5 = f(2)  →  f est continue en 2</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · trouver le paramètre (diapo 7)</div>
+    <p>f(x) = (x² − 4)/(x − 2) si x &lt; 2 ; f(2) = a ; f(x) = x² − 2x + 4 si x &gt; 2. Valeur de a pour que f soit continue en 2 ? Est-elle alors dérivable en 2 ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">Pour x &lt; 2 : (x² − 4)/(x − 2) = (x − 2)(x + 2)/(x − 2) = x + 2  →  limite à gauche : 4
+À droite : 2² − 2 × 2 + 4 = 4
+Continuité : a = 4
+Dérivabilité : pente à gauche (x + 2)' = 1 ; pente à droite (x² − 2x + 4)' = 2x − 2 = 2 en x = 2
+1 ≠ 2  →  f n'est pas dérivable en 2 (la courbe fait un angle)</div>
+    </div></details>
+  </div>
+  <div class="quiz">
+    <div class="q"><p>Pour montrer que f est continue en a, il suffit que…</p>
+      <div class="opts"><button>la limite à gauche existe</button><button>f(a) existe</button><button data-ok="1">les limites à gauche et à droite soient égales à f(a)</button></div>
+      <div class="fb" hidden>Il faut les trois : f(a) existe, les deux limites existent, et elles valent f(a).</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s1"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s2" data-toc="Définition d'une limite">
+  <div class="shead"><span class="num">2</span><h2>Définition d'une limite</h2><span class="meta">diapos 8 à 11 · 40 min</span></div>
+  <div class="idee"><b>L'idée.</b> « f a pour limite L en c » veut dire : quand x se rapproche de c, f(x) se rapproche de L, aussi près qu'on veut. On n'a pas besoin que f soit définie en c.</div>
+  <p>Notation : ℝ̄ = ℝ ∪ {+∞, −∞}. Le <b>voisinage</b> d'un point x<sub>0</sub> est l'ensemble des points à moins d'une distance fixée ε de x<sub>0</sub> ; pour x<sub>0</sub> réel, c'est un intervalle ouvert qui contient x<sub>0</sub>. Un voisinage de +∞ est un intervalle ouvert « qui contient +∞ », par exemple ]−1 ; +∞[ ou ℝ.</p>
+  <h3>Limite finie en un point c</h3>
+  <div class="formula key cours">lim<sub>x→c</sub> f(x) = ℓ  si  ∀ε > 0, ∃α > 0, ∀x ∈ D<sub>f</sub>, |x − c| &lt; α ⇒ |f(x) − ℓ| &lt; ε
+limite à gauche : même chose avec c − α &lt; x &lt; c      limite à droite : avec c &lt; x &lt; c + α</div>
+  <p>Exemple : f(x) = |x| en 0. Les limites à gauche et à droite valent toutes deux 0, donc la limite existe et vaut 0. Mais les limites à gauche et à droite ne sont pas toujours égales : alors la limite n'existe pas.</p>
+  <h3>Limite infinie en un point</h3>
+  <div class="formula key cours">f tend vers +∞ en c  si  ∀A ∈ ℝ, ∃α > 0, ∀x ∈ D<sub>f</sub>, 0 &lt; |x − c| &lt; α ⇒ f(x) > A
+(vers −∞ : f(x) &lt; A)</div>
+  <ul>
+    <li>lim<sub>x→0</sub> 1/x² = +∞ : la fonction dépasse n'importe quel nombre A près de 0.</li>
+    <li>f(x) = 1/x : le comportement est différent des deux côtés : lim<sub>x→0⁺</sub> 1/x = +∞ et lim<sub>x→0⁻</sub> 1/x = −∞. Pas de limite en 0.</li>
+  </ul>
+  <h3>Limites à l'infini</h3>
+  <div class="formula key cours">lim<sub>x→+∞</sub> f(x) = ℓ  si  ∀ε > 0, ∃B ∈ ℝ, ∀x ∈ D<sub>f</sub>, x > B ⇒ |f(x) − ℓ| &lt; ε
+lim<sub>x→+∞</sub> f(x) = +∞  si  ∀A ∈ ℝ, ∃B ∈ ℝ, ∀x ∈ D<sub>f</sub>, x > B ⇒ f(x) > A
+(en −∞ : remplacer x > B par x &lt; B ; vers −∞ : remplacer f(x) > A par f(x) &lt; A)</div>
+  <div class="coquille"><b>Coquilles des diapos.</b> Quelques restes de traduction (« and sauf mention contraire », « What happens when x approaches 0? ») et « f n'est pas bornée et majorée » au lieu de « pas majorée ». Le contenu mathématique est le même.</div>
+  <div class="quiz">
+    <div class="q"><p>lim<sub>x→0⁻</sub> 1/x vaut…</p>
+      <div class="opts"><button>+∞</button><button data-ok="1">−∞</button><button>0</button></div>
+      <div class="fb" hidden>Pour x &lt; 0 proche de 0, 1/x est négatif et très grand en valeur absolue.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s2"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s3" data-toc="Formes indéterminées">
+  <div class="shead"><span class="num">3</span><h2>Règles de calcul et formes indéterminées</h2><span class="meta">diapos 12 à 15 · 45 min</span></div>
+  <div class="idee"><b>L'idée.</b> En général, la limite d'une somme, d'un produit ou d'un quotient se calcule avec les limites de chaque morceau. Quatre cas ne permettent pas de conclure directement : ce sont les <b>formes indéterminées</b>. Il faut alors transformer l'expression.</div>
+  <div class="formula key cours">Si les limites existent (et lim g ≠ 0 pour le quotient), quand x → c :
+lim (f + g) = lim f + lim g      lim (f − g) = lim f − lim g      lim (f · g) = lim f · lim g
+lim (f / g) = lim f / lim g      lim k = k  (k constante)</div>
+  <div class="tw"><table>
+    <tr><th>Opération</th><th>Cas qui se calculent</th><th>Forme indéterminée</th></tr>
+    <tr><td>Somme</td><td>ℓ + ℓ′ ; ℓ + (+∞) = +∞ ; (+∞) + (+∞) = +∞ ; (−∞) + (−∞) = −∞</td><td><b>+∞ − ∞</b></td></tr>
+    <tr><td>Produit</td><td>ℓ · ℓ′ ; ℓ ≠ 0 fois ±∞ = ±∞ (règle des signes) ; ∞ · ∞ = ∞ (signes)</td><td><b>0 × ∞</b></td></tr>
+    <tr><td>Quotient</td><td>ℓ / ℓ′ (ℓ′ ≠ 0) ; ℓ ≠ 0 divisé par 0 = ±∞ ; ℓ / ±∞ = 0 ; ±∞ / ℓ′ = ±∞</td><td><b>0 / 0</b> et <b>∞ / ∞</b></td></tr>
+  </table></div>
+  <div class="formula key">Les 4 formes indéterminées du cours :  ∞ − ∞      0 × ∞      0/0      ∞/∞
+(avec des puissances, aussi 1^∞, 0⁰, ∞⁰ : on écrit a^b = e^(b ln a))</div>
+  <h3>Comment lever une forme indéterminée</h3>
+  <ul>
+    <li><b>Polynôme ou fraction rationnelle en ±∞</b> : on factorise par le terme de plus haut degré.</li>
+    <li><b>0/0 avec un facteur commun</b> : on factorise et on simplifie (x² − 4 = (x − 2)(x + 2)).</li>
+    <li><b>Racines</b> : on multiplie par l'expression conjuguée.</li>
+    <li>Sinon : règle de l'Hôpital (section 4) ou comparaison (section 5).</li>
+  </ul>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · conjugué (diapo 14)</div>
+    <p>lim<sub>x→0</sub> (√(1 + 3x) − 1)/x ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">Forme 0/0. On multiplie en haut et en bas par √(1 + 3x) + 1 :
+(√(1 + 3x) − 1)(√(1 + 3x) + 1) = (1 + 3x) − 1 = 3x
+(√(1 + 3x) − 1)/x = 3x / (x (√(1 + 3x) + 1)) = 3 / (√(1 + 3x) + 1)
+limite : 3 / (1 + 1) = 3/2</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · fraction rationnelle en 0 et en +∞ (diapo 15)</div>
+    <p>f(x) = (7x³ − 12x² + 8x)/(5x³ + 3x² − 4x). Limites en 0 et en +∞ ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">En 0 : forme 0/0. On factorise par x : f(x) = (7x² − 12x + 8)/(5x² + 3x − 4)  →  8/(−4) = −2
+En +∞ : forme ∞/∞. On factorise par x³ : f(x) = (7 − 12/x + 8/x²)/(5 + 3/x − 4/x²)  →  7/5</div>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> « 1/0 » n'est pas une forme indéterminée : un nombre non nul divisé par quelque chose qui tend vers 0 donne ±∞. Il faut juste étudier le signe (à gauche ou à droite).</div>
+  <div class="quiz">
+    <div class="q"><p>Laquelle n'est <b>pas</b> une forme indéterminée ?</p>
+      <div class="opts"><button>0/0</button><button>∞ − ∞</button><button data-ok="1">+∞ + ∞</button></div>
+      <div class="fb" hidden>+∞ + (+∞) = +∞ : les deux termes vont dans le même sens.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="L'Hôpital">
+  <div class="shead"><span class="num">4</span><h2>Règle de l'Hôpital</h2><span class="meta">diapo 16 · 25 min</span></div>
+  <div class="idee"><b>L'idée.</b> Devant une forme 0/0 ou ∞/∞, on peut remplacer le quotient des fonctions par le quotient de leurs dérivées.</div>
+  <div class="formula key cours">Si lim<sub>x→c</sub> f(x)/g(x) est de la forme 0/0 ou ∞/∞, alors
+lim<sub>x→c</sub> f(x)/g(x) = lim<sub>x→c</sub> f′(x)/g′(x)
+à condition que f et g soient dérivables au voisinage de c (sauf peut-être en c), que g′ ne s'annule pas dans ce voisinage, et que la limite de f′/g′ existe (ou soit infinie).</div>
+  <p>On peut l'appliquer plusieurs fois de suite, en vérifiant les conditions à chaque étape.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 16</div>
+    <p>lim<sub>x→0</sub> (eˣ − 1)/x ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">Forme 0/0. f(x) = eˣ − 1, g(x) = x  →  f′(x) = eˣ, g′(x) = 1
+lim eˣ/1 = e⁰ = 1</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · deux fois de suite (diapo 21)</div>
+    <p>lim<sub>x→0</sub> (sin x − x)/x³ ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">0/0 : dérivées (cos x − 1)/(3x²)  →  encore 0/0
+dérivées (−sin x)/(6x)  →  encore 0/0
+dérivées (−cos x)/6  →  −1/6</div>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> On dérive f et g <b>séparément</b>, pas le quotient f/g. Et on vérifie d'abord qu'on a bien 0/0 ou ∞/∞ : sinon la règle donne un résultat faux.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="Gendarmes et suites">
+  <div class="shead"><span class="num">5</span><h2>Comparaison, théorème des gendarmes et limite séquentielle</h2><span class="meta">diapos 17 à 22 · 45 min</span></div>
+  <h3>Comparaison</h3>
+  <div class="formula key cours">Si f(x) ≤ g(x) sur I :
+si f et g ont une limite finie en c, alors lim<sub>c</sub> f ≤ lim<sub>c</sub> g
+si lim<sub>c</sub> f = +∞, alors lim<sub>c</sub> g = +∞
+si lim<sub>c</sub> g = −∞, alors lim<sub>c</sub> f = −∞</div>
+  <p>Ces résultats restent vrais si c est au bord de I, et pour c = ±∞.</p>
+  <h3>Théorème des gendarmes</h3>
+  <div class="formula key cours">Si f(x) ≤ g(x) ≤ h(x) sur I, et si f et h ont la même limite ℓ en c,
+alors g a une limite en c et lim<sub>c</sub> g = ℓ.</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 21</div>
+    <p>lim<sub>x→0</sub> x² sin(1/x) ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">−1 ≤ sin(1/x) ≤ 1, donc −x² ≤ x² sin(1/x) ≤ x²
+−x² → 0 et x² → 0  →  par les gendarmes, lim x² sin(1/x) = 0</div>
+    </div></details>
+  </div>
+  <h3>Limite séquentielle</h3>
+  <div class="formula key cours">lim<sub>x→a</sub> f(x) = L  ⇔  lim<sub>n→∞</sub> f(xₙ) = L pour toute suite (xₙ) qui tend vers a</div>
+  <div class="retiens"><b>À retenir.</b> Pour montrer qu'une fonction <b>n'a pas</b> de limite en a, il suffit de trouver deux suites qui tendent vers a et pour lesquelles f(xₙ) et f(yₙ) ont des limites différentes.</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 19</div>
+    <p>g(x) = |x|/x (x ≠ 0). Montrer avec deux suites que g n'a pas de limite en 0.</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">xₙ = 1/n → 0 et g(xₙ) = (1/n)/(1/n) = 1 → 1
+yₙ = −1/n → 0 et g(yₙ) = (1/n)/(−1/n) = −1 → −1
+1 ≠ −1  →  g n'a pas de limite en 0</div>
+    </div></details>
+  </div>
+  <div class="coquille"><b>Coquilles des diapos 17 et 18.</b> Diapo 17 : « si lim g = −∞ alors lim f ≤ −∞ » : il faut lire lim f = −∞. Diapo 18 : l'exemple écrit « car lim ln(1/n) = 0 » : c'est ln(1 + 1/n) qui tend vers ln 1 = 0 (ln(1/n) tend vers −∞).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="exos">
+  <div class="shead"><h2>Exercices du chapitre</h2><span class="meta">applications des diapos 5 à 22</span></div>
+  <div class="ex"><h4>Diapo 5 · f(x) = ln(x − 1) est continue sur son domaine <span class="tag">section 1</span></h4>
+    <details class="hint"><summary>Méthode et résultat</summary><div><p>Domaine : x − 1 &gt; 0, soit <span class="res">]1 ; +∞[</span>. x ↦ x − 1 est continue (polynôme) et à valeurs dans ]0 ; +∞[, où ln est continue : la composée est continue sur ]1 ; +∞[.</p></div></details></div>
+  <div class="ex"><h4>Diapo 6 · f(x) = (x + 2)(x − 1)/(x ln x), f(1) = 3 <span class="tag">section 1</span></h4>
+    <details class="hint"><summary>Méthode et résultat</summary><div><p>Sur ]1 ; +∞[ : quotient de fonctions continues, x ln x ≠ 0. En 1 : forme 0/0 ; avec l'Hôpital sur (x − 1)/ln x → 1/(1/x) = 1, donc f(x) → 3 × 1 / 1 = <span class="res">3 = f(1)</span> : f est continue en 1, donc sur [1 ; +∞[.</p></div></details></div>
+  <div class="ex"><h4>Diapo 7 · trouver a pour la continuité en 2 <span class="tag">section 1</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p>Voir l'exemple de la section 1 : <span class="res">a = 4</span>, f continue mais pas dérivable en 2 (pentes 1 et 2).</p></div></details></div>
+  <div class="ex"><h4>Diapos 14 et 15 · conjugué et fraction rationnelle <span class="tag">section 3</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p><span class="res">3/2</span> ; en 0 : <span class="res">−2</span>, en +∞ : <span class="res">7/5</span> (exemples de la section 3).</p></div></details></div>
+  <div class="ex"><h4>Diapo 19 · |x|/x n'a pas de limite en 0 <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p>Suites 1/n et −1/n : limites <span class="res">1 et −1</span> (exemple de la section 5).</p></div></details></div>
+  <div class="ex"><h4>Diapo 20 · trois limites <span class="tag">sections 3 et 4</span></h4>
+    <details class="hint"><summary>Méthode et résultats</summary><div><p>lim<sub>x→2</sub> (x² − 4)/(x − 2) = lim (x + 2) = <span class="res">4</span>. lim<sub>x→0⁺</sub> (1/x)ˣ = lim e^(−x ln x) et x ln x → 0, donc <span class="res">1</span>. lim<sub>x→+∞</sub> [ln(1 + x)/ln x]^(x ln x) : ln(1 + x)/ln x = 1 + ln(1 + 1/x)/ln x ≈ 1 + 1/(x ln x), et (1 + 1/N)^N → e avec N = x ln x : <span class="res">e</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 21 · trois limites en 0 <span class="tag">sections 4 et 5</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>x² sin(1/x) → <span class="res">0</span> (gendarmes) ; (sin x − x)/x³ → <span class="res">−1/6</span> (l'Hôpital trois fois) ; (x² − 1)/(x − 1) en 0 : pas d'indétermination, (0 − 1)/(0 − 1) = <span class="res">1</span> (si l'énoncé voulait x → 1 : forme 0/0, x + 1 → 2).</p></div></details></div>
+  <div class="ex"><h4>Diapo 22 · x sin(1/x) et continuité en 0 <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Méthode et résultat</summary><div><p>|f(uₙ)| = |uₙ| |sin(1/uₙ)| ≤ |uₙ| → 0, donc f(uₙ) → 0 pour toute suite uₙ → 0 : par la limite séquentielle, <span class="res">lim<sub>x→0</sub> f(x) = 0 = f(0)</span> : f est continue en 0.</p></div></details></div>
+</section>

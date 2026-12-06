@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2453b8">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<title>Chapitre 2 · Suites numériques · Analyse · profbob.fr</title>
+<meta name="description" content="Analyse, chapitre 2 : définition et notation d'une suite, sens de variation et suites bornées, suites arithmétiques et géométriques, convergence et divergence, point fixe e. Cours, exemples corrigés et exercices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/notation.css">
+<link rel="stylesheet" href="/assets/cours.css">
+<script src="/assets/notation.js" defer></script>
+</head>
+<body data-cours="analyse-suites" data-matiere="analyse" data-ch="suites" data-nota-all data-nota-profil="thermo">
+<header class="topbar"><div class="in">
+  <a class="brand" href="/"><i>p</i>profbob</a>
+  <nav aria-label="Navigation du site">
+    <a href="/">Accueil</a>
+    <a href="/matieres/" aria-current="page">Matières</a>
+    <a href="/notes/">Notes</a>
+    <a class="opt" href="/mini-ds/">Mini-DS</a>
+    <a href="/contact/">Contact</a>
+    <a class="srch" href="/recherche/" aria-label="Rechercher" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+<header class="chero">
+  <div class="eyebrow"><a href="/matieres/analyse/">← Analyse</a> · Chapitre 2 sur 2</div>
+  <h1>Suites numériques</h1>
+  <p class="lead">Définitions, sens de variation et bornes, suites arithmétiques et géométriques, convergence, point fixe et suites arithmético-géométriques, suites adjacentes et extraites.</p>
+  <div class="chips"><span class="chip"><b>6</b> sections</span><span class="chip">≈ 3 h 30</span><span class="chip">Chapitre 2 · diapos « Suites numériques »</span><span class="chip">Cours de maths HEI A1 (JUNIA)</span><span class="chip">Prérequis : <a href="/cours/analyse/limites/">chapitre 1</a></span></div>
+  <div class="ctools"><a class="btn" href="/mini-ds/?m=analyse&amp;ch=suites">Mini-DS du chapitre ▸</a><a class="btn ghost" href="/flashcards/?m=analyse&amp;ch=suites">Flashcards</a></div>
+  <div class="cprog" id="cprog"><span class="bar"><i></i></span><span class="pv">0 section comprise</span></div>
+</header>
+</div>
+
+<nav class="ctoc" aria-label="Sommaire du chapitre"><div class="in">
+  <a href="#s1"><span class="n">1</span>Définitions</a>
+  <a href="#s2"><span class="n">2</span>Variations et bornes</a>
+  <a href="#s3"><span class="n">3</span>Arithmétiques et géométriques</a>
+  <a href="#s4"><span class="n">4</span>Convergence</a>
+  <a href="#s5"><span class="n">5</span>Arithmético-géométriques</a>
+  <a href="#s6"><span class="n">6</span>Adjacentes et extraites</a>
+  <a href="#exos">Exercices</a>
+  <a href="#train">S'entraîner</a>
+</div></nav>
+
+<div class="wrap">
+<div data-notations="analyse"></div>
+
+<section class="csec" id="s1" data-toc="Définitions">
+  <div class="shead"><span class="num">1</span><h2>Définition et notation d'une suite</h2><span class="meta">diapos 3 à 5 · 20 min</span></div>
+  <div class="idee"><b>L'idée.</b> Une suite est une liste ordonnée de nombres u₀, u₁, u₂… : à chaque entier n, on associe un nombre uₙ. C'est une fonction de ℕ dans ℝ.</div>
+  <div class="tw"><table>
+    <tr><th>Forme</th><th>Principe</th><th>Exemple</th></tr>
+    <tr><td><b>explicite</b></td><td>uₙ = f(n) : on calcule n'importe quel terme directement</td><td>uₙ = 3n + 2</td></tr>
+    <tr><td><b>par récurrence</b></td><td>uₙ₊₁ = f(uₙ) et un premier terme : chaque terme vient du précédent</td><td>u₁ = 5 et uₙ₊₁ = uₙ + 3</td></tr>
+    <tr><td><b>implicite</b></td><td>les termes vérifient une propriété</td><td>aₙ² + aₙ₋₁² = 2 avec a₁ = 1</td></tr>
+  </table></div>
+  <h3>Exemples célèbres</h3>
+  <ul>
+    <li><b>Fibonacci</b> : u₀ = 0, u₁ = 1, chaque terme est la somme des deux précédents : 0, 1, 1, 2, 3, 5, 8… Le quotient de deux termes consécutifs tend vers le nombre d'or φ ≈ 1,618.</li>
+    <li><b>Suite harmonique</b> : Hₙ = 1/n (les inverses des entiers).</li>
+    <li><b>Nombres de Catalan</b> : cₙ = (1/(n + 1)) × C(2n, n) : 1, 1, 2, 5, 14, 42, 132, 429…</li>
+    <li><b>Collatz</b> : si le terme est pair on le divise par 2, s'il est impair on le multiplie par 3 et on ajoute 1. À partir de 6 : 6, 3, 10, 5, 16, 8, 4, 2, 1. La conjecture (on arrive toujours à 1) n'est toujours pas démontrée.</li>
+    <li>La suite des nombres premiers : 2, 3, 5, 7, 11…</li>
+  </ul>
+  <div class="coquille"><b>Coquille de la diapo 4.</b> La formule de Catalan est écrite c<sub>m</sub> à gauche avec n à droite : c'est cₙ = (1/(n + 1)) C(2n, n).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s1"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s2" data-toc="Variations et bornes">
+  <div class="shead"><span class="num">2</span><h2>Sens de variation et suites bornées</h2><span class="meta">diapos 6 à 8 · 30 min</span></div>
+  <div class="formula key cours">(uₙ) croissante : uₙ₊₁ ≥ uₙ pour tout n      (strictement : uₙ₊₁ > uₙ)
+(uₙ) décroissante : uₙ₊₁ ≤ uₙ pour tout n      (strictement : uₙ₊₁ &lt; uₙ)
+monotone : croissante ou décroissante</div>
+  <div class="formula key cours">majorée : il existe M tel que uₙ ≤ M pour tout n
+minorée : il existe m tel que uₙ ≥ m pour tout n
+bornée : majorée et minorée  ⇔  (|uₙ|) est majorée</div>
+  <h3>Méthodes pour le sens de variation</h3>
+  <ul>
+    <li>Étudier le signe de <b>uₙ₊₁ − uₙ</b>.</li>
+    <li>Si tous les termes sont positifs : comparer <b>uₙ₊₁ / uₙ</b> à 1.</li>
+    <li>Si uₙ = f(n) : étudier les variations de f sur [0 ; +∞[.</li>
+  </ul>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 7</div>
+    <p>aₙ = n² − 2n + 1 pour n ≥ 1 : croissante, décroissante, bornée ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">aₙ = (n − 1)²  →  0, 1, 4, 9…
+aₙ₊₁ − aₙ = n² − (n − 1)² = 2n − 1 > 0 pour n ≥ 1  →  croissante
+minorée par 0 mais pas majorée (aₙ → +∞)  →  pas bornée : réponse A</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 8</div>
+    <p>cₙ = (n² + 3n + 1)/(2n² + 5) : monotone ? bornée ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">c₀ = 0,2 ; c₁ = 5/7 ≈ 0,714 ; c₂ = 11/13 ≈ 0,846 ; c₃ = 19/23 ≈ 0,826 ; c₄ = 29/37 ≈ 0,784
+elle monte puis descend  →  pas monotone
+0 &lt; cₙ ≤ 1 et cₙ → 1/2 (termes de plus haut degré)  →  bornée
+réponse F : bornée mais pas monotone</div>
+    </div></details>
+  </div>
+  <div class="quiz">
+    <div class="q"><p>La suite (−1)ⁿ est…</p>
+      <div class="opts"><button>croissante</button><button>non bornée</button><button data-ok="1">bornée mais pas monotone</button></div>
+      <div class="fb" hidden>Elle vaut 1, −1, 1, −1… : bornée par 1, elle monte et descend sans arrêt.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s2"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s3" data-toc="Arithmétiques et géométriques">
+  <div class="shead"><span class="num">3</span><h2>Suites arithmétiques et géométriques</h2><span class="meta">diapos 13 et 14 · 30 min</span></div>
+  <div class="tw"><table>
+    <tr><th></th><th>Arithmétique (raison r)</th><th>Géométrique (raison q)</th></tr>
+    <tr><td>Définition</td><td>uₙ₊₁ = uₙ + r (différence constante)</td><td>uₙ₊₁ = q × uₙ (rapport constant)</td></tr>
+    <tr><td>Terme général</td><td>uₙ = u₀ + n r = u₁ + (n − 1) r</td><td>uₙ = u₀ qⁿ = u₁ qⁿ⁻¹</td></tr>
+    <tr><td>Limite</td><td>+∞ si r &gt; 0, −∞ si r &lt; 0</td><td>0 si |q| &lt; 1 ; +∞ si q &gt; 1 (u₀ &gt; 0) ; diverge si q ≤ −1</td></tr>
+  </table></div>
+  <div class="formula key">Somme arithmétique : u₀ + u₁ + … + uₙ = (n + 1) × (u₀ + uₙ)/2      (nombre de termes × moyenne du premier et du dernier)
+Somme géométrique (q ≠ 1) : u₀ + u₁ + … + uₙ = u₀ × (1 − qⁿ⁺¹)/(1 − q)
+Somme infinie (|q| &lt; 1) : u₀ + u₁ + u₂ + … = u₀ / (1 − q)</div>
+  <div class="coquille"><b>Notations des diapos 13 et 14.</b> Les diapos mélangent deux conventions (premier terme a₁ ou u₀, raison d ou r). Les formules ci-dessus partent de u₀ : la somme de u₀ à uₙ compte <b>n + 1</b> termes. Si la suite commence à u₁, la somme des n premiers termes est n (u₁ + uₙ)/2 et u₁ (1 − qⁿ)/(1 − q). Sur la diapo 14, la somme infinie s'écrit avec le premier terme de la somme (a₁ si on commence à 1).</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · désintégration (diapo 26)</div>
+    <p>Pₙ₊₁ = 0,9 Pₙ avec P₀ = 1000. Quantité après 10 périodes ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">Suite géométrique de raison 0,9 : Pₙ = 1000 × 0,9ⁿ
+P₁₀ = 1000 × 0,9¹⁰ = 348,7</div>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Compte bien les termes : de u₀ à uₙ il y en a n + 1, de u₁ à uₙ il y en a n.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="Convergence">
+  <div class="shead"><span class="num">4</span><h2>Convergence et divergence</h2><span class="meta">diapos 9 à 12 · 1 h</span></div>
+  <div class="idee"><b>L'idée.</b> Une suite converge vers L si ses termes finissent par rester aussi près qu'on veut de L. Sinon, elle diverge : elle part à l'infini ou elle oscille.</div>
+  <div class="formula key cours">(uₙ) converge vers L :  ∀ε > 0, ∃N ∈ ℕ, ∀n ≥ N, |uₙ − L| &lt; ε      on note lim<sub>n→∞</sub> uₙ = L</div>
+  <ul>
+    <li><b>Unicité</b> : une suite a au plus une limite.</li>
+    <li><b>Produit</b> : (suite bornée) × (suite qui tend vers 0) → 0.</li>
+    <li><b>Divergence</b> : la suite tend vers ±∞ (uₙ = n) ou oscille sans se fixer (uₙ = (−1)ⁿ).</li>
+  </ul>
+  <h3>Théorème de convergence monotone</h3>
+  <div class="formula key cours">(uₙ) croissante et majorée  →  elle converge, vers sup{uₙ}  (plus petit majorant)
+(uₙ) croissante et non majorée  →  elle tend vers +∞
+(uₙ) décroissante et minorée  →  elle converge, vers inf{uₙ}  (plus grand minorant)
+(uₙ) décroissante et non minorée  →  elle tend vers −∞</div>
+  <p>Pour les suites aussi, on dispose du théorème des gendarmes : si vₙ ≤ uₙ ≤ wₙ et si vₙ et wₙ tendent vers la même limite ℓ, alors uₙ → ℓ.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 11</div>
+    <p>u₀ = 1/2 et uₙ₊₁ = uₙ − uₙ³. Montrer que uₙ ∈ ]0 ; 1[, que la suite décroît, puis qu'elle converge vers 0.</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">1. Récurrence : u₀ = 1/2 ∈ ]0 ; 1[. Si uₙ ∈ ]0 ; 1[, alors uₙ₊₁ = uₙ (1 − uₙ²) : produit de deux nombres de ]0 ; 1[, donc dans ]0 ; 1[.
+2. uₙ₊₁ − uₙ = −uₙ³ &lt; 0  →  décroissante
+3. Décroissante et minorée par 0 : elle converge vers ℓ ≥ 0. En passant à la limite : ℓ = ℓ − ℓ³, donc ℓ³ = 0, ℓ = 0.</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · forme indéterminée ∞ − ∞ (diapo 24)</div>
+    <p>Cₙ = √(n² + n) − n : limite ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">Conjugué : Cₙ = (n² + n − n²)/(√(n² + n) + n) = n/(√(n² + n) + n)
+on divise par n : Cₙ = 1/(√(1 + 1/n) + 1)  →  1/2</div>
+    </div></details>
+  </div>
+  <div class="coquille"><b>Coquilles des diapos 9 et 10.</b> Dans la définition, il faut « pour tout n ≥ N » (et non « pour tout entier naturel n »). « Bornée et majorée » veut simplement dire <b>majorée</b> (et « bornée minorée » : minorée).</div>
+  <div class="quiz">
+    <div class="q"><p>vₙ = (−1)ⁿ / n…</p>
+      <div class="opts"><button>diverge car elle oscille</button><button data-ok="1">converge vers 0</button><button>tend vers −∞</button></div>
+      <div class="fb" hidden>(−1)ⁿ est bornée et 1/n → 0 : le produit tend vers 0.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="Arithmético-géométriques">
+  <div class="shead"><span class="num">5</span><h2>Point fixe et suites arithmético-géométriques</h2><span class="meta">diapos 15 à 19 · 45 min</span></div>
+  <h3>Quelques définitions</h3>
+  <ul>
+    <li><b>Suite de Cauchy</b> : ses termes deviennent aussi proches qu'on veut <b>les uns des autres</b> à partir d'un certain rang. Toute suite convergente est de Cauchy ; la réciproque est vraie dans ℝ (ℝ est <b>complet</b>), mais pas dans ℚ : les approximations décimales de √2 forment une suite de Cauchy de rationnels dont la limite n'est pas rationnelle.</li>
+    <li><b>Espace métrique</b> : ensemble muni d'une distance d (positive, symétrique, inégalité triangulaire, d(x, y) = 0 ⇔ x = y). Il est <b>complet</b> si toute suite de Cauchy y converge.</li>
+    <li><b>Point fixe</b> de f : un x tel que f(x) = x (intersection de la courbe avec la droite y = x).</li>
+  </ul>
+  <div class="formula key cours">Théorème du point fixe de Banach : si (X, d) est complet et si f : X → X vérifie
+d(f(x), f(y)) ≤ c d(x, y) avec c ∈ [0 ; 1[  (f contractante),
+alors f a un unique point fixe x*, et pour tout x₀ la suite xₙ₊₁ = f(xₙ) converge vers x*.</div>
+  <h3>Suites arithmético-géométriques</h3>
+  <div class="formula key cours">uₙ₊₁ = a uₙ + b   (a ≠ 0 ; a = 1 : arithmétique, b = 0 : géométrique)</div>
+  <ol class="steps">
+    <li>Chercher le <b>point fixe</b> ω : solution de ω = a ω + b, soit ω = b/(1 − a) (a ≠ 1).</li>
+    <li>Poser <b>vₙ = uₙ − ω</b>.</li>
+    <li>Montrer que (vₙ) est <b>géométrique de raison a</b> : vₙ₊₁ = a uₙ + b − ω = a uₙ − a ω = a vₙ.</li>
+    <li>En déduire <b>uₙ = ω + (u₀ − ω) aⁿ</b>.</li>
+  </ol>
+  <div class="formula key">uₙ = ω + (u₀ − ω) aⁿ  avec  ω = b/(1 − a)      si |a| &lt; 1 : uₙ → ω</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 19</div>
+    <p>uₙ₊₁ = 3uₙ + 2 et u₀ = 1. Point fixe, suite (vₙ), forme explicite.</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">ω = 3ω + 2  →  ω = −1
+vₙ = uₙ + 1 : vₙ₊₁ = 3uₙ + 2 + 1 = 3(uₙ + 1) = 3vₙ  →  géométrique de raison 3, v₀ = 2
+uₙ = 2 × 3ⁿ − 1</div>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · refroidissement (diapo 28)</div>
+    <p>Tₙ₊₁ = 0,8 Tₙ + 20, T₀ = 150 °C. Température limite, expression de Tₙ, et rang où l'écart à la limite passe sous 10 °C ?</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">ω = 0,8 ω + 20  →  ω = 100 °C (régime stationnaire)
+Tₙ = 100 + 50 × 0,8ⁿ
+50 × 0,8ⁿ &lt; 10  ⇔  0,8ⁿ &lt; 0,2  ⇔  n > ln 0,2 / ln 0,8 = 7,21  →  n = 8</div>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Quand on divise une inégalité par ln 0,8 (négatif), on change son sens.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s6" data-toc="Adjacentes et extraites">
+  <div class="shead"><span class="num">6</span><h2>Suites adjacentes et suites extraites</h2><span class="meta">diapos 20 à 22 · 30 min</span></div>
+  <div class="formula key cours">(uₙ) et (vₙ) adjacentes : (uₙ) croissante, (vₙ) décroissante et lim (uₙ − vₙ) = 0
+alors elles convergent vers la même limite ℓ, et uₙ ≤ ℓ ≤ vₙ pour tout n</div>
+  <div class="formula key cours">Suite extraite (sous-suite) : vₙ = u<sub>φ(n)</sub> avec φ : ℕ → ℕ strictement croissante
+exemples : les termes pairs u₂ₙ, les termes impairs u₂ₙ₊₁
+Bolzano-Weierstrass : toute suite bornée a une sous-suite convergente</div>
+  <div class="retiens"><b>À retenir.</b> Si une suite converge vers ℓ, toutes ses sous-suites convergent vers ℓ. Donc deux sous-suites qui ont des limites différentes prouvent que la suite diverge.</div>
+  <div class="example">
+    <div class="eyebrow">Exemple corrigé · diapo 22</div>
+    <p>uₙ = (−1)ⁿ (1 + 1/n) : sous-suites paire et impaire, puis convergence de (uₙ).</p>
+    <details class="sol"><summary>Voir la correction</summary><div>
+      <div class="formula">u₂ₙ = 1 + 1/(2n)  →  1
+u₂ₙ₊₁ = −(1 + 1/(2n + 1))  →  −1
+deux limites différentes  →  (uₙ) diverge</div>
+    </div></details>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s6"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="exos">
+  <div class="shead"><h2>Exercices du chapitre</h2><span class="meta">applications des diapos 7 à 28</span></div>
+  <div class="ex"><h4>Diapo 7 · est-ce une suite ? forme générale de −1, −3, −5… <span class="tag">sections 1 et 2</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>1) oui (suite infinie) ; 2) oui, une suite finie ; 3) non, 5 + 3x est une expression ; 4) non, y = 2x + 1 est une fonction de la variable réelle x ; 5) non tel quel : avec n ∈ ℝ ce n'est pas une suite (il faut n ∈ ℕ). Forme générale : <span class="res">uₙ = −(2n + 1)</span> pour n ≥ 0 (ou −2n + 1 pour n ≥ 1). aₙ = (n − 1)² : <span class="res">A, croissante</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 8 · cₙ et la suite 3, 6, 12, 24… <span class="tag">sections 2 et 3</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>cₙ : <span class="res">F, bornée mais pas monotone</span> (section 2). 3, 6, 12… est géométrique de raison 2 : aₙ = 3 × 2ⁿ⁻¹ (n ≥ 1), donc <span class="res">A, C et D vraies</span> (3 × 2ᵏ n'est jamais multiple de 9) ; B est fausse.</p></div></details></div>
+  <div class="ex"><h4>Diapos 11 et 12 · convergence <span class="tag">section 4</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>Diapo 11 : exemple de la section 4, limite <span class="res">0</span>. Diapo 12 : 1/(n + 1) → <span class="res">0</span> ; (−1)ⁿ/n → <span class="res">0</span> (bornée × tend vers 0).</p></div></details></div>
+  <div class="ex"><h4>Diapo 19 · uₙ₊₁ = 3uₙ + 2 <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p><span class="res">ω = −1, uₙ = 2 × 3ⁿ − 1</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 22 · (−1)ⁿ (1 + 1/n) <span class="tag">section 6</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p>Sous-suites vers <span class="res">1 et −1</span> : la suite diverge.</p></div></details></div>
+  <div class="ex"><h4>Diapos 24 et 25 · √(n² + n) − n et n/2ⁿ <span class="tag">section 4</span></h4>
+    <details class="hint"><summary>Méthode et résultats</summary><div><p>√(n² + n) − n → <span class="res">1/2</span> (conjugué). n/2ⁿ : pour n ≥ 4, 2ⁿ ≥ n², donc 0 ≤ n/2ⁿ ≤ 1/n ; par les gendarmes, <span class="res">n/2ⁿ → 0</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 26 · désintégration <span class="tag">section 3</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p><span class="res">P₁₀ = 1000 × 0,9¹⁰ ≈ 348,7</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 27 · culture de bactéries <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Méthode et résultats</summary><div><p>p₀ = 1 kg, p₁ = 1,15 − 0,1 = <span class="res">1,05 kg</span>, p₂ = 1,05 × 1,15 − 0,1 = <span class="res">1,1075 kg</span>. <span class="res">pₙ₊₁ = 1,15 pₙ − 0,1</span> ; point fixe ω = 0,1/0,15 = 2/3, donc pₙ = 2/3 + (1/3) × 1,15ⁿ. Multipliée par 4 : 1,15ⁿ ≥ 10, n ≥ ln 10 / ln 1,15 ≈ 16,5 → <span class="res">17 jours</span>. 30 kg : 1,15ⁿ ≥ 88, n ≥ 32,04 → dépassé au jour 33 : <span class="res">oui, il faut changer de récipient avant le 33ᵉ jour</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapo 28 · refroidissement <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p><span class="res">100 °C ; Tₙ = 100 + 50 × 0,8ⁿ ; n = 8</span> (exemple de la section 5).</p></div></details></div>
+</section>
+
+<section class="csec" id="train">
+  <div class="shead"><h2>S'entraîner sur ce chapitre</h2></div>
+  <div class="train">
+    <a href="/mini-ds/?m=analyse&amp;ch=suites"><b>Mini-DS du chapitre ▸</b><span>Valeurs tirées au hasard, corrigé détaillé, note sur 20</span></a>
+    <a href="/flashcards/?m=analyse&amp;ch=suites"><b>Flashcards ▸</b><span>Les formules du chapitre à retourner</span></a>
+    <a href="/mini-ds/?m=analyse&amp;ds=analyse"><b>DS blanc Analyse ▸</b><span>Tous les chapitres, format DS · DS du 14 au 18 déc.</span></a>
+  </div>
+  <nav class="chnav" aria-label="Chapitres"><a href="/cours/analyse/limites/"><small>◂ Chapitre 1</small>Limites</a></nav>
+</section>
+
+<p class="credit">Cours d'Analyse de HEI A1 (JUNIA), diapos « Limites » et « Suites numériques ». Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.</p>
+<footer class="site">Une erreur dans ce cours ? <a href="/contact/?type=erreur&amp;matiere=Analyse%20%C2%B7%20chapitre%202">Signale-la ici</a>.</footer>
+</div>
+<script src="/assets/notations.js"></script>
+<script src="/assets/cours.js"></script>
+<script src="/assets/stats.js" defer></script>
+<script src="/assets/pwa.js" defer></script>
+</body>
+</html>

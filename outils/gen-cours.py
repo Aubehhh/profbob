@@ -15,8 +15,17 @@ CFG = {
 'web': dict(dir='web', mid='web', nom='Création de page Web', slug='pages-web', prof='R. Gosswiller', nota='aucun', credit="Cours « Développement et Architecture Web » de R. Gosswiller (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections de TD et remarques sont ajoutés par profbob.", ds='web'),
 'embarque': dict(dir='embarque', mid='embarque', nom='Informatique embarquée', slug='informatique-embarquee', prof='D. Gheysens', nota='aucun', credit="Cours « Systèmes embarqués » de D. Gheysens (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections de TD et remarques sont ajoutés par profbob.", ds='embarque'),
 'crea': dict(dir='crea', mid='crea', nom='Créativité et Innovation', slug='creativite-innovation', prof='B. Dufossé et F. Lefebvre', nota='aucun', credit="Cours « Créativité et innovation » de B. Dufossé et F. Lefebvre (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections et remarques sont ajoutés par profbob.", ds='crea'),
+'analyse': dict(dir='analyse', mid='analyse', nom='Analyse', slug='analyse', prof='maths HEI A1 (JUNIA)', credit="Cours d'Analyse de HEI A1 (JUNIA), diapos « Limites » et « Suites numériques ». Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.", ds='analyse'),
 }[MAT]
 CHS = {}
+CHS['analyse'] = [
+  dict(id='limites', titre='Limites et continuité', court='Limites',
+       lead='Continuité d\'une fonction, définition d\'une limite (en un point, à l\'infini), règles de calcul et formes indéterminées, règle de l\'Hôpital, gendarmes et limite séquentielle.',
+       duree='≈ 3 h 15', diapos='Diapos « Limites »'),
+  dict(id='suites', titre='Suites numériques', court='Suites',
+       lead='Définitions, sens de variation et bornes, suites arithmétiques et géométriques, convergence, point fixe et suites arithmético-géométriques, suites adjacentes et extraites.',
+       duree='≈ 3 h 30', diapos='Chapitre 2 · diapos « Suites numériques »'),
+]
 CHS['crea'] = [
   dict(id='explorer', titre='Explorer et s\'inspirer : l\'innovation et sa diffusion', court='Explorer et s\'inspirer',
        lead='Découverte, invention et innovation, les 5 formes d\'innovation de Schumpeter, la diffusion selon Rogers, puis comment explorer un client, sa cible et ses concurrents.',
