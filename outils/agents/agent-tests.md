@@ -21,7 +21,9 @@ Pour chaque chapitre : toutes les formules encadrées de la page, recto = la que
 ## 4. Exercices de la page
 Les exercices des diapos et des PDF complémentaires vont dans la section `#exos` de la page chapitre (méthode, et correction complète quand les données de la figure sont lisibles et le résultat vérifié).
 
-## 5. Vérifier (obligatoire)
+## 5. Vérifier (obligatoire) — par le sous-agent `verif-profbob`
+Ce n'est pas toi qui écris les solveurs : lance le sous-agent **`verif-profbob`** (`outils/agents/verif-profbob.md`) avec `depot`, `matiere`, `chapitres`, `questions` (et `ds` en mode DS spécifique). Dans Claude Code : type d'agent `verif-profbob` ; ailleurs : agent général avec pour consigne le contenu de ce fichier + ces entrées. Il écrit les solveurs sans lire tes générateurs, lance les vérifications ci-dessous et renvoie « conforme » ou une liste d'écarts. Écart venant d'une question → corriger la question, relancer le sous-agent ; après 2 tours encore non conforme → le signaler dans la maquette. Sous-agent impossible à lancer → faire ces contrôles toi-même et le dire.
+Ce que le sous-agent contrôle :
 - Solveurs dans `outils/solveurs/<id matière>.js`, matière déclarée dans `MATS` en haut de `outils/verif-minids.js`.
 - `node outils/verif-minids.js 3000 [id]` : pour chaque question, un **solveur indépendant** (méthode différente : système linéaire, règle cyclique pour le produit vectoriel…) recalcule la réponse à partir de `v` ; contrôle aussi qu'aucun NaN/undefined n'apparaît, et qu'une réponse tapée à la française (valeur du corrigé, ou 3 chiffres significatifs) est acceptée → copies parfaites notées 20/20. Ajouter un solveur pour chaque nouvelle question.
 - Test navigateur : sur `/mini-ds/?m=<id>&ch=<chapitre>`, rendre une copie, relire les valeurs attendues, refaire le même sujet avec ces valeurs → 20/20 sans erreur JS.
@@ -33,4 +35,4 @@ Entrée : matière, chapitres concernés, date du DS (et durée si connue). Les 
 - `mini-ds/matieres.js` : `{id, nom, detail, chapitres:[…], n, min}` dans `ds` (n = nombre de questions, min = durée réelle du DS).
 - Si des types d'exercices des chapitres manquent à la banque, les ajouter (et leurs solveurs) avant.
 - Optionnel, si demandé : une page de révision `/ds/<module>-<ds id>/` (plan de révision jusqu'à la date, sujet blanc, fiche récap des formules des chapitres concernés).
-- Vérifier (`verif-minids.js`, test navigateur sur `?ds=<ds id>`), build, maquette, mise en ligne après validation.
+- Vérifier avec `verif-profbob` (entrée `ds`), build, maquette, mise en ligne après validation.
