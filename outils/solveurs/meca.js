@@ -34,6 +34,19 @@ const SOLVE={
   varignon:({x,y,Fm,t})=>[-crs([x,y,0],pol(Fm,t))[2]], // cours : + = horaire = −Mz
   moment3d:({P,Fv})=>{const m=crs(P,Fv);return [...m,nrm(m)]},
   momentres:({P,F1,F2})=>add(crs(P,F1),crs(P,F2)),
-  momentaxe:({P,Fv,d})=>[dot(d.map(x=>x/nrm(d)),crs(P,Fv))]
+  momentaxe:({P,Fv,d})=>[dot(d.map(x=>x/nrm(d)),crs(P,Fv))],
+  // chapitre 4 : systèmes d'équilibre résolus par élimination de Gauss, moments pris en B (et non en A)
+  liaisons:({n})=>[String(n)],
+  poutre:({P,T,a,L,F1,b,C,sx})=>{const Px=sx*P*T[0]/T[2],Py=-P*T[1]/T[2];
+    // inconnues [Ax, Ay, By] ; lignes : ΣFx, ΣFy, ΣM_B
+    const A=[[1,0,0],[0,1,1],[0,-L,0]],r=[-Px,F1-Py,-((a-L)*Py+(b-L)*(-F1)-C)];return gauss(A,r)},
+  console:({L,F1,b,P,th,C,sx})=>{const t=th*Math.PI/180,Fs=[[[b,0,0],[0,-F1,0]],[[L,0,0],[sx*P*Math.cos(t),-P*Math.sin(t),0]]];
+    let fx=0,fy=0,mz=0;for(const [r,Fv] of Fs){fx+=Fv[0];fy+=Fv[1];mz+=crs(r,Fv)[2]}return [-fx,-fy,-(mz-C)]},
+  potence:({l,al,n,W,d})=>{const t=al*Math.PI/180,c=[l*Math.cos(t),l*Math.sin(t),0];let fy=0,mz=0;
+    for(let i=1;i<=n;i++){const r=[c[0]+i*d,c[1],0],Fv=[0,-W,0];fy+=Fv[1];mz+=crs(r,Fv)[2]}return [-fy,-mz]}
 };
+function gauss(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];
+    for(let r=0;r<n;r++)if(r!==c){const k=M[r][c]/M[c][c];for(let j=c;j<=n;j++)M[r][j]-=k*M[c][j]}}
+  return M.map((r,i)=>r[n]/r[i])}
 module.exports=SOLVE;

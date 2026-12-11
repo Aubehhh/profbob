@@ -199,6 +199,94 @@ ${conv?'les deux sous-suites tendent vers 0 (et couvrent tous les rangs) : (uₙ
     fields:[{label:'conclusion',type:'choix',options:CONCL.slice(),ans:CONCL.indexOf(rep)}],
     sol:`Théorème de convergence monotone : croissante + majorée, ou décroissante + minorée → converge ; croissante non majorée → +∞ ; décroissante non minorée → −∞
 réponse : ${rep}`}}}
+,
+
+/* ---------- Chapitre 3 : séries ---------- */
+
+{id:'geomk',chap:'Séries géométriques',pts:2,gen(R,F){
+  const a=R.nz(-6,6),q=R.pick([0.5,-0.5,0.2,-0.2,0.25,0.8,0.75,-0.25,0.4]),k=R.int(0,3);
+  const S=a*Math.pow(q,k)/(1-q);
+  return{v:{a,q,k},text:`<p>Calcule Σ<sub>n=${k}</sub><sup>+∞</sup> ${F0(a)} × (${F0(q)})ⁿ.</p>`,
+    fields:[{label:'S',unit:'',ans:S,d:4,s:1,hint:H.dec}],
+    sol:`Série géométrique de raison q = ${F0(q)}, |q| &lt; 1 : elle converge
+premier terme (n = ${k}) : ${F0(a)} × (${F0(q)})${SUP(k)} = ${F.n(a*Math.pow(q,k),4)}
+S = premier terme / (1 − q) = ${F.n(a*Math.pow(q,k),4)} / (1 − ${q<0?'('+F0(q)+')':F0(q)}) = ${F.n(S,4)}`,
+    note:k?`<p class="mds-note">La formule a/(1 − q) suppose que la somme commence à n = 0 : ici, on prend le premier terme réellement présent (n = ${k}).</p>`:''}}},
+
+{id:'reste',chap:'Séries géométriques',pts:2,gen(R,F){
+  const q=R.pick([0.5,0.2,0.1,0.25,0.8,0.9]),p=R.int(2,5);
+  let N=0;while(Math.pow(q,N+1)/(1-q)>=Math.pow(10,-p))N++;
+  return{v:{q,p},text:`<p>On approche S = Σ<sub>n=0</sub><sup>+∞</sup> (${F0(q)})ⁿ par la somme partielle S<sub>N</sub>. Plus petit N tel que l'erreur |S − S<sub>N</sub>| soit inférieure à 10⁻${SUP(p).replace(/^/,'')} ?</p>`,
+    fields:[{label:'N',unit:'',ans:N,d:0,tol:0.01,hint:H.ent}],
+    sol:`R_N = Σ<sub>n=N+1</sub><sup>∞</sup> qⁿ = q<sup>N+1</sup> / (1 − q)   (série géométrique qui commence à n = N + 1)
+on cherche le premier N avec ${F0(q)}<sup>N+1</sup> / ${F0(1-q)} &lt; 10⁻${SUP(p)}
+N = ${N - 1} : R = ${F.n(Math.pow(q,N)/(1-q),7)} (trop grand) ; N = ${N} : R = ${F.n(Math.pow(q,N+1)/(1-q),7)} ✓
+N = ${N}, soit ${N+1} termes (u₀ à u${SUB(N)})`}}},
+
+{id:'telesc',chap:'Convergence',pts:2,gen(R,F){
+  const a=R.int(1,5),c=R.pick([1,2,3,4,6]);
+  return{v:{a,c},text:`<p>Calcule Σ<sub>n=${a}</sub><sup>+∞</sup> ${c}/(n(n + 1)).</p>`,
+    fields:[{label:'S',unit:'',ans:c/a,d:4,hint:H.dec}],
+    sol:`${c}/(n(n + 1)) = ${c} (1/n − 1/(n + 1))   (série télescopique)
+S_N = ${c} (1/${a} − 1/(N + 1))   →   ${c}/${a} = ${F.n(c/a,4)}`}}},
+
+{id:'nature',chap:'Tests de convergence',pts:2,gen(R,F){
+  const T=R.pick([['Σ 1/n³','Riemann, p = 3 &gt; 1',0],['Σ 1/√n','Riemann, p = 1/2 ≤ 1',1],['Σ 1/n','série harmonique (Riemann, p = 1)',1],['Σ n!/2ⁿ','d\'Alembert : (n + 1)/2 → +∞',1],['Σ 2ⁿ/n!','d\'Alembert : 2/(n + 1) → 0',0],
+    ['Σ 1/nⁿ','Cauchy : ⁿ√(1/nⁿ) = 1/n → 0',0],['Σ (2n/(3n + 1))ⁿ','Cauchy : 2n/(3n + 1) → 2/3 &lt; 1',0],['Σ (−1)ⁿ/n (n ≥ 1)','Leibniz : 1/n décroît vers 0',0],['Σ 1/(n ln n) (n ≥ 2)','test de l\'intégrale : ln(ln x) → +∞',1],
+    ['Σ 3 × 1,1ⁿ','géométrique, |q| = 1,1 ≥ 1',1],['Σ sin n / n²','comparaison : |sin n|/n² ≤ 1/n², convergence absolue',0],['Σ n/(n + 1)','le terme général tend vers 1, pas vers 0',1],['Σ nⁿ/n!','d\'Alembert : (1 + 1/n)ⁿ → e &gt; 1',1],['Σ 1/(n² + 1)','comparaison avec Σ 1/n²',0]]);
+  return{v:{s:T[0]},text:`<p>La série ${T[0]} converge-t-elle ?</p>`,
+    fields:[{label:'nature',type:'choix',options:['converge','diverge'],ans:T[2]}],
+    sol:`${T[0]} : ${T[1]}  →  la série ${T[2]?'diverge':'converge'}`}}},
+
+{id:'rayon',chap:'Séries entières',pts:3,gen(R,F){
+  const b=R.pick([2,3,4,5,0.5]),a=R.int(-3,3),p=R.int(0,2);
+  const t=p===0?'':p===1?'n':'n²',div=p===1?' n':p===2?' n²':'';
+  const X=a===0?'x':'(x '+(a<0?'+ ':'− ')+Math.abs(a)+')';
+  return{v:{b,a,p},text:`<p>Rayon de convergence et centre de la série entière Σ<sub>n≥1</sub> ${X}ⁿ / (${p?t+' × ':''}${F0(b)}ⁿ) ?</p>`,
+    fields:[{label:'R',unit:'',ans:b,d:3,hint:H.pos},{label:'centre a',unit:'',ans:a,d:0,tol:0.01,s:1,hint:H.sig}],
+    sol:`cₙ = 1/(${p?t+' × ':''}${F0(b)}ⁿ), centre a = ${a}
+|cₙ₊₁/cₙ| = ${p?`(${t}/${p===1?'(n + 1)':'(n + 1)²'}) × `:''}1/${F0(b)}   →   1/${F0(b)}
+R = 1 / lim |cₙ₊₁/cₙ| = ${F0(b)} : converge absolument pour |x − (${a})| &lt; ${F0(b)}`,
+    note:`<p class="mds-note">Le facteur ${p?t:'polynomial'} ne change pas le rayon (il change seulement ce qui se passe aux bornes).</p>`}}},
+
+/* ---------- Chapitre 4 : développements limités ---------- */
+
+{id:'dlcoef',chap:'DL usuels',pts:2,gen(R,F){
+  const c=R.pick([2,3,-2,-1,0.5,-3]),k=R.int(2,4),typ=R.int(0,4);
+  const fact=n=>n<=1?1:n*fact(n-1);
+  let nom,coef,etape;
+  if(typ===0){nom=`e^(${F0(c)}x)`;coef=Math.pow(c,k)/fact(k);etape=`e^u = Σ uᵏ/k! avec u = ${F0(c)}x : coefficient de x${SUP(k)} = (${F0(c)})${SUP(k)}/${k}!`}
+  else if(typ===1){nom=`ln(1 + ${F0(c)}x)`;coef=Math.pow(-1,k+1)*Math.pow(c,k)/k;etape=`ln(1 + u) = Σ (−1)ᵏ⁺¹ uᵏ/k avec u = ${F0(c)}x : coefficient = (−1)${SUP(k+1)} (${F0(c)})${SUP(k)}/${k}`}
+  else if(typ===2){nom=`1/(1 − ${F0(c)}x)`;coef=Math.pow(c,k);etape=`1/(1 − u) = 1 + u + u² + … avec u = ${F0(c)}x : coefficient = (${F0(c)})${SUP(k)}`}
+  else if(typ===3){const al=R.pick([0.5,-0.5,-1,2,3,1.5]);nom=`(1 + x)^${F0(al)}`;let p=1;for(let i=0;i<k;i++)p*=al-i;coef=p/fact(k);etape=`(1 + x)^α : coefficient de x${SUP(k)} = α(α − 1)…(α − ${k-1})/${k}! avec α = ${F0(al)}`;
+    return{v:{typ,al,k},text:`<p>Dans le DL en 0 de ${nom}, quel est le coefficient de x${SUP(k)} ?</p>`,fields:[{label:'coefficient',unit:'',ans:coef,d:4,s:1,hint:H.dec}],sol:`${etape} = ${F.n(coef,4)}`}}
+  else{nom=`cos(${F0(c)}x)`;const kk=2*R.int(1,2);coef=Math.pow(-1,kk/2)*Math.pow(c,kk)/fact(kk);etape=`cos u = 1 − u²/2 + u⁴/24 − … avec u = ${F0(c)}x : coefficient de x${SUP(kk)} = ${kk===2?'−':''}(${F0(c)})${SUP(kk)}/${kk}!`;
+    return{v:{typ,c,k:kk},text:`<p>Dans le DL en 0 de ${nom}, quel est le coefficient de x${SUP(kk)} ?</p>`,fields:[{label:'coefficient',unit:'',ans:coef,d:4,s:1,hint:H.dec}],sol:`${etape} = ${F.n(coef,4)}`}}
+  return{v:{typ,c,k},text:`<p>Dans le DL en 0 de ${nom}, quel est le coefficient de x${SUP(k)} ?</p>`,
+    fields:[{label:'coefficient',unit:'',ans:coef,d:4,s:1,hint:H.dec}],
+    sol:`${etape} = ${F.n(coef,4)}`}}},
+
+{id:'limdl',chap:'Limites par DL',pts:3,gen(R,F){
+  const a=R.pick([1,2,3,0.5,4]),typ=R.int(0,4);
+  const T=[[`(e^(${F0(a)}x) − 1 − ${F0(a)}x) / x²`,a*a/2,`e^u = 1 + u + u²/2 + o(u²) : numérateur = (${F0(a)}x)²/2 + o(x²)`],
+    [`(sin(${F0(a)}x) − ${F0(a)}x) / x³`,-Math.pow(a,3)/6,`sin u = u − u³/6 + o(u³) : numérateur = −(${F0(a)}x)³/6 + o(x³)`],
+    [`(ln(1 + ${F0(a)}x) − ${F0(a)}x) / x²`,-a*a/2,`ln(1 + u) = u − u²/2 + o(u²) : numérateur = −(${F0(a)}x)²/2 + o(x²)`],
+    [`(1 − cos(${F0(a)}x)) / x²`,a*a/2,`cos u = 1 − u²/2 + o(u²) : numérateur = (${F0(a)}x)²/2 + o(x²)`],
+    [`(e^(${F0(a)}x) − e^(−${F0(a)}x) − ${F0(2*a)}x) / x³`,Math.pow(a,3)/3,`e^u − e^(−u) = 2u + u³/3 + o(u³) : numérateur = (${F0(a)}x)³/3 + o(x³)`]][typ];
+  return{v:{a,typ},text:`<p>Avec un développement limité, calcule lim<sub>x→0</sub> ${T[0]}.</p>`,
+    fields:[{label:'limite',unit:'',ans:T[1],d:4,s:1,hint:H.dec}],
+    sol:`${T[2]}
+on divise par la puissance de x du dénominateur  →  ${F.n(T[1],4)}`}}},
+
+{id:'approx',chap:'Limites par DL',pts:2,gen(R,F){
+  const al=R.pick([0.5,-1,-0.5,1/3,2]),h=R.pick([0.02,0.04,0.05,0.1,-0.02,-0.04]);
+  const v=1+al*h+al*(al-1)/2*h*h;
+  const nom=al===0.5?`√${F0(1+h)}`:al===-1?`1/${F0(1+h)}`:al===-0.5?`1/√${F0(1+h)}`:al===2?`${F0(1+h)}²`:`∛${F0(1+h)}`;
+  return{v:{al,h},text:`<p>Avec le DL de (1 + x)<sup>α</sup> à l'ordre 2, donne une valeur approchée de ${nom}.</p>`,
+    fields:[{label:'valeur',unit:'',ans:v,d:5,tol:2e-5,hint:'5 décimales'}],
+    sol:`${nom} = (1 + x)^α avec x = ${F0(h)} et α = ${al===1/3?'1/3':F0(al)}
+(1 + x)^α ≈ 1 + α x + α(α − 1)/2 x²
+≈ 1 + ${F.n(al*h,5)} + ${F.n(al*(al-1)/2*h*h,6)} = ${F.n(v,5)}`}}}
 
 ];
 })();

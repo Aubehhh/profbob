@@ -31,5 +31,17 @@ module.exports={
   laminage:({he,hf,hfg})=>[(he-hf)/hfg],
   echangeur:({h1,h2,h3,h4})=>[(h1-h2)/(h4-h3)],
   rendement:({QC,eta})=>{const QF=QC-QC*eta/100;return [QC-QF,QF]},
-  enonces:({c})=>[c]
+  enonces:({c})=>[c],
+  // second principe (fin) et entropie : recalculs par d'autres chemins (W et Q_F via le cycle réversible, bilans écrits autrement)
+  carnot:({TC,TF,QC,QF})=>{const W=QC-QF,eta=W/QC,QFrev=QC*TF/TC,Wrev=QC-QFrev;const n=Math.abs(W-Wrev)<1e-6*QC+0.06?'réversible':(W<Wrev?'irréversible':'impossible');return [100*eta,100*Wrev/QC,n]},
+  copmax:({pac,tf,tc,Q})=>{const TF=tf+273.15,TC=tc+273.15;
+    // cycle réversible : Q_F/Q_C = T_F/T_C ; on reconstruit Q_C, Q_F et W pour 1 unité de chaleur utile
+    if(pac){const QC=Q,QF=Q*TF/TC,W=QC-QF;return [QC/W,W]}const QF=Q,QC=Q*TC/TF,W=QC-QF;return [QF/W,W]},
+  clausius:({T1,Q1,T2,Q2})=>{const I=[[Q1,T1],[-Q2,T2]].reduce((t,[q,T])=>t+q/T,0),sig=-I;return [sig,Math.abs(sig)<0.0006?'réversible':(sig>0?'irréversible':'impossible')]},
+  sgsf:({t,hfg})=>{const T=t+273.15;let s=0;const N=10;for(let i=0;i<N;i++)s+=hfg/N/T;return [s]},
+  incomp:({c,m,t1,t2})=>{const N=2000,a=t1+273.15,b=t2+273.15,h=(b-a)/N;let s=0;for(let i=0;i<N;i++){const T=a+(i+0.5)*h;s+=c*h/T}return [s,m*s]},
+  isentrope:({T1,p1,p2,k})=>{const r=0.287,cp=k*r/(k-1);return [T1*Math.exp(r/cp*Math.log(p2/p1))]},
+  tauxs:({Q1,Q2,Q3,Ta,Tb,Tr})=>{const s=Q3/Tr-Q1/Ta-Q2/Tb;return [s,s>=-1e-9?'possible':'impossible']},
+  compair:({T1,r,w})=>{const cp=1.005,R=0.287,T2=T1+w/cp,ds=cp*Math.log(T2/T1)-R*Math.log(r);const ws=cp*(T1*Math.pow(r,0.4/1.4)-T1);return [T2,ds,100*ws/w]},
+  turbair:({T1,r,w})=>{const T2s=T1/Math.pow(r,2/7);return [T2s,100*w/(1.005*(T1-T2s))]}
 };

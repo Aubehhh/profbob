@@ -34,7 +34,7 @@
 <header class="chero">
   <div class="eyebrow"><a href="/matieres/thermodynamique/">← Thermodynamique</a> · Fiche formulaire</div>
   <h1>Fiche formulaire · Thermodynamique</h1>
-  <p class="lead">Les 36 formules et points à retenir des 5 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
+  <p class="lead">Les 67 formules et points à retenir des 6 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
   <div class="ctools"><button class="btn" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button><a class="btn ghost" href="/flashcards/?m=thermo">Flashcards</a><a class="btn ghost" href="/mini-ds/?m=thermo">Mini-DS</a></div>
 </header>
 
@@ -194,6 +194,92 @@ En divisant par le débit :
 
 η = W_cycle / Q_C = 1 − Q_F / Q_C           (Eq. 5.4)</div>
     <div class="retiens"><b>Pourquoi η &lt; 1.</b> Si Q<sub>F</sub> valait 0, le moteur fonctionnerait avec un seul réservoir et fournirait du travail : Kelvin-Planck l'interdit. Il faut donc toujours rejeter une partie de la chaleur, et η &lt; 100 %.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/second-principe/#s4">Les corollaires de Carnot (moteurs, frigos, pompes à chaleur)</a></h3>
+    <div class="formula key">1. η(cycle irréversible) &lt; η(cycle réversible)      entre les deux mêmes réservoirs
+2. Tous les cycles réversibles entre les deux mêmes réservoirs ont le même η</div>
+    <div class="retiens"><b>Cycle réversible.</b> Aucune irréversibilité dans le système pendant le cycle, <b>et</b> des transferts de chaleur avec les réservoirs qui se font eux aussi de manière réversible.</div>
+    <div class="formula key">β = Q_F / W_cycle = Q_F / (Q_C − Q_F)        (Eq. 5.5, réfrigération)
+γ = Q_C / W_cycle = Q_C / (Q_C − Q_F)        (Eq. 5.6, pompe à chaleur)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/second-principe/#s5">Échelle Kelvin et performances maximales</a></h3>
+    <div class="formula key">(Q_F / Q_C)(cycle réversible) = T_F / T_C          (Eq. 5.7)
+θ(°C) = T(K) − 273,15</div>
+    <div class="formula key">Cycle moteur :           η_max = 1 − T_F / T_C            (Eq. 5.9)
+Cycle de réfrigération : β_max = T_F / (T_C − T_F)        (Eq. 5.10)
+Cycle pompe à chaleur :  γ_max = T_C / (T_C − T_F)        (Eq. 5.11)
+avec T_F et T_C en kelvins</div>
+    <div class="retiens"><b>Juger un cycle.</b> On compare la performance réelle à la performance maximale : η &lt; η<sub>max</sub> → irréversible ; η = η<sub>max</sub> → réversible ; η &gt; η<sub>max</sub> → <b>impossible</b>. Même chose avec β et γ.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/second-principe/#s6">Le cycle de Carnot</a></h3>
+    <div class="formula key">η_max = 1 − T_F / T_C          (Eq. 5.9, dans les deux cas)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/second-principe/#s7">L'inégalité de Clausius</a></h3>
+    <div class="formula key">∮ (δQ / T)_b = −σ_cycle          (Eq. 5.13)
+∮ : intégrale sur toutes les parties de la frontière et sur tout le cycle
+b : évaluée à la frontière du système (température T_b de la frontière)</div>
+    <div class="formula key">σ_cycle = 0 : aucune irréversibilité dans le système
+σ_cycle &gt; 0 : des irréversibilités sont présentes          (Eq. 5.14)
+σ_cycle &lt; 0 : impossible</div>
+  </div>
+</section>
+
+<section class="fch">
+  <h2><a href="/cours/thermo/entropie/">Chapitre 6 · Utiliser l'entropie</a></h2>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s1">Définir la variation d'entropie</a></h3>
+    <div class="formula key">S₂ − S₁ = (∫₁² δQ/T)<sub>int rev</sub>          (Eq. 6.2a)
+« int rev » : intégrale calculée le long d'une transformation intérieurement réversible de 1 à 2</div>
+    <div class="retiens"><b>Le point clé.</b> On calcule ΔS le long d'un chemin réversible imaginaire, mais comme S est une propriété, la valeur trouvée vaut pour <b>n'importe quelle</b> transformation entre 1 et 2, réversible ou non.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s2">Ce qu'il faut savoir sur l'entropie : unités, tables, diagrammes</a></h3>
+    <div class="formula key">Mélange liquide-vapeur :   s = (1 − x) s_f + x s_g = s_f + x (s_g − s_f)       (Eq. 6.4)
+Eau liquide :              s(T, p) ≈ s_f(T)                                  (Eq. 6.5)</div>
+    <div class="formula key">T ds = du + p dv          (Eq. 6.10a)
+T ds = dh − v dp          (Eq. 6.10b)</div>
+    <div class="formula key">s_g − s_f = (h_g − h_f) / T          (Eq. 6.12)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s3">Entropie et transfert de chaleur : isentropique et aire sous T-s</a></h3>
+    <div class="formula key">dS = (δQ / T)<sub>int rev</sub>          (Eq. 6.2b)</div>
+    <div class="retiens"><b>Isentropique.</b> Adiabatique (δQ = 0) <b>et</b> réversible en interne ⇒ dS = 0 : l'entropie reste constante. C'est la transformation idéale des turbines, compresseurs et tuyères (section 7).</div>
+    <div class="formula key">(δQ)<sub>int rev</sub> = T dS          Q<sub>int rev</sub> = ∫₁² T dS          (Eq. 6.23)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s4">Bilan d'entropie d'un système fermé</a></h3>
+    <div class="formula key">S₂ − S₁ = ∫₁² (δQ/T)_b + σ          (Eq. 6.24)
+variation d'entropie = transfert d'entropie + production d'entropie
+b : intégrale évaluée à la frontière du système</div>
+    <div class="formula key">σ = 0 : aucune irréversibilité dans le système
+σ &gt; 0 : irréversibilités présentes dans le système
+σ &lt; 0 : impossible</div>
+    <div class="formula key">dS/dt = Σ_j Φ_j / T_j + σ/Δt          (Eq. 6.28)
+Φ_j : flux de chaleur traversant la frontière là où la température vaut T_j
+σ/Δt : taux de production d'entropie par les irréversibilités internes</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s5">Bilan d'entropie d'un volume de contrôle</a></h3>
+    <div class="formula key">dS_vc/dt = Σ_j Φ_j/T_j + Σ_e q_m,e s_e − Σ_s q_m,s s_s + σ_vc/Δt          (Eq. 6.34)</div>
+    <div class="formula key">Régime permanent :                0 = Σ_j Φ_j/T_j + Σ_e q_m,e s_e − Σ_s q_m,s s_s + σ_vc/Δt     (Eq. 6.36)
+Une entrée (1), une sortie (2) :   0 = Σ_j Φ_j/T_j + q_m (s₁ − s₂) + σ_vc/Δt                       (Eq. 6.37)</div>
+    <div class="retiens"><b>Par kg qui s'écoule.</b> En divisant par q<sub>m</sub> : σ<sub>vc</sub>/(Δt q<sub>m</sub>) = (s₂ − s₁) − Σ (Φ<sub>j</sub>/q<sub>m</sub>)/T<sub>j</sub>. Si l'appareil est adiabatique : σ<sub>vc</sub>/(Δt q<sub>m</sub>) = s₂ − s₁.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s6">Calculer Δs : substance incompressible et gaz parfait</a></h3>
+    <div class="formula key">s₂ − s₁ = ∫ c(T)/T dT          c constante :   s₂ − s₁ = c ln(T₂/T₁)          (Eq. 6.13)</div>
+    <div class="formula key">s(T₂, v₂) − s(T₁, v₁) = c_v ln(T₂/T₁) + r ln(v₂/v₁)          (Eq. 6.21)
+s(T₂, p₂) − s(T₁, p₁) = c_p ln(T₂/T₁) − r ln(p₂/p₁)          (Eq. 6.22)</div>
+    <div class="formula key">T₂/T₁ = (p₂/p₁)^((k − 1)/k)          (s₂ = s₁, k constant)          (Eq. 6.43)
+T₂/T₁ = (v₁/v₂)^(k − 1)                                             (Eq. 6.44)
+p₂/p₁ = (v₁/v₂)^k                                                   (Eq. 6.45)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/thermo/entropie/#s7">Rendements isentropiques des turbines, compresseurs et pompes</a></h3>
+    <div class="formula key">P_méca,vc / q_m = h₁ − h₂
+(travail fourni par kg qui s'écoule)</div>
+    <div class="formula key">σ_vc / (Δt q_m) = s₂ − s₁ ≥ 0</div>
+    <div class="formula key">η<sub>T</sub><sup>is</sup> = (P_méca,vc/q_m) / (P_méca,vc/q_m)_s = (h₁ − h₂) / (h₁ − h₂s)
+(Eq. 6.46)</div>
+    <div class="formula key">−P_méca,vc / q_m = h₂ − h₁
+(travail reçu par kg)
+σ_vc / (Δt q_m) = s₂ − s₁ ≥ 0
+η<sub>C</sub><sup>is</sup> = (−P_méca,vc/q_m)_s / (−P_méca,vc/q_m) = (h₂s − h₁) / (h₂ − h₁)
+(Eq. 6.48)</div>
+    <div class="retiens"><b>Le moyen mnémotechnique.</b> Le rendement est toujours ≤ 1 : pour une turbine, le <b>réel</b> est au numérateur (on produit moins que l'idéal) ; pour un compresseur, l'<b>idéal</b> est au numérateur (on dépense plus que l'idéal).</div>
   </div>
 </section>
 

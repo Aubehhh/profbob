@@ -1,4 +1,4 @@
-/* Banque de questions du mini-DS Statique (chapitres 1 à 3), alignée sur les pages /cours/statique/… :
+/* Banque de questions du mini-DS Statique (chapitres 1 à 4), alignée sur les pages /cours/statique/… :
    mêmes chapitres, mêmes notations que le cours du prof (F = k s, (F_R)x, M_O = F d, M_O = r × F…).
    Chaque générateur tire ses valeurs au hasard (R) et renvoie :
      text   énoncé HTML         fields  cases réponse {label, unit, ans, d (décimales affichées), tol/rel, type:'angle', s:1 (signe), hint (« quoi taper »)}
@@ -254,6 +254,55 @@ M_R = ${F.vec(M)} N·m`}}},
     sol:`M_O = r × F = ${F.vec(M)} N·m
 M_a = u_a · (r × F) = ${d.map((c,i)=>'('+F.n(c)+'/'+L+')('+F.n(M[i])+')').join(' + ')}
 M_a = ${F.n(Ma,2)} N·m${Ma<0?'   (négatif : le moment tourne dans le sens opposé à u_a, règle de la main droite)':''}`}}}
+,
+
+/* ---------- Chapitre 4 : équilibre d'un solide rigide ---------- */
+
+{id:'liaisons',chap:'Liaisons',pts:2,gen(R,F){
+  const L=R.pick([['un câble tendu',1,'une force le long du câble'],['une biellette articulée soumise à deux forces',1,'une force suivant la droite qui relie ses deux articulations'],['un rouleau',1,'une force perpendiculaire à la surface'],['un contact lisse',1,'une force perpendiculaire à la surface de contact'],['un galet dans une rainure lisse',1,'une force perpendiculaire à la rainure'],
+    ['un pivot (charnière sans frottement)',2,'deux composantes Fx et Fy'],['une pièce fixée rigidement à un collier coulissant sur une tige lisse',2,'une force perpendiculaire à la tige et un moment M'],['un encastrement',3,'deux composantes Fx et Fy et un moment M']]);
+  const opts=['1','2','3'];
+  return{v:{n:L[1]},text:`<p>Dans un DCL plan, combien d'inconnues de réaction faut-il dessiner pour ${L[0]} ?</p>`,
+    fields:[{label:'inconnues',type:'choix',options:opts,ans:L[1]-1}],
+    sol:`${L[0].charAt(0).toUpperCase()+L[0].slice(1)} : ${L[2]}, soit ${L[1]} inconnue${L[1]>1?'s':''}.
+Règle : une force par translation bloquée, un moment si la rotation est bloquée.`}}},
+
+{id:'poutre',chap:'Poutre sur deux appuis',pts:4,gen(R,F){
+  const T=R.pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13]]),P=R.int(4,20)*50,a=R.int(1,4),L=R.int(a+3,a+7),F1=R.int(2,12)*50,b=R.int(1,L-1),C=R.pick([0,0,R.int(1,8)*100]),sx=R.sign();
+  const Px=sx*P*T[0]/T[2],Py=-P*T[1]/T[2];
+  // inconnues : Ax, Ay (pivot en A, x = 0), By (rouleau en B, x = L) ; couple C horaire (−)
+  const By=-(a*Py-b*F1-C)/L, Ay=-Py+F1-By, Ax=-Px;
+  return{v:{P,T,a,L,F1,b,C,sx},text:`<p>Une poutre de ${L} m repose sur un pivot en A (x = 0) et un rouleau en B (x = ${L} m, réaction verticale). Elle porte une force de ${P} N en x = ${a} m, dirigée vers le bas et vers la ${sx>0?'droite':'gauche'} (pente ${T[0]} horizontal / ${T[1]} vertical / ${T[2]}), et une force verticale de ${F1} N vers le bas en x = ${b} m${C?`, ainsi qu'un couple de ${C} N·m horaire`:''}. Poids négligé. Réactions (x vers la droite, y vers le haut) ?</p>`,
+    fields:[{label:'Ax',unit:'N',ans:Ax,d:1,s:1,hint:H.sig},{label:'Ay',unit:'N',ans:Ay,d:1,s:1,hint:H.sig},{label:'By',unit:'N',ans:By,d:1,s:1,hint:H.sig}],
+    sol:`Force inclinée : Px = ${F.n(Px,1)} N ; Py = ${F.n(Py,1)} N   (${P} × ${T[0]}/${T[2]} et ${P} × ${T[1]}/${T[2]})
+ΣFx = 0 :  Ax + (${F.n(Px,1)}) = 0   →   Ax = ${F.n(Ax,1)} N
+ΣM_A = 0 (anti-horaire +) :  By × ${L} + ${a} × (${F.n(Py,1)}) − ${F1} × ${b}${C?` − ${C}`:''} = 0   →   By = ${F.n(By,1)} N
+ΣFy = 0 :  Ay + By + (${F.n(Py,1)}) − ${F1} = 0   →   Ay = ${F.n(Ay,1)} N`,
+    note:`<p class="mds-note">Prends les moments en A : Ax et Ay y passent et disparaissent de l'équation.${C?' Le couple entre dans ΣM tel quel, jamais dans ΣF.':''} Un résultat négatif veut dire que la réaction va dans l'autre sens.</p>`}}},
+
+{id:'console',chap:'Encastrement',pts:4,gen(R,F){
+  const L=R.int(2,6),F1=R.int(2,12)*50,b=R.int(1,L-1),P=R.int(2,10)*100,th=R.pick([30,45,60]),C=R.pick([0,R.int(1,6)*50]),sx=R.sign();
+  const Px=sx*P*Math.cos(rad(th)),Py=-P*Math.sin(rad(th));
+  const Ax=-Px,Ay=F1-Py,MA=F1*b-L*Py+C;
+  return{v:{L,F1,b,P,th,C,sx},text:`<p>Une console horizontale de ${L} m est encastrée en A (x = 0). Elle porte ${F1} N vertical vers le bas en x = ${b} m et, au bout (x = ${L} m), une force de ${P} N inclinée à ${th}° sous l'horizontale, vers la ${sx>0?'droite':'gauche'}${C?`, plus un couple de ${C} N·m horaire`:''}. Poids négligé. Réactions en A (moment positif anti-horaire) ?</p>`,
+    fields:[{label:'Ax',unit:'N',ans:Ax,d:1,s:1,hint:H.sig},{label:'Ay',unit:'N',ans:Ay,d:1,s:1,hint:H.sig},{label:'M<sub>A</sub>',unit:'N·m',ans:MA,d:1,s:1,hint:'avec son signe (+ anti-horaire)'}],
+    sol:`Force inclinée : Px = ${F.n(Px,1)} N ; Py = ${F.n(Py,1)} N
+ΣFx = 0 :  Ax + (${F.n(Px,1)}) = 0   →   Ax = ${F.n(Ax,1)} N
+ΣFy = 0 :  Ay − ${F1} + (${F.n(Py,1)}) = 0   →   Ay = ${F.n(Ay,1)} N
+ΣM_A = 0 :  M_A − ${F1} × ${b} + ${L} × (${F.n(Py,1)})${C?` − ${C}`:''} = 0   →   M_A = ${F.n(MA,1)} N·m`,
+    note:`<p class="mds-note">L'encastrement donne 3 inconnues : Ax, Ay et le moment M<sub>A</sub>. La composante horizontale de la force du bout passe par A (même hauteur) : son moment est nul.</p>`}}},
+
+{id:'potence',chap:'Encastrement',pts:4,gen(R,F){
+  const l=R.int(2,4),al=R.pick([45,60,90]),n=R.int(1,3),W=R.int(1,6)*50,d=R.pick([0.5,1]);
+  const xc=l*Math.cos(rad(al)),yc=l*Math.sin(rad(al));
+  let MA=0;for(let i=1;i<=n;i++)MA+=W*(xc+i*d);
+  const Ay=n*W;
+  return{v:{l,al,n,W,d},text:`<p>Une potence est encastrée en A. Son montant de ${l} m fait ${al}° avec le sol${al===90?' (il est vertical)':''} ; au sommet, un bras horizontal part vers la droite et porte ${n} charge${n>1?'s':''} verticale${n>1?'s':''} de ${W} N, ${n>1?`espacées de ${F.n(d)} m, la première à ${F.n(d)} m du coude`:`à ${F.n(d)} m du coude`}. Poids négligé. A<sub>y</sub> et moment d'encastrement M<sub>A</sub> (positif anti-horaire) ?</p>`,
+    fields:[{label:'Ay',unit:'N',ans:Ay,d:1,s:1,hint:H.sig},{label:'M<sub>A</sub>',unit:'N·m',ans:MA,d:1,s:1,hint:'avec son signe (+ anti-horaire)'}],
+    sol:`Coude : x = ${l} cos ${al}° = ${F.n(xc,3)} m (la hauteur ne compte pas : les charges sont verticales)
+ΣFy = 0 :  Ay − ${n} × ${W} = 0   →   Ay = ${F.n(Ay,1)} N   (et Ax = 0)
+ΣM_A = 0 :  M_A − ${W} × (${Array.from({length:n},(_,i)=>F.n(xc+(i+1)*d,3)).join(' + ')}) = 0   →   M_A = ${F.n(MA,1)} N·m`,
+    note:`<p class="mds-note">Bras de levier d'une force verticale = distance <b>horizontale</b> entre A et sa ligne d'action.</p>`}}}
 
 ];
 })();

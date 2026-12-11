@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2453b8">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<title>Chapitre 4 · Équilibre d'un solide rigide · Mécanique 1 (Statique) · profbob.fr</title>
+<meta name="description" content="Mécanique 1 (Statique), chapitre 4 : les deux conditions d'équilibre d'un solide, le diagramme du corps libre et les liaisons, forces intérieures, poids et centre de gravité, écrire l'équ. Cours, exemples corrigés et exercices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/notation.css">
+<link rel="stylesheet" href="/assets/cours.css">
+<script src="/assets/notation.js" defer></script>
+</head>
+<body data-cours="statique-rigide" data-matiere="meca" data-ch="rigide" data-nota-all>
+<header class="topbar"><div class="in">
+  <a class="brand" href="/"><i>p</i>profbob</a>
+  <nav aria-label="Navigation du site">
+    <a href="/">Accueil</a>
+    <a href="/matieres/" aria-current="page">Matières</a>
+    <a href="/notes/">Notes</a>
+    <a class="opt" href="/mini-ds/">Mini-DS</a>
+    <a href="/contact/">Contact</a>
+    <a class="srch" href="/recherche/" aria-label="Rechercher" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+<header class="chero">
+  <div class="eyebrow"><a href="/matieres/mecanique/">← Mécanique 1 (Statique)</a> · Chapitre 4 sur 4</div>
+  <h1>Équilibre d'un solide rigide</h1>
+  <p class="lead">Les deux conditions d'équilibre d'un solide (forces et moments), le diagramme du corps libre, ce que transmet chaque liaison, et les poutres, clés et potences des diapos.</p>
+  <div class="chips"><span class="chip"><b>5</b> sections</span><span class="chip">≈ 2 h 30</span><span class="chip">Chapitre 4, diapos 1 à 12</span><span class="chip">Cours de E. Fernandez</span><span class="chip">Prérequis : <a href="/cours/statique/moments/">chapitre 3</a></span></div>
+  <div class="ctools"><a class="btn" href="/mini-ds/?m=meca&amp;ch=rigide">Mini-DS du chapitre ▸</a><a class="btn ghost" href="/flashcards/?m=meca&amp;ch=rigide">Flashcards</a></div>
+  <div class="cprog" id="cprog"><span class="bar"><i></i></span><span class="pv">0 section comprise</span></div>
+</header>
+</div>
+
+<nav class="ctoc" aria-label="Sommaire du chapitre"><div class="in">
+  <a href="#s1"><span class="n">1</span>Conditions</a>
+  <a href="#s2"><span class="n">2</span>DCL et liaisons</a>
+  <a href="#s3"><span class="n">3</span>Poids et forces intérieures</a>
+  <a href="#s4"><span class="n">4</span>Autres écritures</a>
+  <a href="#s5"><span class="n">5</span>Exemples corrigés</a>
+  <a href="#exos">Exercices</a>
+  <a href="#train">S'entraîner</a>
+</div></nav>
+
+<div class="wrap">
+<div data-notations="meca"></div>
+<section class="csec" id="s1" data-toc="Conditions">
+  <div class="shead"><span class="num">1</span><h2>Les deux conditions d'équilibre d'un solide</h2><span class="meta">diapos 2 et 3 · 25 min</span></div>
+  <div class="idee"><b>L'idée.</b> Une particule (chapitre 2) ne peut que glisser : ΣF = 0 suffit. Un solide, lui, peut aussi <b>tourner</b>. Pour qu'il reste immobile, il faut donc deux choses : que les forces s'annulent (pas de translation) <b>et</b> que les moments s'annulent (pas de rotation).</div>
+  <p>Dans un référentiel galiléen, un solide initialement au repos reste au repos lorsque les deux conditions sont satisfaites <b>en même temps</b> :</p>
+  <div class="formula key cours">ΣF = 0
+ΣM_O = 0</div>
+  <p>Le bilan des moments comprend les moments des forces par rapport à O (chapitre 3 : <span class="m">M_O = r × F</span> ou <span class="m">M_O = F d</span>) <b>et</b> les moments des couples appliqués. Le point O peut être choisi librement : si le solide est en équilibre, la somme des moments est nulle autour de n'importe quel point.</p>
+  <h3>Dans le plan (x, y) : trois équations scalaires</h3>
+  <p>Quand toutes les forces sont dans le plan (x, y), l'équilibre s'écrit avec trois équations. Les moments sont comptés autour de l'axe qui passe par O et qui est perpendiculaire au plan.</p>
+  <div class="formula key cours">ΣFx = 0 ;   ΣFy = 0 ;   ΣM_O = 0</div>
+  <div class="retiens"><b>Trois équations, donc trois inconnues au maximum.</b> Avec ces trois équations, on trouve au plus trois réactions inconnues. Convention de ce site : un moment est <b>positif dans le sens anti-horaire</b> (vecteur qui sort de la page), comme au chapitre 3.</div>
+  <div class="coquille"><b>Sur la diapo 3.</b> Les équations sont écrites avec des flèches sur F<sub>x</sub> et F<sub>y</sub>. Ce sont des <b>composantes</b> (des nombres avec un signe), pas des vecteurs : on écrit ΣF<sub>x</sub> = 0 sans flèche. Et M<sub>0</sub> (zéro) désigne bien le moment autour du point O (la lettre).</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 3 · l'avion au sol</div>
+    <p>Par symétrie, les deux roues principales portent chacune une charge T. En vue de côté, leurs réactions se superposent et valent ensemble 2T. Avec le poids W et la réaction R de la roue avant, l'équilibre vertical donne :</p>
+    <div class="formula">ΣFy = 0   →   2T + R − W = 0</div>
+    <p>Cette seule équation ne suffit pas (deux inconnues T et R) : il faut aussi écrire ΣM = 0 autour d'une roue, avec les distances au centre de gravité.</p>
+  </div>
+  <div class="quiz">
+    <div class="q"><p>Un solide est soumis à des forces dont la somme est nulle. Est-il forcément en équilibre ?</p>
+      <div class="opts"><button>oui, ΣF = 0 suffit</button><button data-ok="1">non, il peut tourner si ΣM ≠ 0</button><button>non, il faut aussi que le poids soit nul</button></div>
+      <div class="fb" hidden>Deux forces égales et opposées qui ne sont pas sur la même droite forment un couple : ΣF = 0 mais le solide tourne. Il faut aussi ΣM = 0.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s1"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s2" data-toc="DCL et liaisons">
+  <div class="shead"><span class="num">2</span><h2>Le diagramme du corps libre et les liaisons</h2><span class="meta">diapos 4 à 6 · 40 min</span></div>
+  <p>Le DCL représente le solide <b>isolé</b> et toutes les actions mécaniques que son environnement exerce sur lui. Trois étapes :</p>
+  <ol>
+    <li>Tracer le contour du solide choisi.</li>
+    <li>Placer les charges, les couples appliqués et le poids lorsqu'il est pris en compte.</li>
+    <li>Remplacer chaque appui par ses réactions. Indiquer les axes et les distances utiles.</li>
+  </ol>
+  <div class="retiens"><b>Comment représenter un appui ?</b> S'il bloque une <b>translation</b>, il peut exercer une <b>force</b> dans la direction bloquée. S'il bloque la <b>rotation</b>, il peut exercer un <b>couple</b> de réaction (un moment M).</div>
+  <h3>Liaisons planes à une seule inconnue</h3>
+  <div class="tw"><table>
+    <tr><th>Liaison</th><th>Réaction à représenter</th></tr>
+    <tr><td>1. Câble tendu</td><td>le long du câble, vers son ancrage (il tire)</td></tr>
+    <tr><td>2. Biellette articulée soumise à deux forces</td><td>suivant la droite qui relie ses deux articulations</td></tr>
+    <tr><td>3 à 5. Rouleau, appui à bascule, contact lisse</td><td>perpendiculaire à la surface au point de contact</td></tr>
+    <tr><td>6. Galet ou axe dans une rainure lisse</td><td>perpendiculaire à la rainure</td></tr>
+    <tr><td>7. Pièce articulée sur un collier coulissant sur une tige lisse</td><td>perpendiculaire à la tige</td></tr>
+  </table></div>
+  <h3>Liaisons planes à deux ou trois inconnues</h3>
+  <p>Au <b>pivot</b>, la rotation est libre. À l'<b>encastrement</b>, la rotation est bloquée, ce qui permet la transmission d'un couple.</p>
+  <div class="tw"><table>
+    <tr><th>Liaison</th><th>Réactions à représenter</th><th>Inconnues</th></tr>
+    <tr><td>8. Pivot ou charnière sans frottement</td><td>deux composantes de force Fx et Fy</td><td>2</td></tr>
+    <tr><td>9. Pièce fixée rigidement à un collier coulissant sur une tige lisse</td><td>une force perpendiculaire à la tige et un moment M</td><td>2</td></tr>
+    <tr><td>10. Encastrement</td><td>deux composantes de force Fx et Fy et un moment M</td><td>3</td></tr>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 520 150" width="520" role="img" aria-label="Rouleau : une force perpendiculaire ; pivot : deux composantes ; encastrement : deux composantes et un moment">
+      <g font-family="var(--mono)" font-size="12">
+        <text x="20" y="18" fill="var(--ink)" font-weight="600">rouleau · 1</text>
+        <line x1="20" y1="80" x2="130" y2="80" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="75" cy="92" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="55" y1="101" x2="95" y2="101" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="75" y1="140" x2="75" y2="106" stroke="var(--force)" stroke-width="3"/><polygon points="69,110 75,100 81,110" fill="var(--force)"/><text x="82" y="132" fill="var(--force)">Fy</text>
+        <text x="195" y="18" fill="var(--ink)" font-weight="600">pivot · 2</text>
+        <line x1="190" y1="80" x2="310" y2="80" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="250" cy="80" r="6" fill="var(--ink)"/><polygon points="238,104 262,104 250,84" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="250" y1="140" x2="250" y2="110" stroke="var(--force)" stroke-width="3"/><polygon points="244,114 250,104 256,114" fill="var(--force)"/><text x="257" y="134" fill="var(--force)">Fy</text>
+        <line x1="200" y1="118" x2="240" y2="118" stroke="var(--force)" stroke-width="3"/><polygon points="236,112 246,118 236,124" fill="var(--force)"/><text x="196" y="134" fill="var(--force)">Fx</text>
+        <text x="375" y="18" fill="var(--ink)" font-weight="600">encastrement · 3</text>
+        <rect x="370" y="40" width="14" height="80" fill="var(--muted)" opacity=".5"/>
+        <line x1="384" y1="80" x2="500" y2="80" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>
+        <line x1="420" y1="140" x2="420" y2="92" stroke="var(--force)" stroke-width="3"/><polygon points="414,96 420,86 426,96" fill="var(--force)"/><text x="427" y="134" fill="var(--force)">Fy</text>
+        <line x1="440" y1="110" x2="480" y2="110" stroke="var(--force)" stroke-width="3"/><polygon points="476,104 486,110 476,116" fill="var(--force)"/><text x="488" y="114" fill="var(--force)">Fx</text>
+        <path d="M 405 56 A 22 22 0 1 1 405 104" fill="none" stroke="var(--vec)" stroke-width="2"/><polygon points="400,100 410,108 410,97" fill="var(--vec)"/><text x="440" y="50" fill="var(--vec)">M</text>
+      </g>
+    </svg>
+    <figcaption>Ce que chaque appui bloque, il le transmet : une translation bloquée donne une force, une rotation bloquée donne un moment.</figcaption>
+  </figure>
+  <div class="trap"><b>Piège.</b> Le sens d'une réaction inconnue se choisit au hasard sur le DCL. Si le calcul donne un résultat <b>négatif</b>, la réaction va simplement dans l'autre sens : on garde le signe dans les équations suivantes et on le dit dans la réponse.</div>
+  <div class="quiz">
+    <div class="q"><p>Combien d'inconnues de réaction donne un encastrement dans le plan ?</p>
+      <div class="opts"><button>1</button><button>2</button><button data-ok="1">3</button></div>
+      <div class="fb" hidden>Il bloque les deux translations (Fx, Fy) et la rotation (moment M) : 3 inconnues.</div></div>
+    <div class="q"><p>Une poutre repose sur un pivot en A et un rouleau en B. Combien d'inconnues au total ?</p>
+      <div class="opts"><button>2</button><button data-ok="1">3</button><button>4</button></div>
+      <div class="fb" hidden>Pivot : Ax et Ay ; rouleau : une force perpendiculaire au support. Trois inconnues pour trois équations : le problème se résout.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s2"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s3" data-toc="Poids et forces intérieures">
+  <div class="shead"><span class="num">3</span><h2>Forces intérieures, poids et centre de gravité</h2><span class="meta">diapo 7 · 15 min</span></div>
+  <p>Le choix du solide isolé détermine quelles forces figurent sur son DCL. Les actions <b>entre les pièces</b> du solide isolé sont des forces intérieures : elles se compensent deux à deux (action et réaction) et n'apparaissent pas.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 7 · le moteur suspendu</div>
+    <p>On isole le moteur entier. Son diagramme comporte trois forces extérieures :</p>
+    <ul>
+      <li>les tensions T<sub>1</sub> et T<sub>2</sub>, qui tirent le moteur le long des deux brins de chaîne, vers le crochet ;</li>
+      <li>le poids W = m g, vertical vers le bas, dont la ligne d'action passe par le centre de gravité G.</li>
+    </ul>
+  </div>
+  <div class="formula key cours">W = m g     appliqué au centre de gravité G</div>
+  <div class="retiens"><b>Où placer G ?</b> Pour un solide homogène dans un champ de pesanteur uniforme, G coïncide avec le centre géométrique du volume : le milieu d'une poutre homogène, le centre d'une plaque rectangulaire.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="Autres écritures">
+  <div class="shead"><span class="num">4</span><h2>Écrire l'équilibre avec plusieurs centres de moments</h2><span class="meta">diapo 8 · 20 min</span></div>
+  <p>Les trois équations scalaires peuvent se choisir de trois façons :</p>
+  <div class="tw"><table>
+    <tr><th>Formulation</th><th>Équations d'équilibre</th><th>Choix des points</th></tr>
+    <tr><td>Deux projections de forces et un moment</td><td>ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM(O) = 0</td><td>O quelconque</td></tr>
+    <tr><td>Une projection de forces et deux moments</td><td>ΣF<sub>x</sub> = 0, ΣM(A) = 0, ΣM(B) = 0</td><td>A et B doivent avoir des abscisses différentes</td></tr>
+    <tr><td>Trois équations de moments</td><td>ΣM(A) = 0, ΣM(B) = 0, ΣM(C) = 0</td><td>A, B et C non alignés</td></tr>
+  </table></div>
+  <div class="retiens"><b>L'astuce qui fait gagner du temps.</b> Prends le centre des moments <b>là où passent le plus d'inconnues</b> (souvent le pivot) : leurs moments sont nuls, et l'équation ne contient plus qu'une seule inconnue.</div>
+  <div class="trap"><b>Piège.</b> Avec ΣM(A) = 0 et ΣM(B) = 0, il faut que la droite AB ne soit pas perpendiculaire à l'axe x (abscisses différentes). Sinon, les deux équations de moments ne disent rien de plus que ΣF<sub>x</sub> = 0, et une inconnue reste indéterminée.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="Exemples corrigés">
+  <div class="shead"><span class="num">5</span><h2>Méthode et exemples des diapos</h2><span class="meta">diapos 9 à 12 · 50 min</span></div>
+  <div class="formula key">1. DCL : solide isolé, charges, réactions des appuis, axes, distances
+2. ΣM = 0 autour du point où passent le plus d'inconnues
+3. ΣFx = 0 et ΣFy = 0 pour les réactions restantes
+4. Réponse : intensités positives, sens réel (signe négatif = sens contraire)</div>
+  <figure>
+    <svg viewBox="0 0 480 170" width="480" role="img" aria-label="Poutre de la diapo 9 : rouleau en A, pivot en B, 600 N à 45° à 2 m, 100 N à 5 m, 200 N en B">
+      <g font-family="var(--mono)" font-size="12">
+        <rect x="40" y="70" width="400" height="16" fill="var(--muted)" opacity=".45"/>
+        <circle cx="40" cy="96" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="22" y="66" fill="var(--ink)" font-weight="600">A</text>
+        <polygon points="428,110 452,110 440,88" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="448" y="66" fill="var(--ink)" font-weight="600">B</text>
+        <line x1="100" y1="16" x2="150" y2="66" stroke="var(--force)" stroke-width="3"/><polygon points="142,66 154,70 150,58" fill="var(--force)"/><text x="14" y="30" fill="var(--force)">600 N, 45°</text>
+        <line x1="325" y1="86" x2="325" y2="140" stroke="var(--force)" stroke-width="3"/><polygon points="319,134 325,146 331,134" fill="var(--force)"/><text x="333" y="138" fill="var(--force)">100 N (D)</text>
+        <line x1="440" y1="14" x2="440" y2="64" stroke="var(--force)" stroke-width="3"/><polygon points="434,58 440,70 446,58" fill="var(--force)"/><text x="384" y="20" fill="var(--force)">200 N</text>
+        <line x1="40" y1="158" x2="440" y2="158" stroke="var(--vec)" stroke-width="1"/>
+        <text x="80" y="154" fill="var(--vec)">2 m</text><text x="225" y="154" fill="var(--vec)">3 m</text><text x="370" y="154" fill="var(--vec)">2 m</text>
+        <text x="160" y="64" fill="var(--muted)">0,2 m au-dessus de l'axe AB</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 9 · poutre sur pivot et rouleau</div>
+    <p>Rouleau en A, pivot en B. Une force de 600 N inclinée à 45° est appliquée sur le dessus de la poutre, à 2 m de A et 0,2 m au-dessus de la ligne des appuis ; 100 N vertical en D (à 5 m de A) ; 200 N vertical en B (à 7 m). Poids de la poutre négligé. Réactions ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <p>DCL : en A, une seule réaction verticale A<sub>y</sub> ; en B, B<sub>x</sub> et B<sub>y</sub>. La force de 600 N se décompose en 600 cos 45° = 424,3 N horizontaux (vers la droite) et 600 sin 45° = 424,3 N verticaux (vers le bas).</p>
+      <div class="formula">ΣFx = 0 :   424,3 − Bx = 0   →   Bx = 424 N   (vers la gauche)
+ΣM_B = 0 (anti-horaire +) :
+   −Ay × 7 + 424,3 × 5 − 424,3 × 0,2 + 100 × 2 = 0   →   Ay = 319 N
+ΣFy = 0 :   Ay − 424,3 − 100 − 200 + By = 0   →   By = 405 N</div>
+      <p class="res">A<sub>y</sub> = 319 N · B<sub>x</sub> = 424 N · B<sub>y</sub> = 405 N</p>
+      <p>La composante horizontale de 600 N agit 0,2 m au-dessus de B : elle a un moment autour de B. C'est l'erreur classique de l'oublier.</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 10 · clé à molette</div>
+    <p>La clé est fixée au boulon en A. 52 N en B (à 300 mm de A, pente 5 horizontal / 12 vertical / 13, vers le bas et la gauche) et 30 N en C (à 700 mm de A, à 60° de la clé, vers le bas et la droite). La clé ne tourne pas : moment et force exercés par la vis ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <p>Le boulon agit comme un <b>encastrement</b> : A<sub>x</sub>, A<sub>y</sub> et un moment M<sub>A</sub>.</p>
+      <div class="formula">52 N :  52 × 5/13 = 20 N vers la gauche ;  52 × 12/13 = 48 N vers le bas
+30 N :  30 cos 60° = 15 N vers la droite ;  30 sin 60° = 25,98 N vers le bas
+ΣFx = 0 :   Ax − 20 + 15 = 0   →   Ax = 5,00 N
+ΣFy = 0 :   Ay − 48 − 25,98 = 0   →   Ay = 74,0 N
+ΣM_A = 0 :   M_A − 48 × 0,3 − 25,98 × 0,7 = 0   →   M_A = 32,6 N·m</div>
+      <p class="res">A<sub>x</sub> = 5,00 N · A<sub>y</sub> = 74,0 N · M<sub>A</sub> = 32,6 N·m (anti-horaire)</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 11 · poutre en unités anglaises</div>
+    <p>Pivot en A, rouleau en B à 10 ft. 500 lb à 5 ft de A (pente 3 horizontal / 4 vertical / 5, vers le bas et la droite) ; un couple de 600 lb·ft horaire en bout de poutre (15 ft). Réactions ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">500 lb :  500 × 3/5 = 300 lb vers la droite ;  500 × 4/5 = 400 lb vers le bas
+ΣFx = 0 :   Ax + 300 = 0   →   Ax = −300 lb   (donc 300 lb vers la gauche)
+ΣM_A = 0 :   By × 10 − 400 × 5 − 600 = 0   →   By = 260 lb
+ΣFy = 0 :   Ay − 400 + 260 = 0   →   Ay = 140 lb</div>
+      <p class="res">A<sub>x</sub> = 300 lb (vers la gauche) · A<sub>y</sub> = 140 lb · B<sub>y</sub> = 260 lb</p>
+      <p>Un couple n'a pas de point d'application : il entre tel quel dans ΣM, quel que soit le centre des moments, et jamais dans ΣF.</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 12 · potence encastrée</div>
+    <p>Encastrement en A. Montant de 3 m incliné à 60°, puis partie horizontale avec trois charges de 200 N à 1, 2 et 3 m du coude, et 400 N au bout, à 30° sous l'horizontale vers la droite. Réactions en A ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <p>Coude : x = 3 cos 60° = 1,5 m ; y = 3 sin 60° = 2,598 m. Charges en x = 2,5 ; 3,5 ; 4,5 m. 400 N : 346,4 N vers la droite, 200 N vers le bas, en (4,5 ; 2,598).</p>
+      <div class="formula">ΣFx = 0 :   Ax + 346,4 = 0   →   Ax = −346 N   (346 N vers la gauche)
+ΣFy = 0 :   Ay − 3 × 200 − 200 = 0   →   Ay = 800 N
+ΣM_A = 0 :   M_A − 200 × (2,5 + 3,5 + 4,5) − 200 × 4,5 − 346,4 × 2,598 = 0
+             M_A = 2100 + 900 + 900 = 3900 N·m</div>
+      <p class="res">A<sub>x</sub> = 346 N (vers la gauche) · A<sub>y</sub> = 800 N · M<sub>A</sub> = 3,90 kN·m (anti-horaire)</p>
+      <p>Le moment de la force de 400 N se calcule par ses composantes (Varignon, chapitre 3) : la composante horizontale a un bras de levier égal à la hauteur du coude.</p>
+    </div></details>
+  </div>
+  <div class="coquille"><b>Sur les diapos.</b> Diapo 9 : « le roulement en à A » (il manque un mot) ; la figure montre bien un appui à bascule en A. Diapo 11 : les données sont en pieds et en livres (lb, ft), réponses dans les mêmes unités. Les diapos portent la date « octobre 2020 » : c'est un ancien modèle, le contenu reste celui du cours.</div>
+  <div class="quiz">
+    <div class="q"><p>Un couple de 50 N·m est appliqué sur une poutre. Dans quelle équation apparaît-il ?</p>
+      <div class="opts"><button>ΣFx = 0</button><button>ΣFy = 0</button><button data-ok="1">ΣM = 0 seulement, quel que soit le point choisi</button></div>
+      <div class="fb" hidden>Un couple n'a pas de résultante (ΣF = 0) et son moment est le même autour de tous les points.</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="exos">
+  <div class="shead"><h2>Exercices</h2></div>
+  <div class="ex"><h4>Exercice type · échelle contre un mur lisse <span class="tag">2 appuis</span></h4>
+    <p>Une échelle homogène de 4 m et 200 N repose sur un sol rugueux en A et contre un mur lisse en B ; elle fait 60° avec le sol. Réactions en A et en B ?</p>
+    <details class="hint"><summary>Méthode</summary><div><p>Mur lisse : une seule force horizontale N<sub>B</sub>. Sol : A<sub>x</sub> (frottement) et A<sub>y</sub>. Poids au milieu. ΣM<sub>A</sub> = 0 : N<sub>B</sub> × 4 sin 60° − 200 × 2 cos 60° = 0 → N<sub>B</sub> = 57,7 N ; ΣF<sub>x</sub> = 0 → A<sub>x</sub> = 57,7 N (vers le mur) ; ΣF<sub>y</sub> = 0 → A<sub>y</sub> = 200 N.</p></div></details></div>
+  <div class="ex"><h4>Exercice type · console encastrée avec charge répartie remplacée par sa résultante <span class="tag">encastrement</span></h4>
+    <p>Une poutre de 2 m encastrée en A porte 300 N au bout et un couple de 100 N·m horaire. Réactions ?</p>
+    <details class="hint"><summary>Méthode</summary><div><p>A<sub>x</sub> = 0 ; A<sub>y</sub> = 300 N ; ΣM<sub>A</sub> = 0 : M<sub>A</sub> − 300 × 2 − 100 = 0 → M<sub>A</sub> = 700 N·m (anti-horaire).</p></div></details></div>
+  <div class="ex"><h4>Exercices complémentaires · Statique <span class="tag">PDF du prof</span></h4>
+    <details class="hint"><summary>Méthode</summary><div><p>Pour chaque solide : DCL (une force par translation bloquée, un moment par rotation bloquée), puis ΣM autour du point où passent le plus d'inconnues, puis ΣF<sub>x</sub> et ΣF<sub>y</sub>. Vérifie à la fin avec une équation de moments autour d'un autre point : elle doit donner 0.</p></div></details></div>
+</section>
+
+<section class="csec" id="train">
+  <div class="shead"><h2>S'entraîner sur ce chapitre</h2></div>
+  <div class="train">
+    <a href="/mini-ds/?m=meca&amp;ch=rigide"><b>Mini-DS du chapitre ▸</b><span>Valeurs tirées au hasard, corrigé détaillé, note sur 20</span></a>
+    <a href="/flashcards/?m=meca&amp;ch=rigide"><b>Flashcards ▸</b><span>Les formules du chapitre à retourner</span></a>
+    <a href="/mini-ds/?m=meca&amp;ds=statique"><b>DS blanc Mécanique 1 (Statique) ▸</b><span>Tous les chapitres, format DS · DS du 14 au 18 déc.</span></a>
+  </div>
+  <nav class="chnav" aria-label="Chapitres"><a href="/cours/statique/moments/"><small>◂ Chapitre 3</small>Moment d'une force</a></nav>
+</section>
+
+<p class="credit">Cours de Mécanique 1 (Statique) d'E. Fernandez (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.</p>
+<footer class="site">Une erreur dans ce cours ? <a href="/contact/?type=erreur&amp;matiere=Mécanique 1 (Statique)%20%C2%B7%20chapitre%204">Signale-la ici</a>.</footer>
+</div>
+<script src="/assets/notations.js"></script>
+<script src="/assets/cours.js"></script>
+<script src="/assets/stats.js" defer></script>
+<script src="/assets/pwa.js" defer></script>
+</body>
+</html>

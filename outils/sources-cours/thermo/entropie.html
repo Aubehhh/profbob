@@ -1,0 +1,229 @@
+<section class="csec" id="s1" data-toc="Définition">
+  <div class="shead"><span class="num">1</span><h2>Définir la variation d'entropie</h2><span class="meta">diapos 202 à 207 · 30 min</span></div>
+  <div class="idee"><b>L'idée.</b> La masse et l'énergie ont chacune leur bilan. L'entropie S est une troisième propriété extensive, avec son propre bilan : elle peut traverser la frontière (avec la chaleur, avec la matière), et elle peut être <b>produite</b> par les irréversibilités. Contrairement à l'énergie, elle ne se conserve pas.</div>
+  <p>On part de l'inégalité de Clausius (Eq. 5.13). On l'applique à deux cycles faits de transformations <b>intérieurement réversibles</b> : A puis C, et B puis C, entre les mêmes états 1 et 2. Pour ces cycles σ<sub>cycle</sub> = 0, et en soustrayant les deux équations :</p>
+  <div class="formula">(∫₁² δQ/T)_A = (∫₁² δQ/T)_B</div>
+  <p>L'intégrale ne dépend pas du chemin réversible choisi, seulement des états 1 et 2 : elle mesure donc la variation d'une <b>propriété</b> du système (section 1.3.3 : une grandeur est une propriété si et seulement si sa variation ne dépend que des états extrêmes). Cette propriété, c'est l'entropie S.</p>
+  <div class="formula key cours">S₂ − S₁ = (∫₁² δQ/T)<sub>int rev</sub>          (Eq. 6.2a)
+« int rev » : intégrale calculée le long d'une transformation intérieurement réversible de 1 à 2</div>
+  <div class="retiens"><b>Le point clé.</b> On calcule ΔS le long d'un chemin réversible imaginaire, mais comme S est une propriété, la valeur trouvée vaut pour <b>n'importe quelle</b> transformation entre 1 et 2, réversible ou non.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s1"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s2" data-toc="Faits et tables">
+  <div class="shead"><span class="num">2</span><h2>Ce qu'il faut savoir sur l'entropie : unités, tables, diagrammes</h2><span class="meta">diapos 208 à 210 et 224 à 226 · 35 min</span></div>
+  <ul>
+    <li>L'entropie est extensive ; sa variation peut être positive, négative ou nulle : S₂ − S₁ &gt; 0, = 0 ou &lt; 0.</li>
+    <li>Unités : S en kJ/K ; entropie massique s en kJ/(kg·K).</li>
+  </ul>
+  <div class="formula key cours">Mélange liquide-vapeur :   s = (1 − x) s_f + x s_g = s_f + x (s_g − s_f)       (Eq. 6.4)
+Eau liquide :              s(T, p) ≈ s_f(T)                                  (Eq. 6.5)</div>
+  <p>Ce sont les mêmes règles que pour v, u et h au chapitre 3 (tables A-2 à A-18). Les états se représentent souvent sur des diagrammes qui ont s en abscisse : <b>température-entropie</b> (T-s) et <b>enthalpie-entropie</b> (diagramme de Mollier).</p>
+  <h3>Les équations TdS</h3>
+  <div class="formula key cours">T ds = du + p dv          (Eq. 6.10a)
+T ds = dh − v dp          (Eq. 6.10b)</div>
+  <p>Pendant un changement de phase à pression constante, dp = 0 et T reste constante : ds = dh/T s'intègre directement.</p>
+  <div class="formula key cours">s_g − s_f = (h_g − h_f) / T          (Eq. 6.12)</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 226</div>
+    <p>Vapeur d'eau à 100 °C (373,15 K). Table A-2 : h<sub>g</sub> − h<sub>f</sub> = 2257,1 kJ/kg.</p>
+    <div class="formula">s_g − s_f = 2257,1 / 373,15 = 6,049 kJ/(kg·K)</div>
+    <p class="res">6,049 kJ/(kg·K), comme dans la table A-2</p>
+  </div>
+  <div class="coquille"><b>Sur la diapo 224.</b> « à l'aide des équations \(TdS\) » : des restes de code LaTeX, il faut lire « équations T ds ». Diapo 209 : « v, u, and h » (« and » = « et »).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s2"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s3" data-toc="Chaleur et T-s">
+  <div class="shead"><span class="num">3</span><h2>Entropie et transfert de chaleur : isentropique et aire sous T-s</h2><span class="meta">diapos 211 à 213 · 25 min</span></div>
+  <div class="formula key cours">dS = (δQ / T)<sub>int rev</sub>          (Eq. 6.2b)</div>
+  <p>Dans une transformation intérieurement réversible, un système fermé qui <b>reçoit</b> de la chaleur voit son entropie <b>augmenter</b> ; s'il en cède, elle diminue. Un transfert d'entropie accompagne donc tout transfert de chaleur, dans le même sens.</p>
+  <div class="retiens"><b>Isentropique.</b> Adiabatique (δQ = 0) <b>et</b> réversible en interne ⇒ dS = 0 : l'entropie reste constante. C'est la transformation idéale des turbines, compresseurs et tuyères (section 7).</div>
+  <div class="formula key cours">(δQ)<sub>int rev</sub> = T dS          Q<sub>int rev</sub> = ∫₁² T dS          (Eq. 6.23)</div>
+  <figure>
+    <svg viewBox="0 0 330 180" width="330" role="img" aria-label="Diagramme T-s : la chaleur reçue est l'aire sous la courbe de 1 à 2">
+      <g font-family="var(--mono)" font-size="12">
+        <line x1="40" y1="160" x2="310" y2="160" stroke="var(--ink)" stroke-width="1.5"/><line x1="40" y1="160" x2="40" y2="14" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="300" y="176" fill="var(--ink)">S</text><text x="24" y="22" fill="var(--ink)">T</text>
+        <path d="M 80 90 C 140 70, 200 60, 270 34 L 270 160 L 80 160 Z" fill="var(--vec)" opacity=".18"/>
+        <path d="M 80 90 C 140 70, 200 60, 270 34" fill="none" stroke="var(--vec)" stroke-width="2.5"/>
+        <circle cx="80" cy="90" r="4" fill="var(--ink)"/><text x="66" y="84" fill="var(--ink)">1</text>
+        <circle cx="270" cy="34" r="4" fill="var(--ink)"/><text x="278" y="34" fill="var(--ink)">2</text>
+        <text x="120" y="130" fill="var(--vec)">Q<sub>int rev</sub> = ∫ T dS</text>
+      </g>
+    </svg>
+    <figcaption>Pour une transformation intérieurement réversible, la chaleur reçue est l'aire sous la courbe dans le diagramme T-S.</figcaption>
+  </figure>
+  <div class="quiz">
+    <div class="q"><p>Une transformation est adiabatique mais pas réversible (frottements). Son entropie…</p>
+      <div class="opts"><button>reste constante</button><button data-ok="1">augmente</button><button>diminue</button></div>
+      <div class="fb" hidden>Pas de transfert d'entropie (adiabatique), mais de l'entropie est produite par les frottements : ΔS = σ &gt; 0 (section 4).</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="Bilan système fermé">
+  <div class="shead"><span class="num">4</span><h2>Bilan d'entropie d'un système fermé</h2><span class="meta">diapos 214 à 219 · 45 min</span></div>
+  <div class="formula key cours">S₂ − S₁ = ∫₁² (δQ/T)_b + σ          (Eq. 6.24)
+variation d'entropie = transfert d'entropie + production d'entropie
+b : intégrale évaluée à la frontière du système</div>
+  <div class="formula key cours">σ = 0 : aucune irréversibilité dans le système
+σ &gt; 0 : irréversibilités présentes dans le système
+σ &lt; 0 : impossible</div>
+  <p>En mots : la variation de l'entropie du système pendant un intervalle de temps = l'entropie nette transférée à travers la frontière avec les transferts de chaleur + l'entropie <b>produite</b> dans le système par les irréversibilités.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapos 216 et 217 · détente adiabatique de vapeur</div>
+    <p>1 kg de vapeur d'eau dans un piston-cylindre, à 5 bar et 400 °C, se détend sans échange de chaleur jusqu'à 1 bar et (a) 200 °C, (b) 100 °C. Nature de chaque transformation ? Données (table A-4) : s₁ = 7,7938 ; s(1 bar, 200 °C) = 7,8343 ; s(1 bar, 100 °C) = 7,3614 kJ/(kg·K).</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <p>Adiabatique : le terme de transfert est nul, donc σ = m (s₂ − s₁).</p>
+      <div class="formula">(a) σ = 1 × (7,8343 − 7,7938) = +0,0405 kJ/K &gt; 0   →   possible, irréversible
+(b) σ = 1 × (7,3614 − 7,7938) = −0,432 kJ/K &lt; 0   →   impossible si adiabatique</div>
+      <p>Pour (b) : S₂ − S₁ &lt; 0 = ∫(δQ/T)<sub>b</sub> + σ avec σ ≥ 0. L'intégrale doit donc être négative : il faut que le système <b>cède</b> de la chaleur pendant la détente (b).</p>
+      <p class="res">(a) irréversible · (b) impossible sans transfert de chaleur vers l'extérieur</p>
+    </div></details>
+  </div>
+  <h3>Bilan par unité de temps</h3>
+  <div class="formula key cours">dS/dt = Σ_j Φ_j / T_j + σ/Δt          (Eq. 6.28)
+Φ_j : flux de chaleur traversant la frontière là où la température vaut T_j
+σ/Δt : taux de production d'entropie par les irréversibilités internes</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 219 · l'inventeur</div>
+    <p>Un appareil produit 100 kJ/s d'électricité en recevant 250 kJ/s à 500 K et 350 kJ/s à 700 K, et en rejetant 500 kJ/s à 1000 K. Régime permanent. L'affirmation tient-elle ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">Énergie :  250 + 350 − 500 = 100 kW   ✓ (premier principe respecté)
+Entropie, régime permanent (dS/dt = 0) :
+0 = 250/500 + 350/700 − 500/1000 + σ/Δt = 0,5 + 0,5 − 0,5 + σ/Δt
+σ/Δt = −0,5 kW/K &lt; 0</div>
+      <p class="res">σ/Δt = −0,5 kW/K : l'appareil est impossible</p>
+      <p>Il rejette de la chaleur à la température la plus haute : il emporterait moins d'entropie qu'il n'en reçoit, ce qui obligerait à en détruire.</p>
+    </div></details>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="Bilan volume de contrôle">
+  <div class="shead"><span class="num">5</span><h2>Bilan d'entropie d'un volume de contrôle</h2><span class="meta">diapos 220 à 223 · 45 min</span></div>
+  <p>Comme la masse et l'énergie, l'entropie entre et sort avec la matière. On ajoute ce transfert au bilan du système fermé :</p>
+  <div class="formula key cours">dS_vc/dt = Σ_j Φ_j/T_j + Σ_e q_m,e s_e − Σ_s q_m,s s_s + σ_vc/Δt          (Eq. 6.34)</div>
+  <div class="formula key cours">Régime permanent :                0 = Σ_j Φ_j/T_j + Σ_e q_m,e s_e − Σ_s q_m,s s_s + σ_vc/Δt     (Eq. 6.36)
+Une entrée (1), une sortie (2) :   0 = Σ_j Φ_j/T_j + q_m (s₁ − s₂) + σ_vc/Δt                       (Eq. 6.37)</div>
+  <div class="retiens"><b>Par kg qui s'écoule.</b> En divisant par q<sub>m</sub> : σ<sub>vc</sub>/(Δt q<sub>m</sub>) = (s₂ − s₁) − Σ (Φ<sub>j</sub>/q<sub>m</sub>)/T<sub>j</sub>. Si l'appareil est adiabatique : σ<sub>vc</sub>/(Δt q<sub>m</sub>) = s₂ − s₁.</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 222 · vanne de laminage</div>
+    <p>De la vapeur entre dans une vanne à 0,7 bar et 280 °C et en sort à 0,35 bar. (a) Production d'entropie par kg ? (b) D'où vient-elle ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <p>Laminage : adiabatique, sans travail, énergies cinétique et potentielle négligées ⇒ h₂ = h₁ (chapitre 4). Adiabatique ⇒ σ<sub>vc</sub>/(Δt q<sub>m</sub>) = s₂ − s₁, avec s₂ lue dans la table à 0,35 bar et h₂ = h₁.</p>
+      <p>À ces basses pressions, la vapeur se comporte presque comme un gaz parfait : h constant ⇒ T presque constante, et s₂ − s₁ ≈ −r ln(p₂/p₁) = −0,4615 × ln(0,35/0,7) :</p>
+      <div class="formula">σ_vc / (Δt q_m) = s₂ − s₁ ≈ 0,4615 × ln 2 = 0,32 kJ/(kg·K)</div>
+      <p class="res">≈ 0,32 kJ/(kg·K), produite par le frottement de l'écoulement dans l'étranglement (détente libre)</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exercice 1 du cours · diapo 223 · turbine à vapeur</div>
+    <p>Vapeur à 30 bar, 400 °C, 160 m/s en entrée ; vapeur saturée à 100 °C, 100 m/s en sortie. Travail : 540 kJ par kg. Échange de chaleur avec l'extérieur à T<sub>b</sub> = 350 K. Production d'entropie par kg ? Tables : h₁ = 3230,9 kJ/kg, s₁ = 6,9212 kJ/(kg·K) ; h₂ = h<sub>g</sub>(100 °C) = 2676,1 kJ/kg, s₂ = 7,3549 kJ/(kg·K).</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">Énergie (par kg) :   q = w + (h₂ − h₁) + (V₂² − V₁²)/2
+   q = 540 + (2676,1 − 3230,9) + (100² − 160²)/2000 = 540 − 554,8 − 7,8 = −22,6 kJ/kg   (chaleur perdue)
+Entropie :   σ_vc/(Δt q_m) = (s₂ − s₁) − q/T_b
+   = (7,3549 − 6,9212) − (−22,6)/350 = 0,4337 + 0,0646 = 0,498 kJ/(kg·K)</div>
+      <p class="res">0,498 kJ/(kg·K)</p>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Les vitesses sont en m/s : V²/2 est en J/kg. On divise par 1000 pour l'ajouter à des kJ/kg (d'où le « /2000 »).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s6" data-toc="Incompressible, gaz parfait">
+  <div class="shead"><span class="num">6</span><h2>Calculer Δs : substance incompressible et gaz parfait</h2><span class="meta">diapos 227 à 230 · 45 min</span></div>
+  <h3>Substance incompressible</h3>
+  <p>v constant et u ne dépend que de T : du = c(T) dT. L'Eq. 6.10a devient ds = c(T) dT / T.</p>
+  <div class="formula key cours">s₂ − s₁ = ∫ c(T)/T dT          c constante :   s₂ − s₁ = c ln(T₂/T₁)          (Eq. 6.13)</div>
+  <h3>Gaz parfait à chaleurs massiques constantes</h3>
+  <div class="formula key cours">s(T₂, v₂) − s(T₁, v₁) = c_v ln(T₂/T₁) + r ln(v₂/v₁)          (Eq. 6.21)
+s(T₂, p₂) − s(T₁, p₁) = c_p ln(T₂/T₁) − r ln(p₂/p₁)          (Eq. 6.22)</div>
+  <p>(Les Eq. 6.17 et 6.18 sont les mêmes avec c<sub>v</sub>(T) et c<sub>p</sub>(T) sous une intégrale.) Avec c<sub>p</sub> = k r/(k − 1) et c<sub>v</sub> = r/(k − 1), où k = c<sub>p</sub>/c<sub>v</sub>, et s₂ = s₁ :</p>
+  <div class="formula key cours">T₂/T₁ = (p₂/p₁)^((k − 1)/k)          (s₂ = s₁, k constant)          (Eq. 6.43)
+T₂/T₁ = (v₁/v₂)^(k − 1)                                             (Eq. 6.44)
+p₂/p₁ = (v₁/v₂)^k                                                   (Eq. 6.45)</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 230</div>
+    <p>De l'air passe de T₁ = 620 K et p₁ = 12 bar à p₂ = 1,4 bar avec s₂ = s₁. Gaz parfait, k = 1,374 (table A-20 à 620 K). T₂ ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">T₂ = T₁ (p₂/p₁)^((k − 1)/k) = 620 × (1,4/12)^(0,374/1,374) = 620 × 0,5572 = 345 K</div>
+      <p class="res">T₂ ≈ 345 K</p>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Dans l'Eq. 6.22, le terme en pression a un signe <b>moins</b> : comprimer (p₂ &gt; p₁) à température constante <b>diminue</b> l'entropie. Et r se met en kJ/(kg·K) (air : 0,287) pour avoir s en kJ/(kg·K).</div>
+  <div class="quiz">
+    <div class="q"><p>1 kg d'eau liquide (c = 4,18 kJ/(kg·K)) passe de 20 °C à 80 °C. Δs ?</p>
+      <div class="opts"><button>4,18 × ln(80/20) = 5,79</button><button data-ok="1">4,18 × ln(353,15/293,15) = 0,778</button><button>4,18 × 60 = 251</button></div>
+      <div class="fb" hidden>Eq. 6.13, températures en kelvins : 4,18 × ln(1,2047) = 0,778 kJ/(kg·K).</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s6"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s7" data-toc="Rendements isentropiques">
+  <div class="shead"><span class="num">7</span><h2>Rendements isentropiques des turbines, compresseurs et pompes</h2><span class="meta">diapos 234 à 245 · 50 min</span></div>
+  <h3>Turbine</h3>
+  <p>Bilan d'énergie en régime permanent, sans chaleur ni variation d'énergie cinétique et potentielle :</p>
+  <div class="formula key cours">P_méca,vc / q_m = h₁ − h₂
+(travail fourni par kg qui s'écoule)</div>
+  <p>Bilan d'entropie, adiabatique (le terme Σ Φ<sub>j</sub>/T<sub>j</sub> disparaît) :</p>
+  <div class="formula key cours">σ_vc / (Δt q_m) = s₂ − s₁ ≥ 0</div>
+  <p>La production d'entropie ne peut pas être négative : seuls les états de sortie avec s₂ ≥ s₁ sont atteignables. L'état 2s (s₂ = s₁) ne serait atteint que par une détente <b>isentropique</b> : c'est elle qui donne le travail maximal (P<sub>méca,vc</sub>/q<sub>m</sub>)<sub>s</sub> = h₁ − h<sub>2s</sub>.</p>
+  <div class="formula key cours">η<sub>T</sub><sup>is</sup> = (P_méca,vc/q_m) / (P_méca,vc/q_m)_s = (h₁ − h₂) / (h₁ − h₂s)
+(Eq. 6.46)</div>
+  <h3>Compresseur et pompe</h3>
+  <div class="formula key cours">−P_méca,vc / q_m = h₂ − h₁
+(travail reçu par kg)
+σ_vc / (Δt q_m) = s₂ − s₁ ≥ 0
+η<sub>C</sub><sup>is</sup> = (−P_méca,vc/q_m)_s / (−P_méca,vc/q_m) = (h₂s − h₁) / (h₂ − h₁)
+(Eq. 6.48)</div>
+  <p>Le rendement isentropique d'une pompe est défini de la même façon.</p>
+  <div class="retiens"><b>Le moyen mnémotechnique.</b> Le rendement est toujours ≤ 1 : pour une turbine, le <b>réel</b> est au numérateur (on produit moins que l'idéal) ; pour un compresseur, l'<b>idéal</b> est au numérateur (on dépense plus que l'idéal).</div>
+  <div class="example">
+    <div class="eyebrow">Exercice 3 du cours · diapo 239 · turbine à vapeur</div>
+    <p>Vapeur à p₁ = 5 bar, T₁ = 320 °C, sortie à 1 bar ; turbine adiabatique, η<sub>T</sub><sup>is</sup> = 75 %. Travail par kg ? Tables : h₁ = 3105,6 kJ/kg, s₁ = 7,5308 kJ/(kg·K). À 1 bar : 100 °C → s = 7,3614, h = 2676,2 ; 150 °C → s = 7,6134, h = 2776,4.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">État 2s : 1 bar et s = 7,5308, entre 100 °C et 150 °C (vapeur surchauffée)
+interpolation : t = (7,5308 − 7,3614)/(7,6134 − 7,3614) = 0,672
+h₂s = 2676,2 + 0,672 × (2776,4 − 2676,2) = 2743,6 kJ/kg
+P_méca/q_m = η<sub>T</sub><sup>is</sup> (h₁ − h₂s) = 0,75 × (3105,6 − 2743,6) = 272 kJ/kg</div>
+      <p class="res">≈ 272 kJ/kg</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exercice 4 du cours · diapo 240 · turbine à air</div>
+    <p>Air à 3 bar et 390 K, sortie à 1 bar ; la turbine adiabatique fournit 74 kJ par kg. Rendement isentropique ? (Gaz parfait, k = 1,4, c<sub>p</sub> = 1,005 kJ/(kg·K).)</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">T₂s = 390 × (1/3)^(0,4/1,4) = 284,9 K
+(P_méca/q_m)_s = c_p (T₁ − T₂s) = 1,005 × 105,1 = 105,6 kJ/kg
+η<sub>T</sub><sup>is</sup> = 74 / 105,6 = 0,70</div>
+      <p class="res">η<sub>T</sub><sup>is</sup> ≈ 70 %</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Exercice 5 du cours · diapo 245 · compresseur d'air</div>
+    <p>Air à 300 K et 1 bar, compression adiabatique jusqu'à 1,5 bar ; il reçoit 42 kJ par kg. (a) Production d'entropie, (b) rendement isentropique ? (k = 1,4, c<sub>p</sub> = 1,005 kJ/(kg·K), r = 0,287 kJ/(kg·K).)</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">Énergie :  42 = c_p (T₂ − T₁)   →   T₂ = 300 + 42/1,005 = 341,8 K
+(a) σ_vc/(Δt q_m) = s₂ − s₁ = c_p ln(T₂/T₁) − r ln(p₂/p₁)
+    = 1,005 ln(341,8/300) − 0,287 ln 1,5 = 0,1311 − 0,1164 = 0,0147 kJ/(kg·K)
+(b) T₂s = 300 × 1,5^(0,4/1,4) = 336,8 K
+    η<sub>C</sub><sup>is</sup> = c_p (T₂s − T₁) / 42 = 1,005 × 36,8 / 42 = 0,88</div>
+      <p class="res">(a) 0,0147 kJ/(kg·K) · (b) η<sub>C</sub><sup>is</sup> ≈ 88 %</p>
+    </div></details>
+  </div>
+  <div class="coquille"><b>Sur les diapos 236 et 242.</b> Le bilan est écrit avec σ<sub>vc</sub>/(Δt × q<sub>m</sub>) : c'est bien la production d'entropie par kg qui s'écoule. Les diapos 231 à 233 (suite de l'exemple de la diapo 230) ne sont pas dans le fichier distribué.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s7"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="exos">
+  <div class="shead"><h2>Exercices du chapitre</h2></div>
+  <div class="ex"><h4>Exercice 1 · production d'entropie dans une turbine à vapeur <span class="tag">section 5</span></h4>
+    <details class="hint"><summary>Résultat</summary><div><p>q = −22,6 kJ/kg ; σ<sub>vc</sub>/(Δt q<sub>m</sub>) = <span class="res">0,498 kJ/(kg·K)</span>.</p></div></details></div>
+  <div class="ex"><h4>Exercice 2 · pompe à chaleur (R-22 et air) <span class="tag">sections 4 et 5</span></h4>
+    <details class="hint"><summary>Méthode</summary><div><p>Un volume de contrôle par composant (compresseur, condenseur, détendeur). Pour chacun, bilan d'énergie pour trouver ce qui manque, puis Eq. 6.36 : σ<sub>vc</sub>/Δt = Σ q<sub>m</sub> s<sub>s</sub> − Σ q<sub>m</sub> s<sub>e</sub> (adiabatiques). Le réfrigérant se lit dans ses tables, l'air avec l'Eq. 6.22. Le détendeur (laminage) et le transfert de chaleur à travers une différence de température finie dans le condenseur sont les principales sources d'irréversibilité.</p></div></details></div>
+  <div class="ex"><h4>Exercices 3 à 5 · rendements isentropiques <span class="tag">section 7</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>Turbine à vapeur : <span class="res">≈ 272 kJ/kg</span> ; turbine à air : <span class="res">η ≈ 70 %</span> ; compresseur : <span class="res">σ = 0,0147 kJ/(kg·K), η ≈ 88 %</span>.</p></div></details></div>
+</section>

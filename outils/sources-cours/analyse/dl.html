@@ -1,0 +1,163 @@
+<section class="csec" id="s1" data-toc="Pourquoi">
+  <div class="shead"><span class="num">1</span><h2>À quoi servent les développements limités</h2><span class="meta">diapos 3 et 4 · 15 min</span></div>
+  <div class="idee"><b>L'idée.</b> Près d'un point, une fonction compliquée ressemble à un polynôme. Quand x est proche de 0, eˣ ≈ 1 + x ; si on veut être plus précis, eˣ ≈ 1 + x + x²/2 + x³/6. Plus on ajoute de termes, plus le polynôme colle à la courbe autour du point.</div>
+  <div class="formula key cours">eˣ ≈ 1 + x                       (x proche de 0)
+eˣ ≈ 1 + x + x²/2 + x³/6          (plus précis)</div>
+  <ul>
+    <li><b>Mathématiques</b> : calculer une limite en remplaçant chaque fonction par son approximation autour du point ; simplifier des équations.</li>
+    <li><b>Mécanique</b> : approximation des petits mouvements.</li>
+    <li><b>Électronique</b> : étude des signaux de faible valeur.</li>
+    <li><b>Automatique</b> : linéarisation des systèmes non linéaires.</li>
+  </ul>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 4 · le pendule</div>
+    <p>L'équation du pendule θ″(t) + (g/L) sin θ(t) = 0 n'a pas de solution simple. Pour de petits angles en radians, sin θ ≈ θ, et elle devient θ″(t) + (g/L) θ(t) = 0 : une équation d'oscillateur que l'on sait résoudre.</p>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s1"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s2" data-toc="Notation o">
+  <div class="shead"><span class="num">2</span><h2>Notation de Landau : o(xⁿ)</h2><span class="meta">diapo 5 · 20 min</span></div>
+  <div class="formula key cours">r(x) est négligeable devant xⁿ au voisinage de a si   lim<sub>x→a</sub> r(x)/xⁿ = 0
+on écrit   r(x) = o(xⁿ)   ou   xⁿ ε(x)   avec ε(x) → 0</div>
+  <p>o(xⁿ) se lit « petit o de xⁿ » : c'est une quantité qui devient très petite <b>devant</b> xⁿ. Par exemple x³ = o(x²) en 0, car x³/x² = x → 0.</p>
+  <div class="formula key cours">o(xⁿ) + o(xⁿ) = o(xⁿ)
+λ o(xⁿ) = o(xⁿ)
+xᵖ o(xⁿ) = o(xⁿ⁺ᵖ)
+o(xⁿ) o(xᵖ) = o(xⁿ⁺ᵖ)</div>
+  <div class="coquille"><b>Sur la diapo 5.</b> La dernière propriété est écrite o(xⁿ) o(xⁿ) = o(xⁿ⁺ᵖ) : c'est o(xⁿ) × o(xᵖ) = o(xⁿ⁺ᵖ). Et « r(x) = o(xⁿ) <i>or</i> ε(xⁿ) » : « or » est l'anglais de « ou », et la forme usuelle est xⁿ ε(x).</div>
+  <div class="trap"><b>Piège.</b> o(xⁿ) − o(xⁿ) n'est pas 0 : ce sont deux restes différents, leur différence est encore un o(xⁿ).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s2"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s3" data-toc="DL d'ordre n">
+  <div class="shead"><span class="num">3</span><h2>Développement limité d'ordre n</h2><span class="meta">diapos 6 à 8 · 30 min</span></div>
+  <div class="formula key cours">f admet un DLₙ au voisinage de x₀ s'il existe des réels a₀, a₁, …, aₙ tels que, quand x → x₀ :
+f(x) = a₀ + a₁(x − x₀) + a₂(x − x₀)² + … + aₙ(x − x₀)ⁿ + (x − x₀)ⁿ ε(x)
+avec ε(x) → 0 quand x → x₀</div>
+  <p>La partie polynomiale a₀ + a₁(x − x₀) + … + aₙ(x − x₀)ⁿ s'appelle la <b>partie régulière</b> ; (x − x₀)ⁿ ε(x) est le <b>reste</b>.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapos 7 et 8 · f(x) = 1/(1 − x)</div>
+    <p>On part de l'identité 1 − xⁿ⁺¹ = (1 − x)(1 + x + … + xⁿ), qu'on vérifie en développant le membre de droite.</p>
+    <div class="formula">1/(1 − x) − xⁿ⁺¹/(1 − x) = (1 − xⁿ⁺¹)/(1 − x) = 1 + x + … + xⁿ
+1/(1 − x) = 1 + x + … + xⁿ + xⁿ⁺¹/(1 − x)
+          = 1 + x + … + xⁿ + xⁿ × x/(1 − x)      avec ε(x) = x/(1 − x) → 0</div>
+    <p class="res">1/(1 − x) = 1 + x + x² + … + xⁿ + o(xⁿ)</p>
+  </div>
+  <div class="coquille"><b>Sur les diapos 6 et 7.</b> Le DL est noté DLₙ(a) alors que le point s'appelle x₀ (c'est DLₙ(x₀)), puis Dₙ(0) sur la diapo 7 : c'est la même chose, DLₙ(0). « Soir f » : lire « Soit f ».</div>
+  <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="Taylor">
+  <div class="shead"><span class="num">4</span><h2>Séries de Taylor et de MacLaurin</h2><span class="meta">diapos 9 à 12 · 40 min</span></div>
+  <div class="formula key cours">f(x) = f(a) + f′(a)(x − a) + f″(a)/2! (x − a)² + f⁽³⁾(a)/3! (x − a)³ + … + o((x − a)ⁿ)
+
+MacLaurin : cas particulier a = 0
+f(x) = f(0) + f′(0) x + f″(0)/2! x² + … + f⁽ⁿ⁾(0)/n! xⁿ + o(xⁿ)</div>
+  <p>Avec f′(a), f″(a), f⁽³⁾(a) les dérivées première, seconde et troisième de f en x = a. Si on « limite » le développement aux premiers termes, on obtient un DL : une approximation de f valable pour une fonction de classe Cⁿ.</p>
+  <div class="retiens"><b>Le coefficient de (x − a)ᵏ est f⁽ᵏ⁾(a)/k!</b> C'est la formule à retenir : dériver k fois, évaluer en a, diviser par k!.</div>
+  <p>Les graphiques de la diapo 10 montrent eˣ et ses approximations d'ordre 0 (une droite horizontale), 1 (la tangente), 2 et 3 : à chaque ordre, la courbe en pointillés colle un peu plus loin autour du point.</p>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 11 · eˣ</div>
+    <p>Toutes les dérivées de eˣ valent eˣ, donc 1 en 0 : chaque coefficient vaut 1/k!.</p>
+    <div class="formula">eˣ = 1 + x + x²/2! + x³/3! + … + xⁿ/n! + o(xⁿ)</div>
+    <p>C'est une bonne approximation pour de petites valeurs de x.</p>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 12</div>
+    <p>DL de sin(x) en 0 à l'ordre 5.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">sin 0 = 0 ; sin′ = cos → 1 ; sin″ = −sin → 0 ; sin⁽³⁾ = −cos → −1 ; sin⁽⁴⁾ = sin → 0 ; sin⁽⁵⁾ = cos → 1
+sin x = x − x³/3! + x⁵/5! + o(x⁵)</div>
+      <p class="res">sin x = x − x³/6 + x⁵/120 + o(x⁵)</p>
+      <p>Seules les puissances impaires apparaissent : sin est une fonction impaire.</p>
+    </div></details>
+  </div>
+  <div class="coquille"><b>Sur la diapo 9.</b> La parenthèse du reste est mal placée : o((x − a)ⁿ), pas o(x − a)ⁿ). Et le reste « tend vers 0 » ne suffit pas : il doit tendre vers 0 <b>plus vite que</b> (x − a)ⁿ.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="DL usuels">
+  <div class="shead"><span class="num">5</span><h2>Les DL usuels en 0 et comment les combiner</h2><span class="meta">diapos 13 à 15 · 40 min</span></div>
+  <div class="formula key cours">eˣ = Σ<sub>k=0</sub><sup>n</sup> xᵏ/k! + o(xⁿ)
+cos x = 1 − x²/2 + x⁴/24 + o(x⁴)
+tan x = x + x³/3 + 2x⁵/15 + o(x⁵)
+ln(1 + x) = Σ<sub>k=1</sub><sup>n</sup> (−1)ᵏ⁺¹ xᵏ/k + o(xⁿ) = x − x²/2 + x³/3 − x⁴/4 + o(x⁴)</div>
+  <div class="formula key">sin x = x − x³/6 + x⁵/120 + o(x⁵)               (diapo 12)
+1/(1 − x) = 1 + x + x² + … + xⁿ + o(xⁿ)           (diapos 7 et 8)
+(1 + x)<sup>α</sup> = 1 + α x + α(α − 1)/2 x² + α(α − 1)(α − 2)/6 x³ + o(x³)</div>
+  <div class="coquille"><b>Sur la diapo 13.</b> La troisième ligne est écrite « cos(x) = x + x³/3 + 2x⁵/15 » : c'est le DL de <b>tan x</b>. cos est paire (que des puissances paires), alors que cette ligne n'a que des puissances impaires. Et dans le titre, « avd 0 » veut dire « au voisinage de 0 ».</div>
+  <div class="retiens"><b>Substituer.</b> Pour 1/(1 − 2x²), on remplace x par 2x² dans le DL de 1/(1 − x) : on ne refait pas les dérivées. On garde seulement les termes jusqu'à l'ordre demandé.</div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 14</div>
+    <p>DL de f(x) = 1/(1 − 2x²) à l'ordre 2 en 0.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">1/(1 − u) = 1 + u + o(u)   avec u = 2x² → 0
+f(x) = 1 + 2x² + o(x²)</div>
+      <p class="res">f(x) = 1 + 2x² + o(x²)</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 15</div>
+    <p>DL à l'ordre 3 de (1 + x)<sup>1/2</sup>.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">α = 1/2 :   α = 1/2 ;   α(α − 1)/2 = (1/2)(−1/2)/2 = −1/8 ;   α(α − 1)(α − 2)/6 = (1/2)(−1/2)(−3/2)/6 = 1/16
+√(1 + x) = 1 + x/2 − x²/8 + x³/16 + o(x³)</div>
+      <p class="res">√(1 + x) = 1 + x/2 − x²/8 + x³/16 + o(x³)</p>
+    </div></details>
+  </div>
+  <div class="quiz">
+    <div class="q"><p>Coefficient de x² dans le DL de e<sup>2x</sup> en 0 ?</p>
+      <div class="opts"><button>1/2</button><button data-ok="1">2</button><button>4</button></div>
+      <div class="fb" hidden>e<sup>u</sup> = 1 + u + u²/2 + … avec u = 2x : u²/2 = 4x²/2 = 2x².</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s6" data-toc="Limites et valeurs">
+  <div class="shead"><span class="num">6</span><h2>Applications : limites et calculs approchés</h2><span class="meta">diapos 16 à 18 · 40 min</span></div>
+  <div class="formula key">Limite par DL :   on développe numérateur et dénominateur jusqu'au premier terme non nul,
+puis on simplifie par la plus petite puissance de x</div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 16</div>
+    <p>lim<sub>x→0</sub> (sin x − x)/x³.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">sin x − x = x − x³/6 + o(x³) − x = −x³/6 + o(x³)
+(sin x − x)/x³ = −1/6 + o(1)   →   −1/6</div>
+      <p class="res">−1/6</p>
+      <p>Forme 0/0 levée sans appliquer trois fois la règle de l'Hôpital.</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 17</div>
+    <p>Calculer √1,04 sans calculatrice avec un DL.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">√1,04 = √(1 + x) avec x = 0,04
+√(1 + x) ≈ 1 + x/2 − x²/8 = 1 + 0,02 − 0,0002 = 1,0198</div>
+      <p class="res">√1,04 ≈ 1,0198 (valeur exacte : 1,019804…)</p>
+      <p>À l'ordre 1 seulement, on aurait 1,02 : déjà juste à 2 × 10⁻⁴ près.</p>
+    </div></details>
+  </div>
+  <div class="example">
+    <div class="eyebrow">Application · diapo 18</div>
+    <p>L₁ = lim<sub>x→0</sub> (ln(1 + x) − x)/x² et L₂ = lim<sub>x→0</sub> (eˣ − e⁻ˣ − 2x)/x³.</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">ln(1 + x) − x = −x²/2 + o(x²)   →   L₁ = −1/2
+eˣ − e⁻ˣ = (1 + x + x²/2 + x³/6) − (1 − x + x²/2 − x³/6) + o(x³) = 2x + x³/3 + o(x³)
+eˣ − e⁻ˣ − 2x = x³/3 + o(x³)   →   L₂ = 1/3</div>
+      <p class="res">L₁ = −1/2 · L₂ = 1/3</p>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Développe assez loin : pour diviser par x³, il faut aller jusqu'au terme en x³ au numérateur. S'arrêter à l'ordre 1 donne « 0/x³ » et aucune conclusion.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s6"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="exos">
+  <div class="shead"><h2>Exercices du chapitre</h2><span class="meta">applications des diapos 12 à 18</span></div>
+  <div class="ex"><h4>Diapos 12, 14 et 15 · trouver un DL <span class="tag">sections 4 et 5</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>sin x = <span class="res">x − x³/6 + x⁵/120 + o(x⁵)</span> ; 1/(1 − 2x²) = <span class="res">1 + 2x² + o(x²)</span> ; √(1 + x) = <span class="res">1 + x/2 − x²/8 + x³/16 + o(x³)</span>.</p></div></details></div>
+  <div class="ex"><h4>Diapos 16 à 18 · limites et valeur approchée <span class="tag">section 6</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>(sin x − x)/x³ → <span class="res">−1/6</span> ; √1,04 ≈ <span class="res">1,0198</span> ; L₁ = <span class="res">−1/2</span> ; L₂ = <span class="res">1/3</span>.</p></div></details></div>
+  <div class="ex"><h4>TD1 et annales du partiel · développements limités <span class="tag">entraînement</span></h4>
+    <details class="hint"><summary>Méthode</summary><div><p>1) Repère les DL usuels cachés (u = 2x, u = −x², u = x/2…) ; 2) développe chaque morceau au même ordre ; 3) produit : garde seulement les termes de degré ≤ n ; 4) limite : simplifie par la plus petite puissance de x qui reste.</p></div></details></div>
+</section>

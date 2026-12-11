@@ -34,7 +34,7 @@
 <header class="chero">
   <div class="eyebrow"><a href="/matieres/analyse/">← Analyse</a> · Fiche formulaire</div>
   <h1>Fiche formulaire · Analyse</h1>
-  <p class="lead">Les 24 formules et points à retenir des 2 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
+  <p class="lead">Les 50 formules et points à retenir des 4 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
   <div class="ctools"><button class="btn" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button><a class="btn ghost" href="/flashcards/?m=analyse">Flashcards</a><a class="btn ghost" href="/mini-ds/?m=analyse">Mini-DS</a></div>
 </header>
 
@@ -119,7 +119,102 @@ Bolzano-Weierstrass : toute suite bornée a une sous-suite convergente</div>
   </div>
 </section>
 
-<p class="credit">D'après le cours d'Analyse de HEI A1 (JUNIA), diapos « Limites » et « Suites numériques ». Fiche construite automatiquement à partir des pages du site.</p>
+<section class="fch">
+  <h2><a href="/cours/analyse/series/">Chapitre 3 · Séries</a></h2>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s1">Série et somme partielle</a></h3>
+    <div class="formula key">S = Σ<sub>n=0</sub><sup>+∞</sup> uₙ = u₀ + u₁ + u₂ + …
+
+S<sub>N</sub> = Σ<sub>n=0</sub><sup>N</sup> uₙ        (somme des N + 1 premiers termes)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s2">Séries géométriques et reste d'une série</a></h3>
+    <div class="formula key">Pour a ≠ 0 :   Σ<sub>n=0</sub><sup>+∞</sup> a qⁿ   converge  ⇔  |q| &lt; 1
+
+et alors   Σ<sub>n=0</sub><sup>+∞</sup> a qⁿ = a / (1 − q)</div>
+    <div class="retiens"><b>D'où ça vient.</b> S<sub>N</sub> = a (1 − q<sup>N+1</sup>) / (1 − q) (chapitre Suites). Si |q| &lt; 1, q<sup>N+1</sup> → 0 et il reste a / (1 − q). Si |q| ≥ 1, les termes ne tendent même pas vers 0 : la série diverge.</div>
+    <div class="formula key">R<sub>N</sub> = S − S<sub>N</sub> = Σ<sub>n=N+1</sub><sup>+∞</sup> uₙ        lim<sub>N→∞</sub> R<sub>N</sub> = 0
+
+erreur absolue :   |S − S<sub>N</sub>| = |R<sub>N</sub>|</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s3">Convergence, séries de Riemann et propriétés</a></h3>
+    <div class="formula key">Σuₙ converge  ⇔  la suite (S<sub>N</sub>) a une limite finie :   lim<sub>N→∞</sub> S<sub>N</sub> = S
+sinon, la série diverge</div>
+    <div class="formula key">Σ<sub>n=1</sub><sup>+∞</sup> 1/nᵖ   (p ∈ ℝ) :     p &gt; 1 : converge          p ≤ 1 : diverge</div>
+    <div class="formula key">Linéarité :     Σ(a uₙ + b vₙ) = a Σuₙ + b Σvₙ     (si Σuₙ et Σvₙ convergent)
+
+Comparaison :   si 0 ≤ uₙ ≤ vₙ pour tout n et Σvₙ converge, alors Σuₙ converge</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s4">Tests de convergence : d'Alembert, Cauchy, intégrale</a></h3>
+    <div class="formula key">Test de d'Alembert (ratio) :   L = lim<sub>n→∞</sub> |aₙ₊₁ / aₙ|
+Test de Cauchy (racine) :      L = lim<sub>n→∞</sub> ⁿ√|aₙ|
+
+   L &lt; 1 : la série converge absolument
+   L &gt; 1 : la série diverge
+   L = 1 : on ne peut pas conclure</div>
+    <div class="retiens"><b>Lequel choisir ?</b> D'Alembert dès qu'il y a des <b>factorielles</b>, des exponentielles ou des puissances (le quotient se simplifie) ; Cauchy quand tout le terme est à la puissance n.</div>
+    <div class="formula key">f continue, positive et décroissante pour x ≥ N, et aₙ = f(n) :
+Σ<sub>n=N</sub><sup>∞</sup> aₙ   et   ∫<sub>N</sub><sup>+∞</sup> f(x) dx   convergent toutes les deux ou divergent toutes les deux</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s5">Convergence absolue, critère de Cauchy, séries alternées</a></h3>
+    <div class="formula key">Convergence absolue :   si Σ|uₙ| converge, alors Σuₙ converge (absolument)
+absolue ⇒ convergence     (la réciproque est fausse)</div>
+    <div class="formula key">Critère de Cauchy :   Σuₙ converge  ⇔  pour tout ε &gt; 0, il existe N tel que
+   pour tous m, n ≥ N :   |Σ<sub>k=n</sub><sup>m</sup> u<sub>k</sub>| &lt; ε</div>
+    <div class="formula key">Σ(−1)ⁿ uₙ converge si :   1. (uₙ) est décroissante        2. lim<sub>n→∞</sub> uₙ = 0</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/series/#s6">Séries entières et rayon de convergence</a></h3>
+    <div class="formula key">Σ<sub>n=0</sub><sup>+∞</sup> cₙ (x − a)ⁿ = c₀ + c₁ (x − a) + c₂ (x − a)² + …
+   a : centre      cₙ : coefficients réels      n entier ≥ 0</div>
+    <div class="formula key">Rayon de convergence R ∈ [0, +∞] :
+   |x − a| &lt; R : converge absolument
+   |x − a| &gt; R : diverge
+   |x − a| = R : à étudier à part (les bornes a − R et a + R)</div>
+    <div class="retiens"><b>Calculer R avec d'Alembert.</b> On applique le test à |cₙ (x − a)ⁿ| : L = |x − a| × lim |cₙ₊₁/cₙ|. La série converge si L &lt; 1, donc <b>R = 1 / lim |cₙ₊₁ / cₙ|</b> (R = +∞ si cette limite vaut 0).</div>
+  </div>
+</section>
+
+<section class="fch">
+  <h2><a href="/cours/analyse/dl/">Chapitre 4 · Développements limités</a></h2>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s1">À quoi servent les développements limités</a></h3>
+    <div class="formula key">eˣ ≈ 1 + x                       (x proche de 0)
+eˣ ≈ 1 + x + x²/2 + x³/6          (plus précis)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s2">Notation de Landau : o(xⁿ)</a></h3>
+    <div class="formula key">r(x) est négligeable devant xⁿ au voisinage de a si   lim<sub>x→a</sub> r(x)/xⁿ = 0
+on écrit   r(x) = o(xⁿ)   ou   xⁿ ε(x)   avec ε(x) → 0</div>
+    <div class="formula key">o(xⁿ) + o(xⁿ) = o(xⁿ)
+λ o(xⁿ) = o(xⁿ)
+xᵖ o(xⁿ) = o(xⁿ⁺ᵖ)
+o(xⁿ) o(xᵖ) = o(xⁿ⁺ᵖ)</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s3">Développement limité d'ordre n</a></h3>
+    <div class="formula key">f admet un DLₙ au voisinage de x₀ s'il existe des réels a₀, a₁, …, aₙ tels que, quand x → x₀ :
+f(x) = a₀ + a₁(x − x₀) + a₂(x − x₀)² + … + aₙ(x − x₀)ⁿ + (x − x₀)ⁿ ε(x)
+avec ε(x) → 0 quand x → x₀</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s4">Séries de Taylor et de MacLaurin</a></h3>
+    <div class="formula key">f(x) = f(a) + f′(a)(x − a) + f″(a)/2! (x − a)² + f⁽³⁾(a)/3! (x − a)³ + … + o((x − a)ⁿ)
+
+MacLaurin : cas particulier a = 0
+f(x) = f(0) + f′(0) x + f″(0)/2! x² + … + f⁽ⁿ⁾(0)/n! xⁿ + o(xⁿ)</div>
+    <div class="retiens"><b>Le coefficient de (x − a)ᵏ est f⁽ᵏ⁾(a)/k!</b> C'est la formule à retenir : dériver k fois, évaluer en a, diviser par k!.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s5">Les DL usuels en 0 et comment les combiner</a></h3>
+    <div class="formula key">eˣ = Σ<sub>k=0</sub><sup>n</sup> xᵏ/k! + o(xⁿ)
+cos x = 1 − x²/2 + x⁴/24 + o(x⁴)
+tan x = x + x³/3 + 2x⁵/15 + o(x⁵)
+ln(1 + x) = Σ<sub>k=1</sub><sup>n</sup> (−1)ᵏ⁺¹ xᵏ/k + o(xⁿ) = x − x²/2 + x³/3 − x⁴/4 + o(x⁴)</div>
+    <div class="formula key">sin x = x − x³/6 + x⁵/120 + o(x⁵)               (diapo 12)
+1/(1 − x) = 1 + x + x² + … + xⁿ + o(xⁿ)           (diapos 7 et 8)
+(1 + x)<sup>α</sup> = 1 + α x + α(α − 1)/2 x² + α(α − 1)(α − 2)/6 x³ + o(x³)</div>
+    <div class="retiens"><b>Substituer.</b> Pour 1/(1 − 2x²), on remplace x par 2x² dans le DL de 1/(1 − x) : on ne refait pas les dérivées. On garde seulement les termes jusqu'à l'ordre demandé.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/analyse/dl/#s6">Applications : limites et calculs approchés</a></h3>
+    <div class="formula key">Limite par DL :   on développe numérateur et dénominateur jusqu'au premier terme non nul,
+puis on simplifie par la plus petite puissance de x</div>
+  </div>
+</section>
+
+<p class="credit">D'après le cours d'Analyse de HEI A1 (JUNIA), diapos « Limites », « Suites numériques », « Séries » et « Développements limités ». Fiche construite automatiquement à partir des pages du site.</p>
 <footer class="site">Une formule manque ou est fausse ? <a href="/contact/?type=erreur&amp;matiere=Analyse%20%C2%B7%20fiche%20formulaire">Signale-la ici</a>.</footer>
 </div>
 <script src="/assets/stats.js" defer></script>

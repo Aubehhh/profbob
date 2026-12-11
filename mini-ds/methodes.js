@@ -22,7 +22,11 @@ meca:{
   varignon:'Théorème de Varignon : le moment de la force est la somme des moments de ses composantes, en tenant compte du sens de rotation de chacune.',
   moment3d:'On écrit r du point de référence au point d\'application, puis M = r × F (dans cet ordre) par le déterminant, et enfin son intensité.',
   momentres:'Les forces ont le même point d\'application : on les additionne d\'abord, puis on calcule un seul produit vectoriel r × FR.',
-  momentaxe:'Moment par rapport à un axe : on calcule M_O = r × F, puis on le projette sur l\'axe avec le produit scalaire M_O · u_a.'
+  momentaxe:'Moment par rapport à un axe : on calcule M_O = r × F, puis on le projette sur l\'axe avec le produit scalaire M_O · u_a.',
+  liaisons:'Une liaison transmet une force pour chaque translation qu\'elle bloque, et un moment si elle bloque la rotation : on compte ces inconnues.',
+  poutre:'DCL de la poutre (Ax et Ay au pivot, une réaction verticale au rouleau), puis ΣM_A = 0 pour trouver By seul, ΣFx = 0 pour Ax et ΣFy = 0 pour Ay.',
+  console:'L\'encastrement donne Ax, Ay et un moment M_A : on écrit ΣFx = 0, ΣFy = 0, puis ΣM_A = 0 en comptant les couples tels quels.',
+  potence:'Pour des charges verticales, le bras de levier autour de A est la distance horizontale : on situe le coude avec le cosinus, puis ΣFy = 0 et ΣM_A = 0.'
 },
 thermo:{
   colonne:'Le haut du tube est vide : la pression atmosphérique équilibre le poids de la colonne, p_atm = ρ g L.',
@@ -49,7 +53,16 @@ thermo:{
   laminage:'Un laminage conserve l\'enthalpie : h_s = h_e, puis le titre vient de h_s = h_f + x h_fg.',
   echangeur:'Échangeur sans travail ni pertes : la chaleur cédée par la vapeur est reçue par l\'eau, ce qui donne le rapport des débits.',
   rendement:'η = W / Q_C donne le travail, puis la conservation de l\'énergie sur un cycle donne Q_F = Q_C − W.',
-  enonces:'On compare la machine aux deux énoncés : un seul réservoir et du travail produit viole Kelvin-Planck ; de la chaleur du froid vers le chaud sans travail viole Clausius.'
+  enonces:'On compare la machine aux deux énoncés : un seul réservoir et du travail produit viole Kelvin-Planck ; de la chaleur du froid vers le chaud sans travail viole Clausius.',
+  carnot:'On calcule le rendement réel 1 − Q_F/Q_C et le rendement maximal 1 − T_F/T_C (en kelvins), puis on compare : plus petit, irréversible ; égal, réversible ; plus grand, impossible.',
+  copmax:'On passe les températures en kelvins, on calcule le COP maximal (β_max = T_F/(T_C − T_F) ou γ_max = T_C/(T_C − T_F)), puis la puissance minimale = chaleur utile / COP.',
+  clausius:'On calcule ∮ δQ/T en comptant la chaleur reçue positivement et la chaleur cédée négativement ; σ_cycle est l\'opposé, et son signe donne la nature du cycle.',
+  sgsf:'Pendant la vaporisation, p et T sont constantes : T ds = dh, donc s_g − s_f = (h_g − h_f)/T avec T en kelvins.',
+  incomp:'Substance incompressible à c constant : s₂ − s₁ = c ln(T₂/T₁) en kelvins, puis on multiplie par la masse pour ΔS.',
+  isentrope:'Gaz parfait à k constant et s₂ = s₁ : T₂/T₁ = (p₂/p₁)^((k − 1)/k).',
+  tauxs:'Régime permanent : dS/dt = 0, donc σ/Δt = −Σ Φ_j/T_j (chaleur reçue +, rejetée −) ; un résultat négatif rend l\'appareil impossible.',
+  compair:'Le bilan d\'énergie donne T₂, le bilan d\'entropie adiabatique donne σ = s₂ − s₁ = c_p ln(T₂/T₁) − r ln(p₂/p₁), puis T₂s donne le travail idéal et η_C^is = idéal / réel.',
+  turbair:'On calcule T₂s avec la relation isentropique, le travail idéal c_p (T₁ − T₂s), puis η_T^is = travail réel / travail idéal.'
 },
 chimie:{
   composition:'Z donne les protons, A − Z les neutrons, et les électrons valent Z moins la charge de l\'ion.',
@@ -214,7 +227,15 @@ analyse:{
   limrat:'On factorise par la plus grande puissance de n en haut et en bas : il reste le quotient des coefficients dominants.',
   variation:'On étudie le signe de uₙ₊₁ − uₙ (ou le quotient uₙ₊₁/uₙ par rapport à 1 si les termes sont positifs) ; une suite qui monte puis descend n\'est pas monotone.',
   extraites:'On étudie séparément les termes de rang pair et de rang impair : si les deux sous-suites ont des limites différentes, la suite diverge.',
-  monotone:'Théorème de convergence monotone : croissante et majorée, ou décroissante et minorée, converge ; croissante non majorée tend vers +∞, décroissante non minorée vers −∞ ; sinon on ne peut pas conclure.'
+  monotone:'Théorème de convergence monotone : croissante et majorée, ou décroissante et minorée, converge ; croissante non majorée tend vers +∞, décroissante non minorée vers −∞ ; sinon on ne peut pas conclure.',
+  geomk:'Série géométrique de raison |q| < 1 : la somme vaut premier terme / (1 − q), en prenant le premier terme réellement présent dans la somme.',
+  reste:'Le reste d\'une série géométrique est encore une série géométrique : R_N = q^(N+1)/(1 − q) ; on cherche le premier N qui le rend plus petit que la précision demandée.',
+  telesc:'On décompose 1/(n(n + 1)) = 1/n − 1/(n + 1) : les termes s\'annulent deux à deux et il reste le premier terme.',
+  nature:'On reconnaît la série : géométrique ou Riemann (réponse directe), factorielle ou puissance → d\'Alembert, tout à la puissance n → Cauchy, signe alterné → Leibniz, sinon comparaison ; un terme général qui ne tend pas vers 0 fait diverger.',
+  rayon:'On applique d\'Alembert aux coefficients : R = 1 / lim |cₙ₊₁/cₙ| ; le centre est la valeur a dans (x − a)ⁿ.',
+  dlcoef:'On part du DL usuel (eᵘ, ln(1 + u), 1/(1 − u), (1 + u)^α, cos u) et on remplace u par l\'expression en x, puis on lit le coefficient voulu.',
+  limdl:'On développe le numérateur jusqu\'à l\'ordre du dénominateur : les premiers termes s\'annulent, et il reste le coefficient du terme de même degré que le dénominateur.',
+  approx:'On écrit le nombre sous la forme (1 + x)^α avec x petit, puis 1 + α x + α(α − 1)/2 x².'
 },
 crea:{
   niveau:'Découverte = connaissance nouvelle ; invention = moyen technique nouveau ; innovation = invention mise sur le marché et adoptée.',

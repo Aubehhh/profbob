@@ -6,7 +6,7 @@
 (function(){
   const v=(s,sub)=>'<span class="vec">'+s+'</span>'+(sub?'<sub>'+sub+'</sub>':'');
   const s=(a,sub)=>a+'<sub>'+sub+'</sub>';
-  const V='vecteurs',E='equilibre',M='moments';
+  const V='vecteurs',E='equilibre',M='moments',RG='rigide';
   const N={
     meca:[
       [v('F'),'Force : intensité + direction + sens (vecteur, en gras dans le cours)','N'],
@@ -22,8 +22,8 @@
       [v('r')+' ou '+v('r','AB'),'Vecteur position de A vers B : '+v('r','B')+' − '+v('r','A'),'m',[V,E,M]],
       [v('A')+' · '+v('B'),'Produit scalaire (« A point B ») : donne un nombre','—',[V,M]],
       [s('A','a')+' ; '+s('A','⊥'),'Composantes de '+v('A')+' parallèle et perpendiculaire à l\'axe a','N',[V]],
-      ['W = m g','Poids, avec g = 9,81 m/s²','N',[V,E]],
-      ['DCL','Diagramme du corps libre : la particule isolée avec toutes ses forces','—',[E]],
+      ['W = m g','Poids, avec g = 9,81 m/s² (solide : appliqué au centre de gravité G)','N',[V,E,RG]],
+      ['DCL','Diagramme du corps libre : le corps isolé avec toutes les actions extérieures','—',[E,RG]],
       ['T','Tension d\'un câble (traction seulement, selon l\'axe du câble)','N',[E]],
       ['k','Raideur d\'un ressort','N/m',[E]],
       ['F = k s ; s = l − l<sub>0</sub>','Force d\'un ressort ; s = déflexion depuis la longueur à vide l<sub>0</sub>','N',[E]],
@@ -33,15 +33,21 @@
       [v('A')+' × '+v('B'),'Produit vectoriel : donne un vecteur','—',[M]],
       [v('M','O')+' = '+v('r')+' × '+v('F'),'Moment vectoriel ('+v('r')+' va de O vers un point de la ligne d\'action)','N·m',[M]],
       [v('M','R')+' = Σ('+v('r','i')+' × '+v('F','i')+')','Moment résultant de plusieurs forces, toutes par rapport au même point O','N·m',[M]],
-      [s('M','a')+' = '+v('u','a')+' · ('+v('r')+' × '+v('F')+')','Moment par rapport à un axe a (exercices complémentaires) : un nombre','N·m',[M]]
+      [s('M','a')+' = '+v('u','a')+' · ('+v('r')+' × '+v('F')+')','Moment par rapport à un axe a (exercices complémentaires) : un nombre','N·m',[M]],
+      ['ΣF = 0 ; ΣM<sub>O</sub> = 0','Équilibre d\'un solide : pas de translation et pas de rotation (O choisi librement)','N ; N·m',[RG]],
+      ['ΣF<sub>x</sub> = 0 ; ΣF<sub>y</sub> = 0 ; ΣM<sub>O</sub> = 0','Équilibre plan : 3 équations, donc 3 inconnues au maximum','—',[RG]],
+      ['A<sub>x</sub>, A<sub>y</sub>','Composantes de la réaction de l\'appui A (pivot, encastrement)','N',[RG]],
+      ['M<sub>A</sub> (M)','Moment de réaction d\'un encastrement en A (couple transmis)','N·m',[RG]],
+      ['G','Centre de gravité : point d\'application du poids','—',[RG]],
+      ['anti-horaire +','Convention du site pour le signe des moments dans le plan','—',[M,RG]]
     ],
     // Thermodynamique 1 (K. Figoureux) : indices écrits avec <sub>, sans vecteurs (profil « thermo » de notation.js)
-    thermo:(()=>{const C='concepts',P='premier-principe',Pr='proprietes',VC='volume-controle',S2='second-principe';return [
+    thermo:(()=>{const C='concepts',P='premier-principe',Pr='proprietes',VC='volume-controle',S2='second-principe',E6='entropie';return [
       ['m ; V','Masse ; volume (en ch. 2 et 4, V désigne aussi une vitesse)','kg ; m³'],
       ['ρ ; v = 1/ρ','Masse volumique ; volume spécifique (massique)','kg/m³ ; m³/kg'],
       ['p','Pression (absolue dans les relations thermo). 1 bar = 10⁵ Pa = 100 kPa','Pa, bar'],
       ['p(relative) ; p(vide)','p(abs) − p<sub>atm</sub> ; p<sub>atm</sub> − p(abs)','Pa',[C]],
-      ['T','Température, en kelvins dans les formules : T(°C) = T(K) − 273,15','K'],
+      ['T','Température, en kelvins dans les formules : θ(°C) = T(K) − 273,15','K'],
       ['E = U + E<sub>c</sub> + E<sub>p</sub>','Énergie d\'un système : interne + cinétique + potentielle','J',[P,Pr]],
       ['U ; u','Énergie interne ; énergie interne massique','J ; kJ/kg',[P,Pr,VC]],
       ['W','Travail : W &gt; 0 fourni <b>par</b> le système, W &lt; 0 fourni <b>sur</b> le système','J',[P,Pr,S2]],
@@ -52,14 +58,25 @@
       ['Φ<sub>conv</sub> ; Q̇<sub>x</sub>','Flux thermique (puissance) par convection ; par conduction selon x','W',[P]],
       ['Q<sub>in</sub> ; Q<sub>out</sub> ; W<sub>cycle</sub>','Chaleur entrante ; sortante ; travail net, par cycle (positifs dans le sens des flèches)','J',[P]],
       ['η ; β ; γ','Rendement thermique ; coefficient de performance froid ; de pompe à chaleur','—',[P,S2]],
-      ['x','Titre en vapeur : masse de vapeur / masse totale (0 à 1)','—',[Pr,VC]],
-      ['f ; g ; fg','Indices : liquide saturé ; vapeur saturée ; g − f (vaporisation)','—',[Pr,VC]],
-      ['h = u + p v','Enthalpie massique','kJ/kg',[Pr,VC]],
-      ['c<sub>v</sub> ; c<sub>p</sub> ; k','Chaleurs massiques à volume / pression constants ; k = c<sub>p</sub>/c<sub>v</sub>','kJ/(kg·K)',[Pr]],
-      ['R ; r = R/M','Constante universelle (8,314 J/(mol·K)) ; constante du gaz','J/(kg·K)',[Pr,VC]],
-      ['q<sub>m</sub> ; q<sub>m,e</sub> ; q<sub>m,s</sub>','Débit massique ; à l\'entrée e ; à la sortie s','kg/s',[VC]],
-      ['vc','Indice : volume de contrôle (E<sub>vc</sub>, m<sub>vc</sub>, P<sub>th,vc</sub>)','—',[VC]],
-      ['Q<sub>C</sub> ; Q<sub>F</sub>','Chaleur échangée avec le réservoir chaud ; froid','J',[S2]]
+      ['x','Titre en vapeur : masse de vapeur / masse totale (0 à 1)','—',[Pr,VC,E6]],
+      ['f ; g ; fg','Indices : liquide saturé ; vapeur saturée ; g − f (vaporisation)','—',[Pr,VC,E6]],
+      ['h = u + p v','Enthalpie massique','kJ/kg',[Pr,VC,E6]],
+      ['c<sub>v</sub> ; c<sub>p</sub> ; k','Chaleurs massiques à volume / pression constants ; k = c<sub>p</sub>/c<sub>v</sub>','kJ/(kg·K)',[Pr,E6]],
+      ['R ; r = R/M','Constante universelle (8,314 J/(mol·K)) ; constante du gaz (air : 0,287 kJ/(kg·K))','J/(kg·K)',[Pr,VC,E6]],
+      ['q<sub>m</sub> ; q<sub>m,e</sub> ; q<sub>m,s</sub>','Débit massique ; à l\'entrée e ; à la sortie s','kg/s',[VC,E6]],
+      ['vc','Indice : volume de contrôle (E<sub>vc</sub>, m<sub>vc</sub>, P<sub>th,vc</sub>, σ<sub>vc</sub>)','—',[VC,E6]],
+      ['Q<sub>C</sub> ; Q<sub>F</sub>','Chaleur échangée avec le réservoir chaud ; froid (positives dans le sens des flèches)','J',[S2]],
+      ['T<sub>C</sub> ; T<sub>F</sub>','Température du réservoir chaud ; froid, en kelvins','K',[S2]],
+      ['η<sub>max</sub> ; β<sub>max</sub> ; γ<sub>max</sub>','Performances d\'un cycle réversible (Carnot) entre T<sub>C</sub> et T<sub>F</sub>','—',[S2]],
+      ['∮ (δQ/T)<sub>b</sub> ; σ<sub>cycle</sub>','Intégrale sur tout le cycle, à la frontière b ; entropie produite sur un cycle','kJ/K',[S2]],
+      ['S ; s','Entropie ; entropie massique','kJ/K ; kJ/(kg·K)',[E6]],
+      ['int rev','Indice : le long d\'une transformation intérieurement réversible','—',[E6]],
+      ['σ ; σ/Δt','Entropie produite par les irréversibilités ; taux de production','kJ/K ; kW/K',[E6]],
+      ['Φ<sub>j</sub> ; T<sub>j</sub>','Flux de chaleur à travers la frontière ; température de la frontière à cet endroit','kW ; K',[E6]],
+      ['c','Chaleur massique d\'une substance incompressible','kJ/(kg·K)',[E6]],
+      ['P<sub>méca,vc</sub>/q<sub>m</sub>','Travail fourni par kg qui s\'écoule','kJ/kg',[E6]],
+      ['2s','État de sortie d\'une transformation isentropique (s<sub>2s</sub> = s<sub>1</sub>)','—',[E6]],
+      ['η<sub>T</sub><sup>is</sup> ; η<sub>C</sub><sup>is</sup>','Rendement isentropique d\'une turbine ; d\'un compresseur','—',[E6]]
     ]})(),
     // Informatique embarquée (D. Gheysens) : vocabulaire et fonctions Arduino
     crea:(()=>{const X='explorer',I='imaginer',N='innover';return [
@@ -126,7 +143,7 @@
       ['sinh ; cosh ; tanh','Fonctions hyperboliques','—',[D,I,T]],
       ['log<sub>b</sub> ; ln','Logarithme de base b ; népérien (base e)','—',[T,I]]
     ]})(),
-    analyse:(()=>{const L='limites',S='suites';return [
+    analyse:(()=>{const L='limites',S='suites',SE='series',D='dl';return [
       ['lim<sub>x→c</sub> f(x) = ℓ','Limite de f quand x tend vers c','—',[L]],
       ['x → c⁻ ; x → c⁺','x tend vers c par la gauche (x &lt; c) ; par la droite (x &gt; c)','—',[L]],
       ['D<sub>f</sub>','Domaine de définition de f','—',[L]],
@@ -139,7 +156,16 @@
       ['Sₙ','Somme des termes de u₀ à uₙ (n + 1 termes)','—',[S]],
       ['ω','Point fixe : ω = a ω + b','—',[S]],
       ['sup ; inf','Plus petit majorant ; plus grand minorant','—',[S]],
-      ['u<sub>φ(n)</sub>','Suite extraite (φ strictement croissante)','—',[S]]
+      ['u<sub>φ(n)</sub>','Suite extraite (φ strictement croissante)','—',[S]],
+      ['Σuₙ ; S<sub>N</sub>','Série ; somme partielle des N + 1 premiers termes','—',[SE]],
+      ['R<sub>N</sub> = S − S<sub>N</sub>','Reste d\'une série convergente','—',[SE]],
+      ['a ; q','Premier terme ; raison d\'une série géométrique Σ a qⁿ','—',[SE]],
+      ['p','Exposant d\'une série de Riemann Σ 1/nᵖ','—',[SE]],
+      ['L','Limite du test de d\'Alembert |aₙ₊₁/aₙ| ou de Cauchy ⁿ√|aₙ|','—',[SE]],
+      ['cₙ ; a ; R','Coefficients ; centre ; rayon de convergence d\'une série entière','—',[SE]],
+      ['o(xⁿ) ; xⁿ ε(x)','Quantité négligeable devant xⁿ (ε(x) → 0)','—',[D]],
+      ['DLₙ(x₀)','Développement limité d\'ordre n au voisinage de x₀','—',[D]],
+      ['f⁽ᵏ⁾(a) ; k!','Dérivée k-ième en a ; factorielle de k','—',[D]]
     ]})(),
     // Électricité (Fiolet) : profil « thermo » (indices seulement) ; complexes soulignés, vecteurs de Fresnel fléchés
     elec:(()=>{const B='bases',C='continu',T='theoremes',S='sinusoidal',P='triphase';return [

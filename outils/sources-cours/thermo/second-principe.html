@@ -56,11 +56,107 @@
       <div class="opts"><button>60 %</button><button data-ok="1">40 %</button><button>166 %</button></div>
       <div class="fb" hidden>η = 1 − 300/500 = 0,40. Et W<sub>cycle</sub> = 200 kJ.</div></div>
   </div>
-  <div class="idee"><b>À venir.</b> La suite du chapitre 5 (corollaires de Carnot, échelle Kelvin, cycle de Carnot, inégalité de Clausius) sera ajoutée quand le prof aura donné la partie 2.</div>
   <label class="checkrow"><input type="checkbox" data-s="s3"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s4" data-toc="Corollaires de Carnot">
+  <div class="shead"><span class="num">4</span><h2>Les corollaires de Carnot (moteurs, frigos, pompes à chaleur)</h2><span class="meta">diapos 180 à 184 · 30 min</span></div>
+  <p>En appliquant Kelvin-Planck (Eq. 5.3) à un cycle moteur entre deux réservoirs, on tire trois conclusions. La première : η &lt; 100 %, seule une partie de Q<sub>C</sub> devient du travail, le reste Q<sub>F</sub> est rejeté au froid. Les deux autres sont les <b>corollaires de Carnot</b> :</p>
+  <div class="formula key cours">1. η(cycle irréversible) &lt; η(cycle réversible)      entre les deux mêmes réservoirs
+2. Tous les cycles réversibles entre les deux mêmes réservoirs ont le même η</div>
+  <div class="retiens"><b>Cycle réversible.</b> Aucune irréversibilité dans le système pendant le cycle, <b>et</b> des transferts de chaleur avec les réservoirs qui se font eux aussi de manière réversible.</div>
+  <h3>Réfrigération et pompe à chaleur entre deux réservoirs</h3>
+  <p>Le cycle reçoit Q<sub>F</sub> du réservoir froid et cède Q<sub>C</sub> au chaud, en consommant W<sub>cycle</sub> = Q<sub>C</sub> − Q<sub>F</sub>.</p>
+  <div class="formula key cours">β = Q_F / W_cycle = Q_F / (Q_C − Q_F)        (Eq. 5.5, réfrigération)
+γ = Q_C / W_cycle = Q_C / (Q_C − Q_F)        (Eq. 5.6, pompe à chaleur)</div>
+  <p>Les trois conclusions de Kelvin-Planck pour ces cycles :</p>
+  <ol>
+    <li>Pour produire du froid, il faut un <b>travail net d'entrée</b> W<sub>cycle</sub> : le coefficient de performance a une valeur <b>finie</b>.</li>
+    <li>Le COP d'un cycle de réfrigération irréversible est toujours inférieur à celui d'un cycle réversible entre les deux mêmes réservoirs.</li>
+    <li>Tous les cycles de réfrigération réversibles entre les deux mêmes réservoirs ont le même COP.</li>
+  </ol>
+  <p>Les trois conclusions valent aussi pour une pompe à chaleur.</p>
+  <div class="trap"><b>Piège.</b> β et γ ne sont pas des rendements : ils dépassent souvent 1 (un frigo qui sort 3 kJ de froid pour 1 kJ électrique a β = 3). Et γ = β + 1, puisque Q<sub>C</sub> = Q<sub>F</sub> + W<sub>cycle</sub>.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s4"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s5" data-toc="Échelle Kelvin, η max">
+  <div class="shead"><span class="num">5</span><h2>Échelle Kelvin et performances maximales</h2><span class="meta">diapos 185 à 188 · 35 min</span></div>
+  <p>Pour un cycle <b>réversible</b> entre un réservoir chaud et un réservoir froid, et seulement dans ce cas, le rapport des chaleurs est égal au rapport des températures sur l'échelle Kelvin :</p>
+  <div class="formula key cours">(Q_F / Q_C)(cycle réversible) = T_F / T_C          (Eq. 5.7)
+θ(°C) = T(K) − 273,15</div>
+  <p>En remplaçant Q<sub>F</sub>/Q<sub>C</sub> par T<sub>F</sub>/T<sub>C</sub> dans les Eq. 5.4, 5.5 et 5.6, on obtient les performances <b>maximales</b>, atteintes seulement par des cycles réversibles :</p>
+  <div class="formula key cours">Cycle moteur :           η_max = 1 − T_F / T_C            (Eq. 5.9)
+Cycle de réfrigération : β_max = T_F / (T_C − T_F)        (Eq. 5.10)
+Cycle pompe à chaleur :  γ_max = T_C / (T_C − T_F)        (Eq. 5.11)
+avec T_F et T_C en kelvins</div>
+  <div class="retiens"><b>Juger un cycle.</b> On compare la performance réelle à la performance maximale : η &lt; η<sub>max</sub> → irréversible ; η = η<sub>max</sub> → réversible ; η &gt; η<sub>max</sub> → <b>impossible</b>. Même chose avec β et γ.</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 188</div>
+    <p>Un cycle moteur reçoit 1000 kJ d'un réservoir à 500 K et rejette 600 kJ vers un réservoir à (a) 200 K, (b) 300 K, (c) 400 K. Irréversible, réversible ou impossible ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">η = 1 − Q_F / Q_C = 1 − 600/1000 = 0,40
+(a) η_max = 1 − 200/500 = 0,60 &gt; 0,40   →   irréversible
+(b) η_max = 1 − 300/500 = 0,40 = η      →   réversible
+(c) η_max = 1 − 400/500 = 0,20 &lt; 0,40   →   impossible</div>
+      <p class="res">(a) irréversible · (b) réversible · (c) impossible</p>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> Les températures se mettent <b>toujours</b> en kelvins. Avec des °C, 1 − 20/100 donnerait 80 % au lieu de 1 − 293,15/373,15 = 21,4 %.</div>
+  <div class="quiz">
+    <div class="q"><p>Un frigo entre 268 K (froid) et 298 K (chaud). β<sub>max</sub> ?</p>
+      <div class="opts"><button>0,90</button><button data-ok="1">8,93</button><button>9,93</button></div>
+      <div class="fb" hidden>β<sub>max</sub> = T<sub>F</sub>/(T<sub>C</sub> − T<sub>F</sub>) = 268/30 = 8,93. (9,93 serait γ<sub>max</sub> = 298/30.)</div></div>
+  </div>
+  <label class="checkrow"><input type="checkbox" data-s="s5"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s6" data-toc="Cycle de Carnot">
+  <div class="shead"><span class="num">6</span><h2>Le cycle de Carnot</h2><span class="meta">diapos 189 à 192 · 25 min</span></div>
+  <p>Le cycle de Carnot est l'exemple type du cycle réversible entre deux réservoirs. Le système y subit quatre transformations <b>réversibles en interne</b> : deux adiabatiques alternées avec deux isothermes.</p>
+  <div class="tw"><table>
+    <tr><th>Étape</th><th>Gaz dans un piston-cylindre (diapo 190)</th><th>Eau dans une installation (diapo 191)</th></tr>
+    <tr><td>1 → 2</td><td>compression adiabatique (support isolant), T<sub>F</sub> → T<sub>C</sub></td><td>pompe</td></tr>
+    <tr><td>2 → 3</td><td>détente isotherme à T<sub>C</sub>, reçoit Q<sub>C</sub> du réservoir chaud</td><td>chaudière (vaporisation à T<sub>C</sub>)</td></tr>
+    <tr><td>3 → 4</td><td>détente adiabatique (support isolant), T<sub>C</sub> → T<sub>F</sub></td><td>turbine</td></tr>
+    <tr><td>4 → 1</td><td>compression isotherme à T<sub>F</sub>, cède Q<sub>F</sub> au réservoir froid</td><td>condenseur</td></tr>
+  </table></div>
+  <div class="formula key cours">η_max = 1 − T_F / T_C          (Eq. 5.9, dans les deux cas)</div>
+  <p>Utilisé <b>en sens inverse</b>, un cycle de Carnot garde les mêmes quantités d'énergie mais toutes les flèches changent de sens : c'est un cycle de Carnot frigorifique ou de pompe à chaleur, de COP β<sub>max</sub> (Eq. 5.10) et γ<sub>max</sub> (Eq. 5.11).</p>
+  <div class="coquille"><b>Sur la diapo 191.</b> « Réservoir roid » : lire « réservoir froid ». Et sur la diapo 192, « s'inversent.. » (deux points).</div>
+  <label class="checkrow"><input type="checkbox" data-s="s6"> J'ai compris cette section</label>
+</section>
+
+<section class="csec" id="s7" data-toc="Clausius">
+  <div class="shead"><span class="num">7</span><h2>L'inégalité de Clausius</h2><span class="meta">diapos 193 à 196 · 30 min</span></div>
+  <p>Elle sert de base au concept d'entropie (chapitre 6). Elle s'applique à <b>tout</b> cycle, quels que soient les corps avec lesquels le système échange de la chaleur (pas forcément des réservoirs).</p>
+  <div class="formula key cours">∮ (δQ / T)_b = −σ_cycle          (Eq. 5.13)
+∮ : intégrale sur toutes les parties de la frontière et sur tout le cycle
+b : évaluée à la frontière du système (température T_b de la frontière)</div>
+  <div class="formula key cours">σ_cycle = 0 : aucune irréversibilité dans le système
+σ_cycle &gt; 0 : des irréversibilités sont présentes          (Eq. 5.14)
+σ_cycle &lt; 0 : impossible</div>
+  <div class="example">
+    <div class="eyebrow">Exemple du cours · diapo 196</div>
+    <p>Un système reçoit 1000 kJ de chaleur à 500 K et en rejette 600 kJ à (a) 200 K, (b) 300 K, (c) 400 K. Nature du cycle avec les Eq. 5.13 et 5.14 ?</p>
+    <details class="sol"><summary>Correction</summary><div>
+      <div class="formula">∮ δQ/T = 1000/500 − 600/T_F = 2 − 600/T_F   (kJ/K)       σ_cycle = −∮ δQ/T
+(a) 2 − 600/200 = −1     →   σ_cycle = +1 kJ/K &gt; 0   →   irréversible
+(b) 2 − 600/300 = 0      →   σ_cycle = 0            →   réversible
+(c) 2 − 600/400 = +0,5   →   σ_cycle = −0,5 kJ/K &lt; 0   →   impossible</div>
+      <p class="res">Mêmes conclusions qu'avec η<sub>max</sub> (diapo 188)</p>
+    </div></details>
+  </div>
+  <div class="trap"><b>Piège.</b> La chaleur <b>rejetée</b> compte négativement dans l'intégrale (δQ &lt; 0) : −600/T<sub>F</sub>. Et σ<sub>cycle</sub> est l'<b>opposé</b> de l'intégrale.</div>
+  <div class="coquille"><b>Sur la diapo 195.</b> « mpossible » : lire « impossible ». Diapo 194 : « l'intégralité est évaluée à la limite du système » veut dire que l'intégrale est calculée à la frontière.</div>
+  <label class="checkrow"><input type="checkbox" data-s="s7"> J'ai compris cette section</label>
 </section>
 
 <section class="csec" id="exos">
   <div class="shead"><h2>Pour s'entraîner</h2></div>
-  <p>Ce début de chapitre est surtout du cours : entraîne-toi à reconnaître l'énoncé violé dans les questions rapides et le mini-DS, et à calculer η avec Q<sub>C</sub> et Q<sub>F</sub>.</p>
+  <div class="ex"><h4>Exemples des diapos 188 et 196 · juger un cycle <span class="tag">sections 5 et 7</span></h4>
+    <details class="hint"><summary>Résultats</summary><div><p>Q<sub>C</sub> = 1000 kJ à 500 K, Q<sub>F</sub> = 600 kJ : <span class="res">200 K irréversible, 300 K réversible, 400 K impossible</span>, avec η<sub>max</sub> comme avec σ<sub>cycle</sub>.</p></div></details></div>
+  <div class="ex"><h4>Exercice type · pompe à chaleur de maison <span class="tag">section 5</span></h4>
+    <p>Une pompe à chaleur maintient une maison à 20 °C quand il fait 0 °C dehors. Elle doit fournir 30 kW. Puissance électrique minimale ?</p>
+    <details class="hint"><summary>Méthode</summary><div><p>γ<sub>max</sub> = 293,15 / 20 = 14,7 ; puissance minimale = 30 / 14,7 = <span class="res">2,05 kW</span>. Une vraie PAC a γ ≈ 3 à 4 : elle consomme plutôt 8 à 10 kW.</p></div></details></div>
 </section>

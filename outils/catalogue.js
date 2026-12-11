@@ -12,7 +12,8 @@
 module.exports={
   // liste « Nouveautés » de l'accueil (la plus récente en premier ; les 4 premières sont affichées)
   nouveautes:[
-    {date:'6 déc.',texte:'Analyse : limites et continuité, suites numériques, avec mini-DS, DS blanc, flashcards et fiche formulaire',url:'/matieres/analyse/',nouveau:true},
+    {date:'11 déc.',texte:'Semestre complet : équilibre d\'un solide rigide (Statique), séries et développements limités (Analyse), fin du second principe et entropie (Thermo), avec mini-DS, flashcards et DS blancs à jour',url:'/matieres/',nouveau:true},
+    {date:'6 déc.',texte:'Analyse : limites et continuité, suites numériques, avec mini-DS, DS blanc, flashcards et fiche formulaire',url:'/matieres/analyse/'},
     {date:'10 nov.',texte:'Chimie : chimie organique (fonctions, estérification) et isomérie (conformations, R/S, Z/E), avec mini-DS et flashcards',url:'/cours/chimie/organique/'},
     {date:'10 nov.',texte:'DS du 14 au 18 déc. aussi pour Page Web, Info embarquée et Créativité et Innovation : compte à rebours et DS blanc',url:'/mini-ds/'},
     {date:'10 nov.',texte:'Électricité : début du triphasé (tensions simples et composées), avec mini-DS et flashcards',url:'/cours/elec/triphase/'},
@@ -45,9 +46,11 @@ module.exports={
       {id:'analyse',slug:'analyse',mono:'An',
        chapitres:[
          {id:'limites',titre:'Limites et continuité',url:'/cours/analyse/limites/'},
-         {id:'suites',titre:'Suites numériques',url:'/cours/analyse/suites/'}],
+         {id:'suites',titre:'Suites numériques',url:'/cours/analyse/suites/'},
+         {id:'series',titre:'Séries',url:'/cours/analyse/series/'},
+         {id:'dl',titre:'Développements limités',url:'/cours/analyse/dl/'}],
        ds:[
-         {titre:'Analyse : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=analyse&ds=analyse',desc:'Limites et continuité, suites numériques : formes indéterminées, l\'Hôpital, gendarmes, suites arithmétiques, géométriques et arithmético-géométriques, convergence.',liens:[['Limites','/cours/analyse/limites/'],['Suites','/cours/analyse/suites/'],['Flashcards','/flashcards/?m=analyse']],minids:'/mini-ds/?m=analyse&ds=analyse'}]}]},
+         {titre:'Analyse : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=analyse&ds=analyse',desc:'Chapitres 1 à 4 : limites et continuité, suites, séries (géométriques, Riemann, d\'Alembert, Cauchy, Leibniz, rayon de convergence) et développements limités.',liens:[['Limites','/cours/analyse/limites/'],['Suites','/cours/analyse/suites/'],['Séries','/cours/analyse/series/'],['DL','/cours/analyse/dl/'],['Flashcards','/flashcards/?m=analyse']],minids:'/mini-ds/?m=analyse&ds=analyse'}]}]},
     {id:'chelec',couleur:'#0f766e',modules:[
       {id:'chimie',slug:'chimie',mono:'Ch',
        chapitres:[
@@ -74,10 +77,11 @@ module.exports={
        chapitres:[
          {id:'vecteurs',titre:'Principes généraux et outils mathématiques',url:'/cours/statique/vecteurs/'},
          {id:'equilibre',titre:'Équilibre statique',url:'/cours/statique/equilibre/'},
-         {id:'moments',titre:'Moment d\'une force',url:'/cours/statique/moments/'}],
+         {id:'moments',titre:'Moment d\'une force',url:'/cours/statique/moments/'},
+         {id:'rigide',titre:'Équilibre d\'un solide rigide',url:'/cours/statique/rigide/'}],
        ds:[{titre:'Statique : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=meca&ds=statique',
-            desc:'Chapitres 1 à 3 : vecteurs et forces, vecteur position, produit scalaire, équilibre d\'une particule, produit vectoriel, moments.',
-            liens:[['Chapitre 1','/cours/statique/vecteurs/'],['Chapitre 2','/cours/statique/equilibre/'],['Chapitre 3','/cours/statique/moments/'],['Flashcards','/flashcards/?m=meca']],
+            desc:'Chapitres 1 à 4 : vecteurs et forces, vecteur position, produit scalaire, équilibre d\'une particule, produit vectoriel, moments, équilibre d\'un solide rigide (liaisons, réactions).',
+            liens:[['Chapitre 1','/cours/statique/vecteurs/'],['Chapitre 2','/cours/statique/equilibre/'],['Chapitre 3','/cours/statique/moments/'],['Chapitre 4','/cours/statique/rigide/'],['Flashcards','/flashcards/?m=meca']],
             minids:'/mini-ds/?m=meca&ds=statique'}]},
       {id:'thermo',slug:'thermodynamique',mono:'Th',
        chapitres:[
@@ -85,10 +89,11 @@ module.exports={
          {id:'premier-principe',titre:'L\'énergie et le premier principe',url:'/cours/thermo/premier-principe/'},
          {id:'proprietes',titre:'Évaluation des propriétés thermodynamiques',url:'/cours/thermo/proprietes/'},
          {id:'volume-controle',titre:'Analyse par volume de contrôle',url:'/cours/thermo/volume-controle/'},
-         {id:'second-principe',titre:'Le second principe (partie 1)',url:'/cours/thermo/second-principe/'}],
+         {id:'second-principe',titre:'Le second principe de la thermodynamique',url:'/cours/thermo/second-principe/'},
+         {id:'entropie',titre:'Utiliser l\'entropie',url:'/cours/thermo/entropie/'}],
        ds:[{titre:'Thermodynamique : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=thermo&ds=thermo',
-            desc:'Chapitres 1 à 5 : pression et température, premier principe, transferts de chaleur, cycles, tables et gaz parfait, volume de contrôle, second principe.',
-            liens:[['Ch. 1','/cours/thermo/concepts/'],['Ch. 2','/cours/thermo/premier-principe/'],['Ch. 3','/cours/thermo/proprietes/'],['Ch. 4','/cours/thermo/volume-controle/'],['Ch. 5','/cours/thermo/second-principe/'],['Flashcards','/flashcards/?m=thermo']],
+            desc:'Chapitres 1 à 6 : pression et température, premier principe, transferts de chaleur, cycles, tables et gaz parfait, volume de contrôle, second principe (Carnot, Clausius) et entropie.',
+            liens:[['Ch. 1','/cours/thermo/concepts/'],['Ch. 2','/cours/thermo/premier-principe/'],['Ch. 3','/cours/thermo/proprietes/'],['Ch. 4','/cours/thermo/volume-controle/'],['Ch. 5','/cours/thermo/second-principe/'],['Ch. 6','/cours/thermo/entropie/'],['Flashcards','/flashcards/?m=thermo']],
             minids:'/mini-ds/?m=thermo&ds=thermo'}]}]},
     {id:'info',couleur:'#be185d',modules:[
       {id:'embarque',slug:'informatique-embarquee',mono:'IE',
@@ -106,11 +111,11 @@ module.exports={
          {id:'formulaires',titre:'Formulaires',url:'/cours/web/formulaires/'}],
        ds:[{titre:'Page Web : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=web&ds=web',desc:'Cours 1 à 4 : balises HTML, structure d\'une page, liens, tableaux, CSS et formulaires.',liens:[['Bases du HTML','/cours/web/bases/'],['Structure','/cours/web/structure/'],['CSS','/cours/web/css/'],['Formulaires','/cours/web/formulaires/'],['Flashcards','/flashcards/?m=web']],minids:'/mini-ds/?m=web&ds=web'}]}]},
     {id:'huma',couleur:'#c2410c',modules:[
-      {id:'anglais',slug:'anglais',mono:'En',chapitres:[],ds:[]},
+      {id:'anglais',slug:'anglais',mono:'En',chapitres:[],ds:[],rien:true},
       {id:'lv2',slug:'lv2',mono:'L2',chapitres:[],ds:[],rien:true},
       {id:'relation',slug:'competences-relationnelles',mono:'CR',chapitres:[],ds:[],rien:true},
-      {id:'oral',slug:'expression-orale',mono:'EO',chapitres:[],ds:[]},
-      {id:'ecrit',slug:'expression-ecrite',mono:'EÉ',chapitres:[],ds:[]}]},
+      {id:'oral',slug:'expression-orale',mono:'EO',chapitres:[],ds:[],rien:true},
+      {id:'ecrit',slug:'expression-ecrite',mono:'EÉ',chapitres:[],ds:[],rien:true}]},
     {id:'ome',couleur:'#b45309',modules:[
       {id:'crea',slug:'creativite-innovation',mono:'CI',
        chapitres:[
@@ -118,6 +123,6 @@ module.exports={
          {id:'imaginer',titre:'Imaginer : créativité et intelligence collective',url:'/cours/crea/imaginer/'},
          {id:'innover',titre:'Innover : développer, diffuser et promouvoir',url:'/cours/crea/innover/'}],
        ds:[{titre:'Créativité et Innovation : DS de fin de trimestre',quand:'semaine du 14 au 18 déc.',date:'2026-12-14',dateFin:'2026-12-18',url:'/mini-ds/?m=crea&ds=crea',desc:'Parties I à III : innovation et diffusion (Schumpeter, Rogers), créativité et techniques de groupe, TRL, pitch et publicité.',liens:[['Explorer','/cours/crea/explorer/'],['Imaginer','/cours/crea/imaginer/'],['Innover','/cours/crea/innover/'],['Flashcards','/flashcards/?m=crea']],minids:'/mini-ds/?m=crea&ds=crea'}]},
-      {id:'bureau',slug:'outils-bureautiques',mono:'OB',chapitres:[],ds:[]}]}
+      {id:'bureau',slug:'outils-bureautiques',mono:'OB',chapitres:[],ds:[],rien:true}]}
   ]
 };

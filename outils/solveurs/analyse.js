@@ -67,5 +67,25 @@ module.exports={
     let up=true,down=true;for(let n=0;n<30;n++){const d=f(n+1)-f(n);if(d<0)up=false;if(d>0)down=false}
     return [up?'croissante':down?'décroissante':'ni croissante ni décroissante']},
   extraites:({a,b})=>{const u=n=>Math.pow(-1,n)*(a+b/n);const p=limInf(x=>u(2*Math.round(x))),i=limInf(x=>u(2*Math.round(x)+1));return [p,i,Math.abs(p-i)<1e-6?'oui':'non']},
-  monotone:({k})=>[mono(MONO_CAS[k])]
+  monotone:({k})=>[mono(MONO_CAS[k])],
+  // chapitre 3 : sommes partielles calculées terme à terme, rayons par le rapport en n grand
+  geomk:({a,q,k})=>{let S=0,t=a*Math.pow(q,k);for(let n=k;n<k+4000;n++){S+=t;t*=q}return [S]},
+  reste:({q,p})=>{const S=1/(1-q);let SN=0,N=0;for(;;N++){SN+=Math.pow(q,N);if(Math.abs(S-SN)<Math.pow(10,-p))return [N]}},
+  telesc:({a,c})=>{let S=0;const M=200000;for(let n=a;n<M;n++)S+=c/(n*(n+1));return [S+c/M]},
+  nature:({s})=>{const CV=['Σ 1/n³','Σ 2ⁿ/n!','Σ 1/nⁿ','Σ (2n/(3n + 1))ⁿ','Σ (−1)ⁿ/n (n ≥ 1)','Σ sin n / n²','Σ 1/(n² + 1)'];
+    const DV=['Σ 1/√n','Σ 1/n','Σ n!/2ⁿ','Σ 1/(n ln n) (n ≥ 2)','Σ 3 × 1,1ⁿ','Σ n/(n + 1)','Σ nⁿ/n!'];return [CV.includes(s)?'converge':DV.includes(s)?'diverge':'?']},
+  rayon:({b,a,p})=>{const q=n=>b*Math.pow((n+1)/n,p);const n=1e5;return [2*q(2*n)-q(n),a]},   // |cₙ/cₙ₊₁| en n grand, erreur en 1/n éliminée
+  // chapitre 4 : coefficient de xᵏ par la formule intégrale de Cauchy (complexes), limites par Richardson
+  dlcoef:(v)=>{const k=v.k,M=256,r=0.05;let re=0;
+    const C={mul:(x,y)=>[x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]],exp:z=>[Math.exp(z[0])*Math.cos(z[1]),Math.exp(z[0])*Math.sin(z[1])],
+      log:z=>[Math.log(Math.hypot(z[0],z[1])),Math.atan2(z[1],z[0])],inv:z=>{const d=z[0]*z[0]+z[1]*z[1];return [z[0]/d,-z[1]/d]}};
+    const f=z=>{const cz=[v.c*z[0],v.c*z[1]];
+      if(v.typ===0)return C.exp(cz);if(v.typ===1)return C.log([1+cz[0],cz[1]]);if(v.typ===2)return C.inv([1-cz[0],-cz[1]]);
+      if(v.typ===3){const L=C.log([1+z[0],z[1]]);return C.exp([v.al*L[0],v.al*L[1]])}
+      const e1=C.exp([-cz[1],cz[0]]),e2=C.exp([cz[1],-cz[0]]);return [(e1[0]+e2[0])/2,(e1[1]+e2[1])/2]};
+    for(let j=0;j<M;j++){const t=2*Math.PI*j/M,z=[r*Math.cos(t),r*Math.sin(t)],w=C.mul(f(z),[Math.cos(-k*t),Math.sin(-k*t)]);re+=w[0]}
+    return [re/M/Math.pow(r,k)]},
+  limdl:({a,typ})=>{const F=[x=>(Math.exp(a*x)-1-a*x)/(x*x),x=>(Math.sin(a*x)-a*x)/(x*x*x),x=>(Math.log1p(a*x)-a*x)/(x*x),x=>(1-Math.cos(a*x))/(x*x),x=>(Math.exp(a*x)-Math.exp(-a*x)-2*a*x)/(x*x*x)][typ];
+    const g=x=>F(x)+F(-x);return [g(1e-3)/2-(g(2e-3)/2-g(1e-3)/2)/3]},
+  approx:({al,h})=>{const f=x=>Math.pow(1+x,al),e=1e-3,d1=(f(e)-f(-e))/(2*e),d2=(f(e)-2*f(0)+f(-e))/(e*e);return [f(0)+d1*h+d2/2*h*h]}
 };

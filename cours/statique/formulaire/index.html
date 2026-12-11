@@ -34,7 +34,7 @@
 <header class="chero">
   <div class="eyebrow"><a href="/matieres/mecanique/">← Mécanique 1 (Statique)</a> · Fiche formulaire</div>
   <h1>Fiche formulaire · Mécanique 1 (Statique)</h1>
-  <p class="lead">Les 34 formules et points à retenir des 3 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
+  <p class="lead">Les 42 formules et points à retenir des 4 chapitres, dans l'ordre du cours. Clique sur un titre pour revenir à la section du cours.</p>
   <div class="ctools"><button class="btn" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button><a class="btn ghost" href="/flashcards/?m=meca">Flashcards</a><a class="btn ghost" href="/mini-ds/?m=meca">Mini-DS</a></div>
 </header>
 
@@ -158,7 +158,33 @@ M_Rx = Σ M_xi      M_Ry = Σ M_yi      M_Rz = Σ M_zi</div>
   </div>
 </section>
 
-<p class="credit">D'après . Fiche construite automatiquement à partir des pages du site.</p>
+<section class="fch">
+  <h2><a href="/cours/statique/rigide/">Chapitre 4 · Équilibre d'un solide rigide</a></h2>
+  <div class="fsec"><h3><a href="/cours/statique/rigide/#s1">Les deux conditions d'équilibre d'un solide</a></h3>
+    <div class="formula key">ΣF = 0
+ΣM_O = 0</div>
+    <div class="formula key">ΣFx = 0 ;   ΣFy = 0 ;   ΣM_O = 0</div>
+    <div class="retiens"><b>Trois équations, donc trois inconnues au maximum.</b> Avec ces trois équations, on trouve au plus trois réactions inconnues. Convention de ce site : un moment est <b>positif dans le sens anti-horaire</b> (vecteur qui sort de la page), comme au chapitre 3.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/statique/rigide/#s2">Le diagramme du corps libre et les liaisons</a></h3>
+    <div class="retiens"><b>Comment représenter un appui ?</b> S'il bloque une <b>translation</b>, il peut exercer une <b>force</b> dans la direction bloquée. S'il bloque la <b>rotation</b>, il peut exercer un <b>couple</b> de réaction (un moment M).</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/statique/rigide/#s3">Forces intérieures, poids et centre de gravité</a></h3>
+    <div class="formula key">W = m g     appliqué au centre de gravité G</div>
+    <div class="retiens"><b>Où placer G ?</b> Pour un solide homogène dans un champ de pesanteur uniforme, G coïncide avec le centre géométrique du volume : le milieu d'une poutre homogène, le centre d'une plaque rectangulaire.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/statique/rigide/#s4">Écrire l'équilibre avec plusieurs centres de moments</a></h3>
+    <div class="retiens"><b>L'astuce qui fait gagner du temps.</b> Prends le centre des moments <b>là où passent le plus d'inconnues</b> (souvent le pivot) : leurs moments sont nuls, et l'équation ne contient plus qu'une seule inconnue.</div>
+  </div>
+  <div class="fsec"><h3><a href="/cours/statique/rigide/#s5">Méthode et exemples des diapos</a></h3>
+    <div class="formula key">1. DCL : solide isolé, charges, réactions des appuis, axes, distances
+2. ΣM = 0 autour du point où passent le plus d'inconnues
+3. ΣFx = 0 et ΣFy = 0 pour les réactions restantes
+4. Réponse : intensités positives, sens réel (signe négatif = sens contraire)</div>
+  </div>
+</section>
+
+<p class="credit">D'après le cours de Mécanique 1 (Statique) d'E. Fernandez (HEI 1, JUNIA). Fiche construite automatiquement à partir des pages du site.</p>
 <footer class="site">Une formule manque ou est fausse ? <a href="/contact/?type=erreur&amp;matiere=M%C3%A9canique%201%20(Statique)%20%C2%B7%20fiche%20formulaire">Signale-la ici</a>.</footer>
 </div>
 <script src="/assets/stats.js" defer></script>

@@ -7,14 +7,16 @@ window.MINIDS_MATIERES=[
    noms:{cosinus:'Loi des cosinus et des sinus',pente:'Composantes avec un triangle de pente',resultante:'Résultante de deux forces',angles:'Intensité et angles directeurs',gamma:'Trouver γ avec α et β',thetaphi:'Direction par θ et φ',
      cable:'Force portée par un câble',longueur:'Longueur et direction entre deux points',angle2:'Angle entre deux vecteurs',projection:'Projection sur un axe',
      equilibre:'Équilibre : deux câbles',ressort:'Équilibre : câble et ressort',chargemax:'Charge maximale',equi3d:'Équilibre 3D : trois câbles',
-     momentfd:'Moment F d et bras de levier',vectoriel:'Produit vectoriel',varignon:'Moment 2D (Varignon)',moment3d:'Moment r × F',momentres:'Moment résultant',momentaxe:'Moment par rapport à un axe'},
+     momentfd:'Moment F d et bras de levier',vectoriel:'Produit vectoriel',varignon:'Moment 2D (Varignon)',moment3d:'Moment r × F',momentres:'Moment résultant',momentaxe:'Moment par rapport à un axe',
+     liaisons:'Inconnues d\'une liaison',poutre:'Poutre sur pivot et rouleau',console:'Console encastrée',potence:'Potence encastrée'},
    chapitres:[
      {id:'vecteurs',nom:'Principes généraux et outils mathématiques',detail:'Parallélogramme, composantes, vecteurs 3D, vecteur position, produit scalaire',q:['cosinus','pente','resultante','angles','gamma','thetaphi','cable','longueur','angle2','projection']},
      {id:'equilibre',nom:'Équilibre statique',detail:'DCL, câbles, ressort F = k s, charge maximale, équilibre 3D',q:['equilibre','ressort','chargemax','equi3d']},
-     {id:'moments',nom:'Moment d\'une force',detail:'M_O = F d, produit vectoriel, r × F, Varignon, moment par rapport à un axe',q:['momentfd','vectoriel','varignon','moment3d','momentres','momentaxe']}
+     {id:'moments',nom:'Moment d\'une force',detail:'M_O = F d, produit vectoriel, r × F, Varignon, moment par rapport à un axe',q:['momentfd','vectoriel','varignon','moment3d','momentres','momentaxe']},
+     {id:'rigide',nom:'Équilibre d\'un solide rigide',detail:'DCL, liaisons et inconnues, poutres sur deux appuis, encastrement',q:['liaisons','poutre','console','potence']}
    ],
    ds:[
-     {id:'statique',nom:'DS Statique',detail:'Chapitres 1 à 3 · semaine du 14 au 18 déc.',chapitres:['vecteurs','equilibre','moments'],n:8,min:60}
+     {id:'statique',nom:'DS Statique',detail:'Chapitres 1 à 4 · semaine du 14 au 18 déc.',chapitres:['vecteurs','equilibre','moments','rigide'],n:8,min:60}
    ]},
   {id:'maths',nom:'Mathématiques',couleur:'#7c3aed'},
   {id:'thermo',module:'thermo',nom:'Thermodynamique',couleur:'#c2410c',nota:'thermo',
@@ -24,16 +26,18 @@ window.MINIDS_MATIERES=[
      conduction:'Conduction (Fourier)',convection:'Convection (Newton)',rayonnement:'Rayonnement (Stefan-Boltzmann)',cycles:'Cycles : moteur, frigo, PAC',
      titre:'Titre en vapeur et énergie interne',etat:'Trouver l\'état de l\'eau',interpolation:'Interpolation linéaire',gazparfait:'Gaz parfait : p V = m r T',chauffage:'Gaz parfait chauffé (c_v)',
      debit:'Débit massique',tuyere:'Tuyère : vitesse de sortie',turbine:'Turbine à vapeur',compresseur:'Compresseur',laminage:'Détendeur (laminage)',echangeur:'Condenseur (échangeur)',
-     rendement:'Rendement entre deux réservoirs',enonces:'Énoncés du second principe'},
+     rendement:'Rendement entre deux réservoirs',enonces:'Énoncés du second principe',carnot:'Rendement maximal (Carnot)',copmax:'COP maximal d\'un frigo ou d\'une PAC',clausius:'Inégalité de Clausius',
+     sgsf:'s_g − s_f par les équations T ds',incomp:'Δs d\'une substance incompressible',isentrope:'Gaz parfait isentropique',tauxs:'Bilan d\'entropie en régime permanent',compair:'Compresseur : σ et rendement isentropique',turbair:'Turbine : rendement isentropique'},
    chapitres:[
      {id:'concepts',nom:'Concepts et définitions',detail:'Pression absolue, relative, vide ; colonne de liquide ; piston ; élévateur',q:['colonne','piston','manometre','hydraulique']},
      {id:'premier-principe',nom:'Énergie et premier principe',detail:'Signes de Q et W, bilan, travail polytropique, conduction, convection, rayonnement, cycles',q:['bilan','energies','polytropique','polyq','conduction','convection','rayonnement','cycles']},
      {id:'proprietes',nom:'Propriétés thermodynamiques',detail:'Trouver l\'état, titre en vapeur, interpolation, gaz parfait',q:['titre','etat','interpolation','gazparfait','chauffage']},
      {id:'volume-controle',nom:'Volume de contrôle',detail:'Débit, tuyère, turbine, compresseur, détendeur, échangeur',q:['debit','tuyere','turbine','compresseur','laminage','echangeur']},
-     {id:'second-principe',nom:'Second principe (partie 1)',detail:'Énoncés, rendement entre deux réservoirs',q:['rendement','enonces']}
+     {id:'second-principe',nom:'Second principe',detail:'Énoncés, rendement, Carnot (η_max, β_max, γ_max), inégalité de Clausius',q:['rendement','enonces','carnot','copmax','clausius']},
+     {id:'entropie',nom:'Entropie',detail:'Tables, incompressible, gaz parfait, bilans d\'entropie, rendements isentropiques',q:['sgsf','incomp','isentrope','tauxs','compair','turbair']}
    ],
    ds:[
-     {id:'thermo',nom:'DS Thermodynamique',detail:'Chapitres 1 à 5 · semaine du 14 au 18 déc.',chapitres:['concepts','premier-principe','proprietes','volume-controle','second-principe'],n:8,min:60}
+     {id:'thermo',nom:'DS Thermodynamique',detail:'Chapitres 1 à 6 · semaine du 14 au 18 déc.',chapitres:['concepts','premier-principe','proprietes','volume-controle','second-principe','entropie'],n:8,min:60}
    ]},
   {id:'chimie',module:'chimie',nom:'Chimie',couleur:'#0f766e',nota:'thermo',
    banque:()=>window.BANQUE_CHIMIE,
@@ -88,13 +92,16 @@ window.MINIDS_MATIERES=[
   {id:'analyse',module:'analyse',nom:'Analyse',couleur:'#0e7490',nota:'thermo',
    banque:()=>window.BANQUE_ANALYSE,
    noms:{parametre:'Continuité et paramètre',rationnelle:'Fraction rationnelle en 0 et en +∞',conjugue:'Limite avec le conjugué',hopital:'Règle de l\'Hôpital',hopital2:'L\'Hôpital deux fois',formes:'Règles de calcul et formes indéterminées',degres:'Limite à l\'infini (degrés)',gendarmes:'Théorème des gendarmes',deuxsuites:'Pas de limite (deux suites)',
-     arith:'Suite arithmétique et somme',geom:'Suite géométrique et somme',geominf:'Somme géométrique infinie',ag:'Suite arithmético-géométrique',aglimite:'Limite et seuil (refroidissement)',seuil:'Seuil d\'une croissance géométrique',conjsuite:'Suite avec le conjugué',limrat:'Limite d\'une fraction en n',variation:'Sens de variation',extraites:'Sous-suites paire et impaire',monotone:'Convergence monotone'},
+     arith:'Suite arithmétique et somme',geom:'Suite géométrique et somme',geominf:'Somme géométrique infinie',ag:'Suite arithmético-géométrique',aglimite:'Limite et seuil (refroidissement)',seuil:'Seuil d\'une croissance géométrique',conjsuite:'Suite avec le conjugué',limrat:'Limite d\'une fraction en n',variation:'Sens de variation',extraites:'Sous-suites paire et impaire',monotone:'Convergence monotone',
+     geomk:'Somme d\'une série géométrique',reste:'Reste et nombre de termes',telesc:'Série télescopique',nature:'Converge ou diverge ?',rayon:'Rayon de convergence',dlcoef:'Coefficient d\'un DL usuel',limdl:'Limite par développement limité',approx:'Valeur approchée par DL'},
    chapitres:[
      {id:'limites',nom:'Limites et continuité',detail:'Continuité, formes indéterminées, conjugué, l\'Hôpital, gendarmes, deux suites',q:['parametre','rationnelle','conjugue','hopital','hopital2','formes','degres','gendarmes','deuxsuites']},
-     {id:'suites',nom:'Suites numériques',detail:'Arithmétiques, géométriques, arithmético-géométriques, convergence, sous-suites',q:['arith','geom','geominf','ag','aglimite','seuil','conjsuite','limrat','variation','extraites','monotone']}
+     {id:'suites',nom:'Suites numériques',detail:'Arithmétiques, géométriques, arithmético-géométriques, convergence, sous-suites',q:['arith','geom','geominf','ag','aglimite','seuil','conjsuite','limrat','variation','extraites','monotone']},
+     {id:'series',nom:'Séries',detail:'Géométriques et reste, télescopiques, Riemann, d\'Alembert, Cauchy, Leibniz, rayon de convergence',q:['geomk','reste','telesc','nature','rayon']},
+     {id:'dl',nom:'Développements limités',detail:'Coefficients des DL usuels, limites par DL, valeurs approchées',q:['dlcoef','limdl','approx']}
    ],
    ds:[
-     {id:'analyse',nom:'DS Analyse',detail:'Limites et suites · semaine du 14 au 18 déc.',chapitres:['limites','suites'],n:8,min:60}
+     {id:'analyse',nom:'DS Analyse',detail:'Chapitres 1 à 4 · semaine du 14 au 18 déc.',chapitres:['limites','suites','series','dl'],n:8,min:60}
    ]},
   {id:'web',module:'web',nom:'Création de page Web',couleur:'#be185d',nota:'aucun',
    banque:()=>window.BANQUE_WEB,

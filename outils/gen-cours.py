@@ -15,9 +15,19 @@ CFG = {
 'web': dict(dir='web', mid='web', nom='Création de page Web', slug='pages-web', prof='R. Gosswiller', nota='aucun', credit="Cours « Développement et Architecture Web » de R. Gosswiller (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections de TD et remarques sont ajoutés par profbob.", ds='web'),
 'embarque': dict(dir='embarque', mid='embarque', nom='Informatique embarquée', slug='informatique-embarquee', prof='D. Gheysens', nota='aucun', credit="Cours « Systèmes embarqués » de D. Gheysens (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections de TD et remarques sont ajoutés par profbob.", ds='embarque'),
 'crea': dict(dir='crea', mid='crea', nom='Créativité et Innovation', slug='creativite-innovation', prof='B. Dufossé et F. Lefebvre', nota='aucun', credit="Cours « Créativité et innovation » de B. Dufossé et F. Lefebvre (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples, corrections et remarques sont ajoutés par profbob.", ds='crea'),
-'analyse': dict(dir='analyse', mid='analyse', nom='Analyse', slug='analyse', prof='maths HEI A1 (JUNIA)', credit="Cours d'Analyse de HEI A1 (JUNIA), diapos « Limites » et « Suites numériques ». Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.", ds='analyse'),
+'statique': dict(dir='statique', mid='meca', nom='Mécanique 1 (Statique)', slug='mecanique', prof='E. Fernandez', nota='meca', credit="Cours de Mécanique 1 (Statique) d'E. Fernandez (HEI 1, JUNIA). Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.", ds='statique', dsq=' · DS du 14 au 18 déc.'),
+'analyse': dict(dir='analyse', mid='analyse', nom='Analyse', slug='analyse', prof='maths HEI A1 (JUNIA)', credit="Cours d'Analyse de HEI A1 (JUNIA), diapos « Limites », « Suites numériques », « Séries » et « Développements limités ». Cette page en reprend le contenu pour réviser ; les exemples corrigés et les remarques sont ajoutés par profbob.", ds='analyse'),
 }[MAT]
 CHS = {}
+# Statique : les chapitres 1 à 3 sont des pages faites à la main ; seul le chapitre 4 a une source (les autres sont sautés)
+CHS['statique'] = [
+  dict(id='vecteurs', titre='Principes généraux et outils mathématiques', court='Principes généraux'),
+  dict(id='equilibre', titre='Équilibre statique', court='Équilibre statique'),
+  dict(id='moments', titre='Moment d\'une force', court='Moment d\'une force'),
+  dict(id='rigide', titre='Équilibre d\'un solide rigide', court='Solide rigide',
+       lead='Les deux conditions d\'équilibre d\'un solide (forces et moments), le diagramme du corps libre, ce que transmet chaque liaison, et les poutres, clés et potences des diapos.',
+       duree='≈ 2 h 30', diapos='Chapitre 4, diapos 1 à 12'),
+]
 CHS['analyse'] = [
   dict(id='limites', titre='Limites et continuité', court='Limites',
        lead='Continuité d\'une fonction, définition d\'une limite (en un point, à l\'infini), règles de calcul et formes indéterminées, règle de l\'Hôpital, gendarmes et limite séquentielle.',
@@ -25,6 +35,12 @@ CHS['analyse'] = [
   dict(id='suites', titre='Suites numériques', court='Suites',
        lead='Définitions, sens de variation et bornes, suites arithmétiques et géométriques, convergence, point fixe et suites arithmético-géométriques, suites adjacentes et extraites.',
        duree='≈ 3 h 30', diapos='Chapitre 2 · diapos « Suites numériques »'),
+  dict(id='series', titre='Séries', court='Séries',
+       lead='Somme partielle et reste, séries géométriques et de Riemann, tests de d\'Alembert, de Cauchy et de l\'intégrale, séries alternées, séries entières et rayon de convergence.',
+       duree='≈ 3 h 30', diapos='Chapitre 3 · 23 diapos'),
+  dict(id='dl', titre='Développements limités', court='Développements limités',
+       lead='Notation o(xⁿ), DL d\'ordre n, séries de Taylor et de MacLaurin, DL usuels en 0, et leur usage pour lever une forme indéterminée ou calculer une valeur approchée.',
+       duree='≈ 4 h', diapos='Chapitre 4 · 19 diapos'),
 ]
 CHS['crea'] = [
   dict(id='explorer', titre='Explorer et s\'inspirer : l\'innovation et sa diffusion', court='Explorer et s\'inspirer',
@@ -127,8 +143,11 @@ CHS['thermo'] = [
        lead='Quand la matière traverse le système : bilans de débit et de puissance, appliqués aux tuyères, turbines, compresseurs, échangeurs et détendeurs.',
        duree='≈ 3 h', diapos='Diapos 133 à 163'),
   dict(id='second-principe', titre='Le second principe de la thermodynamique', court='Second principe',
-       lead='Pourquoi aucun moteur n\'atteint 100 % : les énoncés du second principe, les irréversibilités et le rendement entre deux réservoirs.',
-       duree='≈ 1 h', diapos='Diapos 164 à 179 (partie 1)'),
+       lead='Pourquoi aucun moteur n\'atteint 100 % : les énoncés, les irréversibilités, les corollaires de Carnot, l\'échelle Kelvin, le cycle de Carnot et l\'inégalité de Clausius.',
+       duree='≈ 3 h', diapos='Diapos 164 à 196'),
+  dict(id='entropie', titre='Utiliser l\'entropie', court='Entropie',
+       lead='Variation d\'entropie et tables, transfert d\'entropie et diagramme T-s, bilans d\'entropie des systèmes fermés et des volumes de contrôle, gaz parfait et rendements isentropiques.',
+       duree='≈ 4 h 30', diapos='Diapos 199 à 245'),
 ]
 CH = CHS[MAT]
 HEAD = '''<!doctype html>
@@ -206,6 +225,8 @@ def main():
     N = len(CH)
     for i, c in enumerate(CH):
         SRC = ROOT / 'outils' / 'sources-cours' / CFG['dir']
+        if not (SRC / (c['id'] + '.html')).exists():
+            continue                      # page faite à la main (Statique, chapitres 1 à 3)
         body = (SRC / (c['id'] + '.html')).read_text()
         # blocs de code : <pre class="code"> … </pre> écrit en clair dans la source, échappé ici
         import html as _h, re as _re
@@ -220,6 +241,8 @@ def main():
         html = HEAD.format(**M, n=i + 1, N=N, nsec=len(secs), toc=toc, prereq=prereq, desc=desc[:150] + '. Cours, exemples corrigés et exercices.', **c) + body + TAIL.format(**M, n=i + 1, prev=prev, next=nxt, **c)
         out = ROOT / 'cours' / CFG['dir'] / c['id'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
+        if CFG.get('nota') == 'meca':
+            html = html.replace(' data-nota-profil="meca"', '')   # profil par défaut (vecteurs) de notation.js
         out.write_text(html)
         print(out, len(secs), 'sections')
 SHORT = {}

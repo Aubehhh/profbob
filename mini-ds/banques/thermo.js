@@ -1,4 +1,4 @@
-/* Banque du mini-DS Thermodynamique 1 (chapitres 1 à 5), alignée sur les pages /cours/thermo/… :
+/* Banque du mini-DS Thermodynamique 1 (chapitres 1 à 6), alignée sur les pages /cours/thermo/… :
    mêmes chapitres, mêmes notations (profil « thermo » de notation.js : indices écrits avec _, sans vecteurs).
    Les données des tables sont écrites dans l'énoncé : aucune question ne demande d'ouvrir les tables.
    Format d'un générateur : voir ds/statique/mini-ds/banque.js. Vérification : node outils/verif-minids.js */
@@ -250,6 +250,101 @@ W_cycle = Q_C − Q_F   →   Q_F = ${QC} − ${F.n(W,1)} = ${F.n(QF,1)} kJ   (e
   return{v:{c:S[1]},text:`<p>${S[0]} Quel énoncé du second principe est violé ? Tape <b>1</b> Clausius, <b>2</b> Kelvin-Planck, <b>3</b> entropie.</p>`,
     fields:[{label:'énoncé',unit:'',ans:S[1],d:0,tol:0.01,hint:'1, 2 ou 3'}],
     sol:S[2]}}}
+,
+
+{id:'carnot',chap:'Second principe',pts:3,gen(R,F){
+  const TC=R.int(40,120)*10,QC=R.int(5,40)*100,cas=R.int(0,2);
+  let TF=R.int(25,Math.floor(TC/10)-5)*10;const emax=1-TF/TC;
+  const eta=cas===0?emax*R.pick([0.5,0.6,0.7,0.8]):cas===1?emax:Math.min(0.95,emax+R.pick([0.05,0.1,0.15]));
+  const QF=Math.round(QC*(1-eta)*10)/10,W=QC-QF;
+  const opts=['irréversible','réversible','impossible'];
+  return{v:{TC,TF,QC,QF},text:`<p>Un cycle moteur reçoit Q<sub>C</sub> = ${QC} kJ d'un réservoir à ${TC} K et rejette Q<sub>F</sub> = ${F.n(QF,1)} kJ vers un réservoir à ${TF} K. Rendement réel, rendement maximal, et nature du cycle ?</p>`,
+    fields:[{label:'η',unit:'%',ans:100*(1-QF/QC),d:1,hint:H.pct},{label:'η_max',unit:'%',ans:100*emax,d:1,hint:H.pct},{label:'cycle',type:'choix',options:opts,ans:cas}],
+    sol:`η = 1 − Q_F/Q_C = 1 − ${F.n(QF,1)}/${QC} = ${F.n(100*(1-QF/QC),1)} %
+η_max = 1 − T_F/T_C = 1 − ${TF}/${TC} = ${F.n(100*emax,1)} %   (Eq. 5.9, en kelvins)
+${cas===0?'η < η_max : cycle irréversible':cas===1?'η = η_max : cycle réversible':'η > η_max : cycle impossible'}`}}},
+
+{id:'copmax',chap:'Second principe',pts:3,gen(R,F){
+  const pac=R.rnd()<.5,tf=pac?R.pick([-10,-5,0,5]):R.pick([-25,-18,-10,0,4]),tc=pac?R.pick([18,20,22,35,45]):R.pick([20,25,30,35]),Q=R.int(2,30);
+  const TF=tf+273.15,TC=tc+273.15,c=pac?TC/(TC-TF):TF/(TC-TF),P=Q/c;
+  return{v:{pac,tf,tc,Q},text:`<p>${pac?`Une pompe à chaleur chauffe un local à ${tc} °C en prenant la chaleur de l'extérieur à ${tf} °C. Elle doit fournir ${Q} kW au local.`:`Un réfrigérateur maintient ${tf} °C à l'intérieur dans une pièce à ${tc} °C. Il doit extraire ${Q} kW de l'intérieur.`} Coefficient de performance maximal et puissance électrique minimale ?</p>`,
+    fields:[{label:pac?'γ_max':'β_max',unit:'',ans:c,d:2,hint:H.coef},{label:'W_cycle min',unit:'kW',ans:P,d:3,hint:'en kW'}],
+    sol:`T_F = ${tf} + 273,15 = ${F.n(TF,2)} K ; T_C = ${tc} + 273,15 = ${F.n(TC,2)} K
+${pac?`γ_max = T_C / (T_C − T_F) = ${F.n(TC,2)} / ${F.n(TC-TF,2)} = ${F.n(c,2)}   (Eq. 5.11)
+γ = Q_C / W_cycle   →   W_cycle min = ${Q} / ${F.n(c,2)} = ${F.n(P,3)} kW`:`β_max = T_F / (T_C − T_F) = ${F.n(TF,2)} / ${F.n(TC-TF,2)} = ${F.n(c,2)}   (Eq. 5.10)
+β = Q_F / W_cycle   →   W_cycle min = ${Q} / ${F.n(c,2)} = ${F.n(P,3)} kW`}`,
+    note:`<p class="mds-note">Piège : températures en kelvins. En °C, la formule donnerait n'importe quoi (et même une division par un nombre négatif).</p>`}}},
+
+{id:'clausius',chap:'Second principe',pts:3,gen(R,F){
+  const T1=R.int(40,90)*10,Q1=R.int(5,30)*100,T2=R.int(25,Math.floor(T1/10)-5)*10,cas=R.int(0,2);
+  const Qrev=Q1*T2/T1,Q2=Math.round((cas===1?Qrev:cas===0?Qrev*R.pick([1.1,1.25,1.5]):Qrev*R.pick([0.6,0.75,0.9]))*10)/10;
+  const sig=-(Q1/T1-Q2/T2),opts=['irréversible','réversible','impossible'];
+  return{v:{T1,Q1,T2,Q2},text:`<p>Un système décrit un cycle : il reçoit ${Q1} kJ de chaleur à ${T1} K et en cède ${F.n(Q2,1)} kJ à ${T2} K. Avec l'inégalité de Clausius, calcule σ<sub>cycle</sub> et donne la nature du cycle.</p>`,
+    fields:[{label:'σ_cycle',unit:'kJ/K',ans:sig,d:3,s:1,hint:'avec son signe'},{label:'cycle',type:'choix',options:opts,ans:cas}],
+    sol:`∮ (δQ/T)_b = ${Q1}/${T1} − ${F.n(Q2,1)}/${T2} = ${F.n(Q1/T1,3)} − ${F.n(Q2/T2,3)} = ${F.n(-sig,3)} kJ/K
+σ_cycle = −∮ (δQ/T)_b = ${F.n(sig,3)} kJ/K   (Eq. 5.13)
+${cas===0?'σ_cycle > 0 : irréversibilités présentes, cycle irréversible':cas===1?'σ_cycle = 0 : cycle réversible':'σ_cycle < 0 : impossible'}`,
+    note:`<p class="mds-note">La chaleur cédée compte négativement (δQ &lt; 0), et σ<sub>cycle</sub> est l'opposé de l'intégrale.</p>`}}},
+
+/* ---------- Chapitre 6 : entropie ---------- */
+
+{id:'sgsf',chap:'Entropie',pts:2,gen(R,F){
+  const D=R.pick([[50,2382.7],[100,2257.1],[120,2202.6],[150,2114.3],[180,2015.0],[200,1940.7]]);
+  const T=D[0]+273.15,ds=D[1]/T;
+  return{v:{t:D[0],hfg:D[1]},text:`<p>Eau à ${D[0]} °C : la table donne h<sub>g</sub> − h<sub>f</sub> = ${F.n(D[1],1)} kJ/kg. Calcule s<sub>g</sub> − s<sub>f</sub> à partir des équations T ds.</p>`,
+    fields:[{label:'s_g − s_f',unit:'kJ/(kg·K)',ans:ds,d:4,hint:'en kJ/(kg·K)'}],
+    sol:`Changement de phase à p et T constantes : T ds = dh − v dp = dh
+s_g − s_f = (h_g − h_f) / T = ${F.n(D[1],1)} / ${F.n(T,2)} = ${F.n(ds,4)} kJ/(kg·K)   (Eq. 6.12)`}}},
+
+{id:'incomp',chap:'Entropie',pts:2,gen(R,F){
+  const L=R.pick([['d\'eau liquide',4.18],['d\'huile',1.9],['de cuivre',0.385],['d\'aluminium',0.9],['de fer',0.45]]),m=R.int(1,20),t1=R.int(1,8)*10,t2=t1+R.int(2,8)*10;
+  const T1=t1+273.15,T2=t2+273.15,ds=L[1]*Math.log(T2/T1);
+  return{v:{c:L[1],m,t1,t2},text:`<p>${m} kg ${L[0]} (substance incompressible, c = ${F.n(L[1],3)} kJ/(kg·K)) passe de ${t1} °C à ${t2} °C. Variation d'entropie massique et variation d'entropie totale ?</p>`,
+    fields:[{label:'s₂ − s₁',unit:'kJ/(kg·K)',ans:ds,d:4,s:1,hint:'avec son signe'},{label:'ΔS',unit:'kJ/K',ans:m*ds,d:4,s:1,hint:'avec son signe'}],
+    sol:`s₂ − s₁ = c ln(T₂/T₁) = ${F.n(L[1],3)} × ln(${F.n(T2,2)} / ${F.n(T1,2)}) = ${F.n(ds,4)} kJ/(kg·K)   (Eq. 6.13)
+ΔS = m (s₂ − s₁) = ${m} × ${F.n(ds,4)} = ${F.n(m*ds,4)} kJ/K`,
+    note:`<p class="mds-note">Températures en kelvins dans le logarithme.</p>`}}},
+
+{id:'isentrope',chap:'Entropie',pts:2,gen(R,F){
+  const T1=R.int(30,90)*10,p1=R.pick([1,2,5,8,10,12,15,20]),p2=R.pick([1,1.4,2,3,4,6]),k=R.pick([1.4,1.4,1.38,1.374,1.35]);
+  const T2=T1*Math.pow(p2/p1,(k-1)/k);
+  return{v:{T1,p1,p2,k},text:`<p>De l'air (gaz parfait, k = ${F.n(k,3)} constant) passe de T<sub>1</sub> = ${T1} K et p<sub>1</sub> = ${F.n(p1)} bar à p<sub>2</sub> = ${F.n(p2)} bar avec s<sub>2</sub> = s<sub>1</sub>. Température finale ?</p>`,
+    fields:[{label:'T₂',unit:'K',ans:T2,d:1,hint:'en kelvins'}],
+    sol:`Isentropique, k constant :  T₂/T₁ = (p₂/p₁)^((k − 1)/k)   (Eq. 6.43)
+T₂ = ${T1} × (${F.n(p2)}/${F.n(p1)})^(${F.n(k-1,3)}/${F.n(k,3)}) = ${F.n(T2,1)} K`}}},
+
+{id:'tauxs',chap:'Entropie',pts:3,gen(R,F){
+  const T=R.shuffle([400,500,600,700,800,1000,1200]).slice(0,3).sort((a,b)=>a-b),Q1=R.int(1,8)*50,Q2=R.int(1,8)*50,W=R.int(1,Math.floor((Q1+Q2)/50)-1)*50,Q3=Q1+Q2-W;
+  const hot=R.rnd()<.5; // rejette au plus chaud (souvent impossible) ou au plus froid
+  const Tr=hot?T[2]:T[0],Ta=hot?T[0]:T[1],Tb=hot?T[1]:T[2];
+  const sig=-(Q1/Ta+Q2/Tb-Q3/Tr);
+  return{v:{Q1,Q2,Q3,Ta,Tb,Tr},text:`<p>Un appareil en régime permanent produit ${W} kW d'électricité. Il reçoit ${Q1} kW de chaleur à ${Ta} K et ${Q2} kW à ${Tb} K, et rejette ${Q3} kW à ${Tr} K. Taux de production d'entropie ? L'appareil est-il possible ?</p>`,
+    fields:[{label:'σ/Δt',unit:'kW/K',ans:sig,d:4,s:1,hint:'avec son signe'},{label:'appareil',type:'choix',options:['possible','impossible'],ans:sig>=-1e-9?0:1}],
+    sol:`Énergie : ${Q1} + ${Q2} − ${Q3} = ${W} kW ✓
+Régime permanent :  0 = Σ Φ_j/T_j + σ/Δt   (Eq. 6.28)
+σ/Δt = −(${Q1}/${Ta} + ${Q2}/${Tb} − ${Q3}/${Tr}) = ${F.n(sig,4)} kW/K
+${sig>=-1e-9?'σ/Δt ≥ 0 : possible':'σ/Δt < 0 : impossible (il faudrait détruire de l\'entropie)'}`}}},
+
+{id:'compair',chap:'Rendements isentropiques',pts:4,gen(R,F){
+  const T1=R.pick([280,290,300,310]),r=R.pick([1.5,2,2.5,3,4]),eta=R.int(70,90)/100;
+  const T2s=T1*Math.pow(r,0.4/1.4),ws=1.005*(T2s-T1),w=ws/eta,T2=T1+w/1.005,ds=1.005*Math.log(T2/T1)-0.287*Math.log(r);
+  return{v:{T1,r,w},text:`<p>De l'air entre dans un compresseur adiabatique à ${T1} K et 1 bar, et sort à ${F.n(r)} bar. Il reçoit ${F.n(w,1)} kJ par kg. Gaz parfait : k = 1,4, c<sub>p</sub> = 1,005 kJ/(kg·K), r = 0,287 kJ/(kg·K). Température de sortie, production d'entropie par kg, rendement isentropique ?</p>`,
+    fields:[{label:'T₂',unit:'K',ans:T2,d:1,hint:'en kelvins'},{label:'σ/(Δt q_m)',unit:'kJ/(kg·K)',ans:ds,d:4,hint:H.pos},{label:'η_C^is',unit:'%',ans:100*ws/w,d:1,hint:H.pct}],
+    sol:`Énergie :  −P_méca/q_m = h₂ − h₁ = c_p (T₂ − T₁)   →   T₂ = ${T1} + ${F.n(w,1)}/1,005 = ${F.n(T2,1)} K
+Entropie (adiabatique) :  σ/(Δt q_m) = s₂ − s₁ = c_p ln(T₂/T₁) − r ln(p₂/p₁)
+   = 1,005 ln(${F.n(T2,1)}/${T1}) − 0,287 ln ${F.n(r)} = ${F.n(ds,4)} kJ/(kg·K)
+T₂s = ${T1} × ${F.n(r)}^(0,4/1,4) = ${F.n(T2s,1)} K   →   (−P_méca/q_m)_s = 1,005 × ${F.n(T2s-T1,1)} = ${F.n(ws,1)} kJ/kg
+η_C^is = ${F.n(ws,1)} / ${F.n(w,1)} = ${F.n(100*ws/w,1)} %`}}},
+
+{id:'turbair',chap:'Rendements isentropiques',pts:3,gen(R,F){
+  const T1=R.int(35,90)*10,r=R.pick([2,3,4,5,6]),eta=R.int(70,92)/100;
+  const T2s=T1*Math.pow(1/r,0.4/1.4),ws=1.005*(T1-T2s),w=ws*eta;
+  return{v:{T1,r,w},text:`<p>Une turbine adiabatique reçoit de l'air à ${T1} K et ${F.n(r)} bar ; il sort à 1 bar. Elle fournit ${F.n(w,1)} kJ par kg. Gaz parfait : k = 1,4, c<sub>p</sub> = 1,005 kJ/(kg·K). Température de sortie isentropique et rendement isentropique ?</p>`,
+    fields:[{label:'T₂s',unit:'K',ans:T2s,d:1,hint:'en kelvins'},{label:'η_T^is',unit:'%',ans:100*w/ws,d:1,hint:H.pct}],
+    sol:`T₂s = T₁ (p₂/p₁)^((k − 1)/k) = ${T1} × (1/${F.n(r)})^(0,4/1,4) = ${F.n(T2s,1)} K
+(P_méca/q_m)_s = c_p (T₁ − T₂s) = 1,005 × ${F.n(T1-T2s,1)} = ${F.n(ws,1)} kJ/kg
+η_T^is = (P_méca/q_m) / (P_méca/q_m)_s = ${F.n(w,1)} / ${F.n(ws,1)} = ${F.n(100*w/ws,1)} %   (Eq. 6.46)`,
+    note:`<p class="mds-note">Turbine : le travail réel au numérateur. Compresseur : le travail idéal au numérateur.</p>`}}}
 
 ];
 })();
